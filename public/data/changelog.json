@@ -15,6 +15,36 @@
     "sourceType": "curated"
   },
   {
+    "id": "auto-2026-12-09-price_increase-openrouter:deepseek/deepseek-v4.1-flash-1017-0.02-0.0019-0.2-0.33",
+    "date": "2026-12-09",
+    "vendorId": "openrouter",
+    "vendorName": "OpenRouter 聚合",
+    "modelId": "deepseek/deepseek-v4.1-flash-1017",
+    "modelName": "DeepSeek: DeepSeek V4.1 Flash 1017",
+    "eventType": "price_increase",
+    "title": "[自动监测] DeepSeek: DeepSeek V4.1 Flash 1017 (OpenRouter 聚合) 调价",
+    "summary": "同步对比检测到定价变动：输入 $0.02 → $0.0019，输出 $0.2 → $0.33。",
+    "oldPrice": "$0.02 / $0.2 per 1M",
+    "newPrice": "$0.0019 / $0.33 per 1M",
+    "sourceUrl": null,
+    "sourceType": "auto_diff"
+  },
+  {
+    "id": "auto-2026-12-09-price_drop-openrouter:deepseek/deepseek-v4.1-flash-0.12-0.0019-0.48-0.5",
+    "date": "2026-12-09",
+    "vendorId": "openrouter",
+    "vendorName": "OpenRouter 聚合",
+    "modelId": "deepseek/deepseek-v4.1-flash",
+    "modelName": "DeepSeek: DeepSeek V4.1 Flash",
+    "eventType": "price_drop",
+    "title": "[自动监测] DeepSeek: DeepSeek V4.1 Flash (OpenRouter 聚合) 降价",
+    "summary": "同步对比检测到定价变动：输入 $0.12 → $0.0019，输出 $0.48 → $0.5。",
+    "oldPrice": "$0.12 / $0.48 per 1M",
+    "newPrice": "$0.0019 / $0.5 per 1M",
+    "sourceUrl": null,
+    "sourceType": "auto_diff"
+  },
+  {
     "id": "seed-2026-12-04-qwen4-35b",
     "date": "2026-12-04",
     "vendorId": "alibaba-cn",

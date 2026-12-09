@@ -115,6 +115,9 @@ export function ApiPricingTable({
 
     list.sort((a, b) => {
       if (sortKey === 'featured') {
+        const aCloud = a.region === 'cloud' ? 1 : 0;
+        const bCloud = b.region === 'cloud' ? 1 : 0;
+        if (aCloud !== bCloud) return aCloud - bCloud;
         if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
         const dateCmp = String(b.releaseDate || '').localeCompare(String(a.releaseDate || ''));
         if (dateCmp !== 0) return dateCmp;

@@ -89,7 +89,7 @@ export function TopBar({
             type="button"
             className="icon-btn"
             onClick={onExportCsv}
-            title="导出当前筛选范围为 CSV（支持 Excel 直接打开）"
+            title="导出全量 390+ 模型价目表为 CSV（支持 Excel 直接打开）"
           >
             <Download size={14} />
             CSV
@@ -100,7 +100,7 @@ export function TopBar({
             type="button"
             className="icon-btn"
             onClick={onExportJson}
-            title="导出当前筛选范围为 JSON"
+            title="导出全量 390+ 模型价目表为 JSON"
           >
             <Download size={14} />
             JSON

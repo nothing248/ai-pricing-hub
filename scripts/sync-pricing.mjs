@@ -531,7 +531,9 @@ function buildOpenRouterCatalogAndMap(openRouterRaw) {
     prefixCounts.set(prefix, count + 1);
 
     const outMods = m.architecture?.output_modalities || ['text'];
-    const isImageGen = outMods.includes('image') && !outMods.includes('text');
+    const idLower = id.toLowerCase();
+    const isImageGen =
+      outMods.includes('image') || idLower.includes('nano-banana') || idLower.includes('-image');
     topModels.push({
       id: `openrouter:${id}`,
       vendorId: 'openrouter',

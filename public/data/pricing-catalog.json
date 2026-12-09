@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T15:53:05.365Z",
+  "generatedAt": "2026-12-09T16:00:56.571Z",
   "fx": {
     "base": "USD",
     "usdToCny": 6.6849,
@@ -9,10 +9,10 @@
   "stats": {
     "totalModels": 397,
     "countsByCategory": {
-      "llm": 334,
+      "llm": 333,
       "embedding": 15,
       "audio": 24,
-      "image": 13,
+      "image": 14,
       "video": 11
     },
     "countsByVendor": {
@@ -38,32 +38,32 @@
       "name": "models.dev",
       "url": "https://models.dev/api.json",
       "status": "ok",
-      "latencyMs": 643,
-      "fetchedAt": "2026-12-09T15:53:05.300Z",
+      "latencyMs": 839,
+      "fetchedAt": "2026-12-09T16:00:56.435Z",
       "recordCount": 329
     },
     {
       "name": "LiteLLM",
       "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
       "status": "ok",
-      "latencyMs": 319,
-      "fetchedAt": "2026-12-09T15:53:05.048Z",
+      "latencyMs": 318,
+      "fetchedAt": "2026-12-09T16:00:55.987Z",
       "recordCount": 7458
     },
     {
       "name": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": "ok",
-      "latencyMs": 194,
-      "fetchedAt": "2026-12-09T15:53:04.925Z",
+      "latencyMs": 187,
+      "fetchedAt": "2026-12-09T16:00:55.858Z",
       "recordCount": 475
     },
     {
       "name": "ExchangeRate",
       "url": "https://open.er-api.com/v6/latest/USD",
       "status": "ok",
-      "latencyMs": 578,
-      "fetchedAt": "2026-12-09T15:53:05.311Z",
+      "latencyMs": 428,
+      "fetchedAt": "2026-12-09T16:00:56.101Z",
       "recordCount": 166
     }
   ],
@@ -7271,10 +7271,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4.1-flash",
-        "input": 0.12,
-        "output": 0.48,
-        "diffInputPct": -59.7,
-        "diffOutputPct": -59.7
+        "input": 0.0019,
+        "output": 0.5,
+        "diffInputPct": -99.4,
+        "diffOutputPct": -58
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -7333,10 +7333,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4.1-flash",
-        "input": 0.12,
-        "output": 0.48,
-        "diffInputPct": -59.9,
-        "diffOutputPct": -59.9
+        "input": 0.0019,
+        "output": 0.5,
+        "diffInputPct": -99.4,
+        "diffOutputPct": -58.2
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -11069,10 +11069,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4.1-flash",
-        "input": 0.12,
-        "output": 0.48,
-        "diffInputPct": -19.9,
-        "diffOutputPct": -19.8
+        "input": 0.0019,
+        "output": 0.5,
+        "diffInputPct": -98.7,
+        "diffOutputPct": -16.5
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -11192,10 +11192,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4.1-flash",
-        "input": 0.12,
-        "output": 0.48,
-        "diffInputPct": -19.9,
-        "diffOutputPct": -19.8
+        "input": 0.0019,
+        "output": 0.5,
+        "diffInputPct": -98.7,
+        "diffOutputPct": -16.5
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -19238,8 +19238,8 @@
       "nativeCurrency": "USD",
       "modelId": "google/gemini-nano-banana-3",
       "name": "Google: Nano Banana 3",
-      "category": "llm",
-      "subCategory": "chat",
+      "category": "image",
+      "subCategory": "image_gen",
       "billingUnit": "per_1m_tokens",
       "contextWindow": 131072,
       "maxOutput": 65536,
@@ -20567,7 +20567,7 @@
       "subCategory": "chat",
       "billingUnit": "per_1m_tokens",
       "contextWindow": 1048576,
-      "maxOutput": 384000,
+      "maxOutput": 943718,
       "modalities": {
         "input": [
           "text",
@@ -20582,9 +20582,9 @@
       "isFeatured": true,
       "source": "openrouter",
       "pricing": {
-        "input": 0.02,
-        "output": 0.2,
-        "cacheRead": 0.001,
+        "input": 0.0019,
+        "output": 0.33,
+        "cacheRead": 0.0019,
         "cacheWrite": null,
         "batchInput": null,
         "batchOutput": null,
@@ -21160,7 +21160,7 @@
       "subCategory": "chat",
       "billingUnit": "per_1m_tokens",
       "contextWindow": 1048576,
-      "maxOutput": 393216,
+      "maxOutput": 943718,
       "modalities": {
         "input": [
           "text",
@@ -21175,9 +21175,9 @@
       "isFeatured": false,
       "source": "openrouter",
       "pricing": {
-        "input": 0.12,
-        "output": 0.48,
-        "cacheRead": 0.0024,
+        "input": 0.0019,
+        "output": 0.5,
+        "cacheRead": 0.0019,
         "cacheWrite": null,
         "batchInput": null,
         "batchOutput": null,
