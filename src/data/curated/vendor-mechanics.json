@@ -1,0 +1,737 @@
+[
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "nameZh": "OpenAI 官方 API",
+    "region": "global",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "officialDocsUrl": "https://platform.openai.com/docs/guides/prompt-caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "自动隐式 + 部分模型显式缓存",
+        "writeMultiplier": "1.0x（隐式免费写）/ 1.25x（GPT-6.2/6.1 扩展缓存写）",
+        "readDiscount": "-90% ~ -95%（0.05x ~ 0.10x）",
+        "ttlOrStorage": "5~10 分钟自动驻留（最高 24h 扩展保留）· 无独立存储费",
+        "notes": "对 ≥1,024 tokens 的重复前缀自动路由命中；GPT-6.2/6.1 系列部分缓存读写分别为 1.25x / 0.05x。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（标准价半价）",
+        "sla": "24 小时内异步完成",
+        "stacksWithCache": false,
+        "notes": "Batch 独立按标准输入输出 5 折结算，适用于离线评测、摘要与大规模批处理。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "> 272K tokens 触发长上下文阶梯价",
+        "billingRule": "超阈值后全量或超长档：输入 2.0x、输出 1.5x",
+        "notes": "GPT-6.2 Sol/Astra、GPT-6.1 等主力模型在输入超过 272K 后输入单价翻倍（如 $2→$4），输出涨 50%（$10→$15）。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "全天候统一费率（无峰谷）",
+        "fastModeMultiplier": "Fast 模式（原 Priority）约 2x；Private Inference +40%",
+        "notes": "Priority Processing 于 2026-07-30 更名为 Fast mode；启用 Private Inference 需在标准价基础上加收 40%。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "推理思考 tokens 均计入输出 tokens（按输出单价计费，即使不可见）",
+        "webSearchFee": "内置工具按次或固定输入块计费（如 Web Search / File Search 另有块/调用费）",
+        "codeExecOrOther": "图像、语音、实时会话分别按图像 token / 音频 token / 视频每秒计费",
+        "dataResidency": "支持区域端点（如 US/EU/FedRAMP 独立合规选项）"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值 Credits 扣费（支持自动充值与分级消费限额）",
+        "freeTier": "API 无长期免费额度；ChatGPT 订阅额度与 API 余额独立计算",
+        "rateLimitNotes": "按累计消费与账号历史自动划分 Tier 1–5 速率限额（RPM/TPM）。"
+      }
+    }
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "nameZh": "Anthropic Claude 官方",
+    "region": "global",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "officialDocsUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "显式 cache_control 断点标记",
+        "writeMultiplier": "5分钟 TTL 为 1.25x · 1小时 TTL 为 2.0x",
+        "readDiscount": "-90% ~ -97.5%（0.025x ~ 0.10x，Opus/Sonnet 5.5 读 0.05x）",
+        "ttlOrStorage": "5 分钟或 1 小时滑动刷新 · 按写入倍率计费，无额外按小时存储费",
+        "notes": "Claude Fable 5.2 缓存读仅 $0.20/1M（标准价 $8 的 0.025x）；单断点最低要求 1,024~4,096 tokens（视模型而定）。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（所有 token 类别半价）",
+        "sla": "24 小时内（多数 1 小时内完成）",
+        "stacksWithCache": true,
+        "notes": "核心优势：Message Batches 5 折可与 Prompt Caching 折扣直接叠加（如 Sonnet 5.5 批处理缓存命中仅 $0.05/1M）。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "Haiku 5.5：>100K 跳档 5x；部分旧代：>200K 阶梯",
+        "billingRule": "超过单次请求输入阈值后整单按高档单价结算",
+        "notes": "Haiku 5.5 在 ≤100K 时极低价（$0.10/$0.50），超 100K 后跳升至 $0.50/$2.50；Sonnet/Opus 5.5 维持平坦价格。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "全天候统一费率（无峰谷）",
+        "fastModeMultiplier": "Priority / 极速通道面向企业预留协议",
+        "notes": "无时段价格波动，并发受账户 Tier RPM/TPM 与 ITPM/OTPM 分别限流（缓存命中不计入 ITPM 限流池）。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "Extended Thinking 思考过程与签名均按输出 tokens 计费",
+        "webSearchFee": "Web Search 工具按千次搜索计费（$10/1K 次）+ 网页正文 tokens",
+        "codeExecOrOther": "Computer Use / Bash / Code Execution 按工具输入输出结构化 tokens 计费",
+        "dataResidency": "指定 inference_geo: \"us\" 区域驻留时，全类别 token 单价加收 1.1x（+10%）"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值 Credits 扣费，API 与 Claude Max/Ultra 订阅赠金互通于 Console",
+        "freeTier": "无永久免费 API；新账号偶有小额评估额度",
+        "rateLimitNotes": "区分输入 TPM（ITPM）与输出 TPM（OTPM），缓存读取 tokens 不占用 ITPM 配额。"
+      }
+    }
+  },
+  {
+    "id": "google",
+    "name": "Google Gemini API",
+    "nameZh": "Google AI Studio / Gemini",
+    "region": "global",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+    "officialDocsUrl": "https://ai.google.dev/gemini-api/docs/caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "Gemini 4 仅隐式自动 · Gemini 3/2.5 支持隐式+显式",
+        "writeMultiplier": "隐式 1.0x 免费写入 · 显式创建按输入单价计费",
+        "readDiscount": "-90% ~ -95%（Gemini 4 读 0.05x；3.8 读 0.10x）",
+        "ttlOrStorage": "显式缓存收存储费（3.8 Flash $0.50/1M/hr，2027-01-01 升至 $1.00）；隐式无存储费",
+        "notes": "Gemini 4 交互 API 会对尾部约 2,050 tokens 重新按标准价计算；隐式缓存不保证 100% 命中。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch & Flex 均为标准价半价）",
+        "sla": "Batch 24 小时 · Flex 弹性低优先级",
+        "stacksWithCache": false,
+        "notes": "重要预警：Gemini 3.8 / 3.7 / 3.6 Flash 现价为 2026 年底过渡价，2027-01-01 起标准/Batch/缓存将整体翻倍！"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "Gemini 3.1 Pro：>200K 输入 2x / 输出 1.5x；Gemini 4 全系平坦计价",
+        "billingRule": "超过 200K tokens 时整单适用长上下文阶梯价",
+        "notes": "Gemini 4 Carbon ($4/$20)、Neon ($3/$15)、Hydrogen ($1.50/$7.50) 均实现 1M 上下文平坦统一价。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无峰谷，但存在明确跨年调价日期节点",
+        "fastModeMultiplier": "Priority 通道 1.8x · Flex 降级通道 0.5x",
+        "notes": "2026-12-01 起 Carbon/Argon 尝鲜价翻倍至 $4/$20；3.8 Flash 将于 2027-01-01 从 $0.75/$3.75 翻倍至 $1.50/$7.50。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "Thinking 推理 tokens 统一按输出单价计费",
+        "webSearchFee": "Google Search Grounding 按次/千次查询计费（$35/1K 查询，部分模型含免费日配额）",
+        "codeExecOrOther": "Veo 3.1 视频按秒（480p/720p/1080p/4K）、音频/图像输入按固定换算率折算 tokens",
+        "dataResidency": "开发者版仅全局路由；需区域驻留合规需迁移至 Google Cloud Vertex AI"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "绑定 GCP Cloud Billing 后付月结（AI Pro/Ultra 会员可领 $10/$40/$100 月度 API 抵扣）",
+        "freeTier": "Gemini 4 Hydrogen 与 Flash 系列提供免费层（注意：免费层输入输出会用于产品改进，付费层不用）",
+        "rateLimitNotes": "免费层严格限流（RPM/TPM/RPD）；绑定账单进入 Tier 1–3 后大幅提升。"
+      }
+    }
+  },
+  {
+    "id": "xai",
+    "name": "xAI",
+    "nameZh": "xAI Grok 官方",
+    "region": "global",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://docs.x.ai/docs/models",
+    "officialDocsUrl": "https://docs.x.ai/docs/guides/prompt-caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "自动隐式前缀缓存",
+        "writeMultiplier": "1.0x（无写溢价）",
+        "readDiscount": "-75% ~ -85%（Grok 4.7 读 $0.50，为 $2 输入的 0.25x）",
+        "ttlOrStorage": "自动短时驻留 · 无存储费",
+        "notes": "在 Grok 4.6/4.7 上自动触发，长上下文阶梯（>200K）后缓存读同步翻倍至 $1.00/1M。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch API 半价）",
+        "sla": "24 小时异步队列",
+        "stacksWithCache": false,
+        "notes": "支持异步批处理以半价运行大规模文本与代码评估任务。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "> 200K tokens（Grok 4.6 / 4.7 / 4.5 / 4.3 均在 200K 跳档）",
+        "billingRule": "超过 200K tokens 后输入、输出、缓存读全线 2x 翻倍",
+        "notes": "例如 Grok 4.7 ≤200K 为 $2/$6，>200K 跳至 $4/$12；1M 上下文窗口可完整调用。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "全天候统一费率",
+        "fastModeMultiplier": "Fast 变体（如部分推理加速档）为 2x~6x",
+        "notes": "在 Grok Build（原 Cursor）中调用 Fast 变体或 500K 变体时会触发显式倍率乘数。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "Reasoning 思考 tokens 按输出单价计费；Multi-Agent 并发思考消耗显著更高",
+        "webSearchFee": "Live Search / X 数据检索与 Web Search 按工具调用附加计费",
+        "codeExecOrOther": "Grok Imagine Image 按张计费（$0.02~$0.06/张），Video 1.5 按秒计费（$0.02~$0.25/秒）",
+        "dataResidency": "通过 AWS Bedrock 与 GCP Vertex AI 可使用企业级区域数据边界"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预付费充值 / 月度发票",
+        "freeTier": "无永久免费 API（偶有开发者绑定信用卡赠金活动）",
+        "rateLimitNotes": "按月消费阶梯提升 TPM/RPM 配额。"
+      }
+    }
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "nameZh": "DeepSeek 官方开放平台",
+    "region": "china",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+    "officialDocsUrl": "https://api-docs.deepseek.com/guides/kv_cache",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "全自动硬盘 KV 缓存（无需代码改造）",
+        "writeMultiplier": "1.0x（零额外写入费用）",
+        "readDiscount": "谷时最高 -98%（Flash 命中 $0.003 vs 未命中 $0.15；V4 Pro 命中 $0.022 vs $0.66）",
+        "ttlOrStorage": "自动持久化热点前缀 · 无存储费",
+        "notes": "业界最激进的缓存折扣比例之一（V4 Pro 缓存读仅约标准输入的 3.3%），大幅降低多轮 Agent 与 RAG 成本。"
+      },
+      "batch": {
+        "supported": false,
+        "discount": "无独立 Batch API（通过错峰谷时时段实现同等 50% 价差）",
+        "sla": "实时接口，按请求发送时间结算",
+        "stacksWithCache": true,
+        "notes": "DeepSeek 取消了传统 50% Batch 折扣，改用全行业少见的「峰谷双轨实时计价」调节算力潮汐。"
+      },
+      "contextTiers": {
+        "hasTiers": false,
+        "thresholds": "全 1M（1,048,576）上下文平坦单价",
+        "billingRule": "不按输入长度阶梯加价",
+        "notes": "无论短提示还是 500K 超长上下文，均按统一输入/输出单价结算。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": true,
+        "peakSchedule": "工作日 UTC 01:00–04:00 & 06:00–10:00（北京时间 09:00–12:00 & 14:00–18:00）为峰时",
+        "fastModeMultiplier": "峰时全部费率 2.0x（相当于谷时是峰时的 5 折）",
+        "notes": "2026-08-16 启用新双轨价：V4 Pro 谷时 $0.66/$1.98，峰时翻倍至 $1.32/$3.96；周末与夜间全为谷时。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "思考链（reasoning_content）按输出 tokens 单价计费",
+        "webSearchFee": "官方 API 不内置收费联网搜索工具",
+        "codeExecOrOther": "无官方图像/视频生成 API，专注文本/代码/多模态理解",
+        "dataResidency": "国内主体直连与人民币/美元余额结算；无独立海外合规区域承诺"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值（支持人民币支付宝/微信与美元信用卡），不设过期时间（赠金除外）",
+        "freeTier": "无永久免费层（无 Coding Plan 订阅，仅纯按量计费）",
+        "rateLimitNotes": "官方不设硬性 RPM/TPM 封顶，但在高峰算力紧张时可能排队或动态流控。"
+      }
+    }
+  },
+  {
+    "id": "alibaba-cn",
+    "name": "Alibaba Cloud Model Studio",
+    "nameZh": "阿里云百炼（通义千问 Qwen）",
+    "region": "china",
+    "nativeCurrency": "CNY",
+    "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+    "officialDocsUrl": "https://help.aliyun.com/zh/model-studio/context-cache",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "隐式自动缓存 + 显式缓存双模式",
+        "writeMultiplier": "1.25x（显式写入）· 隐式 1.0x",
+        "readDiscount": "隐式/显式命中低至 0.05x~0.20x（如 Qwen4-Max 读仅 5%）",
+        "ttlOrStorage": "隐式自动驻留；显式支持自定义 TTL",
+        "notes": "千问主力系列（Qwen4-Max、Qwen3.8 系列）已全面支持上下文缓存，大幅降低长 System Prompt 成本。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch 输入与输出均按实时推理 5 折计费）",
+        "sla": "24 小时内异步交付（支持大文件 OSS 批处理）",
+        "stacksWithCache": false,
+        "notes": "支持 OpenAI 兼容 Batch API，同时平台提供预置吞吐（PTU/DTU）包月降本方案。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "典型档位：0–32K / 32K–128K / 128K–256K / >256K",
+        "billingRule": "单次请求整单按「输入 Token 总量」所落阶梯全量结算（非分段累加！）",
+        "notes": "极易踩坑点：输入 100K Token 时（32K < 100K ≤ 128K），该次请求的全部输入与输出均按第二档高单价计算。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "按量 API 全天候统一价（无峰谷）",
+        "fastModeMultiplier": "提供标速与高速双档弹性预留（吞吐预留模式）",
+        "notes": "新上线 Qwen4-Max 约 ¥10/1M 输入（~$1.50），千问开源小尺寸如 Qwen4 35B-A3B 低至 ¥0.4/1M（~$0.06）。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "开启深度思考（enable_thinking）产生的推理 tokens 计入输出结算",
+        "webSearchFee": "内置联网搜索与自研 MCP 工具可搭配 Token Plan 加油包抵扣或按次计费",
+        "codeExecOrOther": "通义万相 Wan 3.0 / HappyHorse 视频按秒分 480p/720p/1080p；Qwen-Image 按张计费",
+        "dataResidency": "中国内地（北京）与新加坡国际站（alibabacloud.com）独立定价与数据隔离"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "按量后付 + 节省计划 + Token Plan 个人/团队订阅（¥39~¥312/月）",
+        "freeTier": "新客各主力模型赠送 100 万 Tokens 免费体验额度（主子账号共享，限时有效）",
+        "rateLimitNotes": "同时托管 GLM、Kimi、MiniMax、StepFun、DeepSeek 等第三方模型供一站式调用。"
+      }
+    }
+  },
+  {
+    "id": "volcengine",
+    "name": "Volcengine Ark",
+    "nameZh": "火山引擎方舟（豆包 Doubao）",
+    "region": "china",
+    "nativeCurrency": "CNY",
+    "officialPricingUrl": "https://www.volcengine.com/docs/82379/1330310",
+    "officialDocsUrl": "https://www.volcengine.com/product/doubao",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "显式 Context Caching + 自动前缀缓存",
+        "writeMultiplier": "1.0x 创建写入",
+        "readDiscount": "-80%（命中按标准输入 2 折计费，如 Doubao-Seed 0.8 元 → 0.16 元）",
+        "ttlOrStorage": "显式缓存加收存储费 ¥0.017 / 百万 tokens / 小时",
+        "notes": "长周期高频固定前缀（如长篇设定集/知识库）建议算清每小时 ¥0.017 存储费与读取次数的盈亏平衡点。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（离线批量推理半价）",
+        "sla": "24 小时离线交付",
+        "stacksWithCache": false,
+        "notes": "与字节内部同源高吞吐推理池共享资源，离线批处理适合大批量文本清洗与标注。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "0–32K / 32K–128K / 128K–256K（Doubao-Seed 2.0/2.1 系列）",
+        "billingRule": "按单次请求的输入长度所属区间整单跃迁阶梯",
+        "notes": "如 Seed 2.0 Mini ≤32K 极低价（约 ¥0.20/1M），32K–128K 翻倍至 ¥0.40/1M，>128K 翻至 ¥0.80/1M。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "按量 API 全天候统一价",
+        "fastModeMultiplier": "支持推理接入点预置并发保障（TPU/CU 计费）",
+        "notes": "火山方舟除豆包全系外，亦同步接入 GLM-5.4、DeepSeek V4.1、Kimi K3.1 Pro 等第三方模型。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "深度思考 tokens 计入输出 tokens",
+        "webSearchFee": "联网搜索插件按次或专属 Harness 包结算",
+        "codeExecOrOther": "计算资源约 ¥0.45/CU/小时，Seedream 生图与 Seedance 视频按张/秒分级计费",
+        "dataResidency": "国内华北/华东节点合规，企业可配置独立接入点（Endpoint）管控限流"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "按量付费 + 折扣资源包 + 方舟 Agent/Coding Plan（¥40~¥1000/月）",
+        "freeTier": "Doubao-Seed 新模型普遍赠送 50 万 Tokens 免费试用额度",
+        "rateLimitNotes": "TPM 并发能力在国产云平台中名列前茅；需注意 Agent Plan 严禁用于外部脚本 API。"
+      }
+    }
+  },
+  {
+    "id": "zhipuai",
+    "name": "Zhipu AI (BigModel)",
+    "nameZh": "智谱开放平台（GLM）",
+    "region": "china",
+    "nativeCurrency": "CNY",
+    "officialPricingUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "officialDocsUrl": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "自动上下文缓存",
+        "writeMultiplier": "0（缓存写不额外收费）",
+        "readDiscount": "-70% ~ -75%（如 GLM-5.4 读约 0.25x；GLM-5.3-Flash 约 0.28x）",
+        "ttlOrStorage": "自动命中缓存 · 无单独存储费",
+        "notes": "注意：智谱官方文档明确声明「缓存折扣不适用于 GLM Coding Plan 订阅」，仅按量 API 生效。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch API 半价）",
+        "sla": "24 小时完成",
+        "stacksWithCache": false,
+        "notes": "支持上传 JSONL 批量文件离线异步处理。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "GLM-5.1/5V-Turbo：>32K 跳档；GLM-5.2/5.3/5.4：1M 全量平坦计价",
+        "billingRule": "部分旧款按 32K 阈值跳档，旗舰 GLM-5.4 已取消长度阶梯",
+        "notes": "GLM-5.4 1M 上下文统一为输入 ~$1.20 / 输出 ~$4.18；GLM-4.6V-Flash / 4.7-Flash 仍保留免费模型供轻量测试。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "按量 API 无峰谷；但 GLM Coding Plan 有工作日高峰惩罚",
+        "fastModeMultiplier": "Coding Plan 工作日 14:00–18:00 高峰时段 3.0x 扣减积分",
+        "notes": "2026-07-30 起 Coding Plan 改积分制后下午高峰 3 倍消耗，购买 Coding Plan 测算产能时务必打 3 折评估。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "思考模式输出 tokens 统一按输出单价计费",
+        "webSearchFee": "内置 Web Search / 知识库检索工具按次或套餐额度另行计费",
+        "codeExecOrOther": "CogView 生图、CogVideoX 生视频及实时音视频 GLM-Realtime 独立按张/秒/分钟计费",
+        "dataResidency": "国内站 bigmodel.cn（CNY）与国际站 z.ai（USD）定价与套餐体系独立"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值按量 + 资源包 + GLM Coding Plan 积分制月包",
+        "freeTier": "GLM-4.7-Flash / GLM-4.6V-Flash 免费调用（受并发限流）；新账号赠体验包",
+        "rateLimitNotes": "按账号累计消费等级划分并发数（Concurrency）；部分多模态模型按 1 汉字 ≈ 1.6 Tokens 估算。"
+      }
+    }
+  },
+  {
+    "id": "moonshotai-cn",
+    "name": "Moonshot AI (Kimi)",
+    "nameZh": "月之暗面 Kimi 开放平台",
+    "region": "china",
+    "nativeCurrency": "CNY",
+    "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat",
+    "officialDocsUrl": "https://platform.kimi.com/docs/api/chat",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "显式 Context Caching + 自动前缀命中",
+        "writeMultiplier": "1.0x（与标准输入同价写入）",
+        "readDiscount": "-90% ~ -95%（K3 / K3.1 Pro 缓存读 0.05x~0.10x）",
+        "ttlOrStorage": "显式缓存按写入+存储占用计费，读取大幅折价",
+        "notes": "Kimi K3.1 Pro 输入 ~$1.94 / 输出 ~$10.17，缓存读取低至 ~$0.194/1M（1 折），长文多轮问答非常省钱。"
+      },
+      "batch": {
+        "supported": false,
+        "discount": "暂无公开 5 折异步 Batch API（可通过 Kimi Code API Key 共用套餐池降本）",
+        "sla": "实时接口",
+        "stacksWithCache": false,
+        "notes": "重度批量调用建议结合缓存或接入阿里云百炼/火山方舟托管的 Kimi 模型走 Batch。"
+      },
+      "contextTiers": {
+        "hasTiers": false,
+        "thresholds": "1M（1,048,576）与 256K 上下文均实行平坦单价",
+        "billingRule": "不设长度阶梯加价",
+        "notes": "Kimi K3.1 Pro / K3 原生支持 1M 全量平坦计价，输入单价不随上下文变长而跳涨。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无时段峰谷价",
+        "fastModeMultiplier": "Highspeed 极速版精确 2.0x（如 K3.1 Pro Highspeed 输入 $3.89 / 输出 $20.33）",
+        "notes": "提供标准版与 Highspeed 极速版两套模型 ID，用 2 倍价格换取超高首字/生成吞吐速度。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "思考推理 tokens 按输出单价结算",
+        "webSearchFee": "内置联网搜索工具（$web_search）按次附加计费",
+        "codeExecOrOther": "支持图片与视频多模态输入（K3.1 Pro 原生视觉），统一折算输入 tokens",
+        "dataResidency": "区分国内站 platform.moonshot.cn（CNY）与海外站 platform.moonshot.ai（USD）"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值按量 + Kimi Code 会员（允许生成专属 API Key 共用额度池）",
+        "freeTier": "新账号赠送少量试用代金券；无长期免费生产额度",
+        "rateLimitNotes": "极少数国内同时允许 Kimi Code 订阅生成独立 API Key（Base URL: api.kimi.com/coding/v1）的厂商。"
+      }
+    }
+  },
+  {
+    "id": "minimax-cn",
+    "name": "MiniMax",
+    "nameZh": "MiniMax 开放平台",
+    "region": "china",
+    "nativeCurrency": "CNY",
+    "officialPricingUrl": "https://platform.minimaxi.com/document/Price",
+    "officialDocsUrl": "https://platform.minimax.cn/docs/guides/quickstart-preparation",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "自动前缀缓存 + 显式缓存",
+        "writeMultiplier": "1.25x（M2.7 系列）· M4/M3.1 隐式写入免费",
+        "readDiscount": "-90% ~ -94%（MiniMax-M4 读仅 0.06x，约 $0.045/1M）",
+        "ttlOrStorage": "自动滑动驻留 · 无存储费",
+        "notes": "2026-12-03 新发布的 MiniMax-M4 原生 1M 上下文输入仅 ~$0.75，缓存命中低至 ~$0.045。"
+      },
+      "batch": {
+        "supported": false,
+        "discount": "暂无标准 5 折文本 Batch 通道",
+        "sla": "实时调用",
+        "stacksWithCache": false,
+        "notes": "可通过 M3.1-Flash（~$0.15/$0.60）高性价比轻量模型替代批处理成本。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "MiniMax-M3 在 512K/200K 跳档 2x；MiniMax-M4 / M3.1-Flash 全 1M 平坦价",
+        "billingRule": "M3 超阈值全单 2x；最新 M4 已取消阶梯",
+        "notes": "新一代 M4 和 M3.1-Flash 在 1M 上下文内保持恒定单价，对超长上下文 Agent 更友好。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无峰谷时段区分",
+        "fastModeMultiplier": "Highspeed 加速版为标准版 2.0x（如 M2.7-highspeed $0.63/$2.51 vs 标准版 $0.31/$1.25）",
+        "notes": "提供明确的高速变体供低延迟交互场景选择。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "内置推理思考 tokens 计入输出 tokens",
+        "webSearchFee": "联网与多模态工具另有调用计费",
+        "codeExecOrOther": "语音合成 Speech-02/HD、海螺视频 Hailuo 按万字符/生成秒数独立计费",
+        "dataResidency": "国内站 minimax.cn 与国际站 minimax.io 定价口径与套餐存在差异"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预付费按量 + Token Plan（国际站 $22/$55/$132，国内站存在旧档）",
+        "freeTier": "新注册赠试用体验额度",
+        "rateLimitNotes": "国内与国际站模型上线节奏及 Token Plan 套餐口径偶有不同步，采购前需确认站点归属。"
+      }
+    }
+  },
+  {
+    "id": "amazon-bedrock",
+    "name": "AWS Bedrock",
+    "nameZh": "Amazon Bedrock 云平台",
+    "region": "cloud",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://aws.amazon.com/bedrock/pricing/",
+    "officialDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "Prompt Caching（支持 Claude / Nova / Llama 等）",
+        "writeMultiplier": "Anthropic 模型 5m 写 1.25x · Nova 1.0x",
+        "readDiscount": "-90%（0.10x）",
+        "ttlOrStorage": "5 分钟 TTL 滑动刷新 · 无存储费",
+        "notes": "注意不同 AWS Region 与 Cross-Region Inference（如 US/EU/JP 前缀）存在单价差异。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch Inference 半价）",
+        "sla": "S3 输入输出异步交付",
+        "stacksWithCache": false,
+        "notes": "面向 Anthropic Claude、Amazon Nova、Meta Llama 等提供半价 S3 批处理推理。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "透传底层模型厂商长上下文阶梯（如部分模型 >200K 加价）",
+        "billingRule": "按调用区域端点所属费率与模型阈值结算",
+        "notes": "区域前缀（如 `jp.`、`eu.`、`us.`）比全局基准价往往有 0%~10% 区域溢价。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "按需无峰谷 · 支持 Provisioned Throughput（预置吞吐）",
+        "fastModeMultiplier": "Priority / Provisioned 按 Model Unit 小时合约计费",
+        "notes": "大流量稳态企业可签 1 个月或 6 个月 Provisioned Throughput 锁定低延迟与并发保障。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "思考 tokens 计入输出 tokens",
+        "webSearchFee": "Bedrock Knowledge Bases / Agents / Guardrails 另按字符数或千次评估计费",
+        "codeExecOrOther": "集成 Nova Canvas 生图 ($0.06/张)、Nova 2 Sonic 实时语音、Cohere/Amazon Rerank ($1~$2/1K 查询)",
+        "dataResidency": "严格 VPC 与 KMS 加密、AWS 全球数十个区域独立合规（满足 HIPAA/SOC2/GDPR）"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "AWS 统一月结账单（可用企业折扣 EDP 与 AWS Credits 抵扣）",
+        "freeTier": "无永久免费调用额度",
+        "rateLimitNotes": "企业选择 Bedrock 的核心原因是统一账单、EDP 折扣与数据零留存安全合规。"
+      }
+    }
+  },
+  {
+    "id": "google-vertex",
+    "name": "Google Cloud Vertex AI",
+    "nameZh": "GCP Vertex AI 企业平台",
+    "region": "cloud",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "officialDocsUrl": "https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "显式 Context Caching + 隐式缓存",
+        "writeMultiplier": "1.0x（按标准输入价创建，Claude on Vertex 1.25x）",
+        "readDiscount": "-75% ~ -95%",
+        "ttlOrStorage": "显式缓存收每小时存储费（Gemini 按容量/小时计费）",
+        "notes": "同时托管 Google Gemini 全系、Anthropic Claude（Partner Model）、xAI Grok 与 Llama。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Batch Prediction 半价）",
+        "sla": "BigQuery / GCS 异步批处理",
+        "stacksWithCache": false,
+        "notes": "可直接对接 GCS 与 BigQuery 进行大规模零运维批处理。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "遵循各自源模型阶梯（如 Gemini 3.1 Pro >200K 跳档）；部分区域端点加收 10%",
+        "billingRule": "Global Endpoint 执行原价，指定单区域端点（Regional）可能加价 10%",
+        "notes": "若无需数据驻留合规，优先使用 `global` endpoint 以避免区域溢价。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无峰谷 · 提供 Provisioned Throughput（GSU 预置吞吐）",
+        "fastModeMultiplier": "Priority 服务层加价，Flex 层半价",
+        "notes": "可通过 GCP 承诺使用折扣（CUD）降低长期大流量采购单价。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "思考 tokens 计入输出；Partner 模型遵循原厂规则",
+        "webSearchFee": "Vertex Grounding with Google Search（$35/1K 查询）与企业数据搜索",
+        "codeExecOrOther": "托管 Veo 视频、Chirp 3 语音转写（约 $0.016/分钟）、Gemini Embedding 2 多模态向量",
+        "dataResidency": "支持单区域数据驻留、VPC-SC、客户自管密钥 CMEK"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "GCP 账单月结（支持 GCP 新客 $300 赠金与企业大客户折扣）",
+        "freeTier": "无永久免费层（默认企业级零训练数据留存）",
+        "rateLimitNotes": "基于动态共享配额（DSQ）与预置吞吐混合调度，显著减少 429 限流。"
+      }
+    }
+  },
+  {
+    "id": "azure",
+    "name": "Azure AI Foundry",
+    "nameZh": "微软 Azure OpenAI / Foundry",
+    "region": "cloud",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "officialDocsUrl": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "自动 Prompt Caching（对齐 OpenAI）",
+        "writeMultiplier": "1.0x（无写溢价）",
+        "readDiscount": "-75% ~ -90%",
+        "ttlOrStorage": "5~10 分钟滑动 · 无存储费",
+        "notes": "支持 Global Standard 与 Data Zone（US/EU）部署；部分区域部署比 Global 贵约 10%。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "-50%（Global Batch 半价）",
+        "sla": "24 小时 SLA",
+        "stacksWithCache": false,
+        "notes": "Batch 独立配额池，不抢占实时业务 TPM。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "对齐 OpenAI 原厂 272K 长上下文阶梯",
+        "billingRule": "按单次请求长度落入区间结算",
+        "notes": "同时通过 Azure AI Foundry 托管 Grok、DeepSeek、Cohere、Mistral 等第三方模型。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无峰谷 · 提供 PTU（Provisioned Throughput Units）按小时/年包吞吐",
+        "fastModeMultiplier": "Priority Processing 对标 OpenAI Fast 模式加价",
+        "notes": "适合已签微软 MACC（Microsoft Azure Consumption Commitment）大客户消耗云承诺额。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "推理 tokens 按输出计费",
+        "webSearchFee": "Grounding with Bing Search 另按千次事务计费",
+        "codeExecOrOther": "内置 Azure Content Safety 内容安全审核可选",
+        "dataResidency": "支持 Global / Data Zone (US/EU) / Regional 严格地域部署"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "Azure 订阅月结（可用 MACC 企业承诺额度抵扣）",
+        "freeTier": "无永久免费 API",
+        "rateLimitNotes": "TPM 配额与区域算力池强绑定，需在控制台按部署调整。"
+      }
+    }
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "nameZh": "OpenRouter 聚合路由",
+    "region": "cloud",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://openrouter.ai/models",
+    "officialDocsUrl": "https://openrouter.ai/docs/features/prompt-caching",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "透传底层提供商缓存定价（OpenAI/Anthropic/Google/DeepSeek）",
+        "writeMultiplier": "透传原厂倍率（如 Anthropic 1.25x）",
+        "readDiscount": "透传原厂 0.05x~0.25x（支持 sticky routing 锁定缓存命中）",
+        "ttlOrStorage": "按底层所路由到的后端决定",
+        "notes": "支持指定 `provider.order` 或开启 `:floor`/`:nitro` 分别优先最便宜或最快节点。"
+      },
+      "batch": {
+        "supported": false,
+        "discount": "不支持原厂 5 折异步 Batch API",
+        "sla": "实时流式/同步接口",
+        "stacksWithCache": false,
+        "notes": "大规模离线批处理建议直连原厂或 Bedrock/Vertex Batch，而非经由聚合网关。"
+      },
+      "contextTiers": {
+        "hasTiers": true,
+        "thresholds": "透传所选中上游供应商的阶梯规则",
+        "billingRule": "部分开源权重模型由多家推理商（DeepInfra/Fireworks/Together）竞争报出统一或更低单价",
+        "notes": "同一模型可能由多家推理商供电，面板中单价通常指默认推荐路由价格。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "无平台统一峰谷（若路由至 DeepSeek 官方则可能触发，路由至第三方托管商则恒定）",
+        "fastModeMultiplier": "支持 `:nitro` 后缀路由至高吞吐后端",
+        "notes": "适合一把 Key 横评 470+ 款海内外闭源/开源模型并做容灾 Fallback。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "透传推理 tokens（按输出计费）",
+        "webSearchFee": "提供 `:online` 联网搜索插件，按千次搜索（$4/1K）额外加收",
+        "codeExecOrOther": "统一 OpenAI 兼容协议接入图像输入/输出与结构化 JSON",
+        "dataResidency": "可在隐私设置中屏蔽会记录 Prompt 的第三方推理节点（ZDR 零数据留存过滤）"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "预充值 Credits（购买 Credits 收约 5.5% 手续费；BYOK 自带密钥前 100 万次免抽成，超额收 5%）",
+        "freeTier": "提供数十款 `:free` 后缀限流免费开源模型供开发测试",
+        "rateLimitNotes": "模型本身价格与原厂一致（0% 加价），平台通过充值手续费与 BYOK 超额抽成盈利。"
+      }
+    }
+  },
+  {
+    "id": "specialized",
+    "name": "Specialized Modalities (Cohere / ElevenLabs / Voyage / Jina)",
+    "nameZh": "专项模态厂商（语音/向量/重排）",
+    "region": "global",
+    "nativeCurrency": "USD",
+    "officialPricingUrl": "https://cohere.com/pricing",
+    "officialDocsUrl": "https://elevenlabs.io/pricing/api",
+    "verifiedDate": "2026-12-09",
+    "mechanics": {
+      "caching": {
+        "mode": "不适用（Embedding / TTS / STT 为单次无状态推理）",
+        "writeMultiplier": "—",
+        "readDiscount": "—",
+        "ttlOrStorage": "无",
+        "notes": "向量与语音重排业务通常依赖本地应用层缓存（Redis/向量库）减少重复调用。"
+      },
+      "batch": {
+        "supported": true,
+        "discount": "OpenAI / Gemini Embedding 支持 5 折 Batch；ElevenLabs/Cohere 另行报价",
+        "sla": "24 小时（OpenAI/Gemini 向量批处理）",
+        "stacksWithCache": false,
+        "notes": "大规模知识库建库推荐优先使用 OpenAI text-embedding-3 或 Gemini Embedding Batch 5 折。"
+      },
+      "contextTiers": {
+        "hasTiers": false,
+        "thresholds": "按原生单位计量：字符 / 分钟 / 秒 / 图片张数 / 千次查询",
+        "billingRule": "视频按分辨率（480p/720p/1080p/4K）每秒分段；Rerank 按千次请求或 token",
+        "notes": "注意 Cohere Rerank v3.5/v4 按「每 1,000 次查询」计费（$2/1K），而 v5 与 Jina Reranker 已转为按输入 Token 计费。"
+      },
+      "peakAndSpeed": {
+        "hasPeakPricing": false,
+        "peakSchedule": "全天候统一费率",
+        "fastModeMultiplier": "ElevenLabs Turbo/Flash 价格仅为旗帜音质 v4 的 50%（$40 vs $80/1M 字符）",
+        "notes": "语音 TTS 选型需重点关注：按「输入字符」还是按「输出音频 Token」计费。"
+      },
+      "reasoningAndTools": {
+        "reasoningBilling": "不适用",
+        "webSearchFee": "—",
+        "codeExecOrOther": "ElevenLabs v4 $80/1M 字符；Whisper/GPT-4o Transcribe $0.006/$0.003 每分钟",
+        "dataResidency": "Cohere/ElevenLabs 企业版支持专有集群与 SOC2/HIPAA"
+      },
+      "billingAndFreeTier": {
+        "paymentModel": "按量 API 或月度字符/额度档位订阅",
+        "freeTier": "Voyage AI 首 2 亿 tokens 免费；Jina/Cohere/ElevenLabs 均提供免费测试配额",
+        "rateLimitNotes": "专项模型建议在比价表中切换至对应产品线页签查看原生计量单位。"
+      }
+    }
+  }
+]

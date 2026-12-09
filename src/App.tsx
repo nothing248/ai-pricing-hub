@@ -1,0 +1,168 @@
+import { AlertTriangle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ApiPricingTable } from './components/ApiPricingTable.tsx';
+import { ChangelogAndSources } from './components/ChangelogAndSources.tsx';
+import { CostSimulator } from './components/CostSimulator.tsx';
+import { MechanicsMatrix } from './components/MechanicsMatrix.tsx';
+import { ModelDetailDrawer } from './components/ModelDetailDrawer.tsx';
+import { Navigation, type ActiveTab } from './components/Navigation.tsx';
+import { SubscriptionCatalog } from './components/SubscriptionCatalog.tsx';
+import { TopBar } from './components/TopBar.tsx';
+import {
+  changelog,
+  mechanicsByVendorId,
+  pricingCatalog,
+  sourceHealth,
+  subscriptions,
+  vendorMechanics,
+} from './data/index.ts';
+import type { CatalogModel, CurrencyMode, ThemeMode, TokenUnitMode } from './types/pricing.ts';
+import { exportCatalogCsv, exportCatalogJson } from './utils/format.ts';
+
+const DEFAULT_SIM_IDS = [
+  'openai:gpt-6.2-sol',
+  'openai:gpt-6.2-astra',
+  'anthropic:claude-sonnet-5-5',
+  'anthropic:claude-haiku-5-5',
+  'google:gemini-4-carbon',
+  'google:gemini-3.8-flash',
+  'xai:grok-4.7',
+  'deepseek:deepseek-v4-pro',
+  'deepseek:deepseek-flash',
+  'alibaba-cn:qwen4-max',
+  'zhipuai:glm-5.4',
+  'moonshotai-cn:kimi-k3.1-pro',
+  'minimax-cn:MiniMax-M4',
+  'volcengine:doubao-seed-2-1-lite-260915',
+];
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('pricing');
+  const [currency, setCurrency] = useState<CurrencyMode>('USD');
+  const [unitMode, setUnitMode] = useState<TokenUnitMode>('per_1m');
+  const [theme, setTheme] = useState<ThemeMode>('light');
+  const [selectedModel, setSelectedModel] = useState<CatalogModel | null>(null);
+  const [selectedSimIds, setSelectedSimIds] = useState<string[]>(DEFAULT_SIM_IDS);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const usdToCny = pricingCatalog.fx.usdToCny || 6.685;
+  const scheduledAlert = changelog.find((e) => e.eventType === 'scheduled_alert');
+
+  const handleToggleSimModel = (modelId: string) => {
+    setSelectedSimIds((prev) =>
+      prev.includes(modelId) ? prev.filter((id) => id !== modelId) : [...prev, modelId],
+    );
+  };
+
+  const handleSimulateFromDrawer = (modelId: string) => {
+    setSelectedSimIds((prev) => (prev.includes(modelId) ? prev : [...prev, modelId]));
+    setSelectedModel(null);
+    setActiveTab('simulator');
+  };
+
+  return (
+    <div className="app-shell">
+      <TopBar
+        currency={currency}
+        onCurrencyChange={setCurrency}
+        unitMode={unitMode}
+        onUnitModeChange={setUnitMode}
+        theme={theme}
+        onThemeToggle={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        usdToCny={usdToCny}
+        generatedAt={pricingCatalog.generatedAt}
+        onExportCsv={() => exportCatalogCsv(pricingCatalog.models, currency, usdToCny)}
+        onExportJson={() => exportCatalogJson(pricingCatalog.models)}
+      />
+
+      <Navigation
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        counts={{
+          models: pricingCatalog.models.length,
+          vendors: vendorMechanics.length,
+          subscriptions: subscriptions.length,
+          changelog: changelog.length,
+        }}
+      />
+
+      <main className="main-container">
+        {scheduledAlert && (
+          <div className="alert-banner" role="region" aria-label="重要调价预警">
+            <div className="alert-banner-left">
+              <AlertTriangle size={16} />
+              <span>
+                <strong>{scheduledAlert.date} 预警：</strong>
+                {scheduledAlert.title} — {scheduledAlert.oldPrice} → {scheduledAlert.newPrice}
+              </span>
+            </div>
+            <button
+              id="btn-banner-view-changelog"
+              type="button"
+              className="alert-link-btn"
+              onClick={() => setActiveTab('changelog')}
+            >
+              查看调价明细 →
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'pricing' && (
+          <ApiPricingTable
+            models={pricingCatalog.models}
+            mechanicsByVendor={mechanicsByVendorId}
+            currency={currency}
+            unitMode={unitMode}
+            usdToCny={usdToCny}
+            generatedAt={pricingCatalog.generatedAt}
+            selectedModelId={selectedModel?.id ?? null}
+            onSelectModel={setSelectedModel}
+          />
+        )}
+
+        {activeTab === 'mechanics' && <MechanicsMatrix vendors={vendorMechanics} />}
+
+        {activeTab === 'subscriptions' && (
+          <SubscriptionCatalog
+            plans={subscriptions}
+            currency={currency}
+            usdToCny={usdToCny}
+          />
+        )}
+
+        {activeTab === 'simulator' && (
+          <CostSimulator
+            models={pricingCatalog.models}
+            currency={currency}
+            usdToCny={usdToCny}
+            selectedSimIds={selectedSimIds}
+            onToggleSimModel={handleToggleSimModel}
+          />
+        )}
+
+        {activeTab === 'changelog' && (
+          <ChangelogAndSources
+            events={changelog}
+            catalog={pricingCatalog}
+            sourceHealth={sourceHealth}
+          />
+        )}
+      </main>
+
+      <ModelDetailDrawer
+        model={selectedModel}
+        allModels={pricingCatalog.models}
+        mechanics={selectedModel ? mechanicsByVendorId.get(selectedModel.vendorId) : undefined}
+        currency={currency}
+        unitMode={unitMode}
+        usdToCny={usdToCny}
+        onClose={() => setSelectedModel(null)}
+        onSelectModel={setSelectedModel}
+        onSimulateModel={handleSimulateFromDrawer}
+      />
+    </div>
+  );
+}

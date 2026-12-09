@@ -1,0 +1,46 @@
+name: Sync AI Pricing Data
+
+on:
+  schedule:
+    # 每日 UTC 02:00（北京时间 10:00）自动同步一次
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pricing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync live pricing and check official sources
+        run: |
+          npm run sync
+          npm run check-sources
+          npm run verify:data
+
+      - name: Commit and push updated pricing data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet src/data/generated public/data; then
+            echo "No pricing or source-health changes detected."
+            exit 0
+          fi
+          TOTAL_MODELS=$(node -e "console.log(require('./src/data/generated/pricing-catalog.json').stats.totalModels)")
+          CHANGELOG_COUNT=$(node -e "console.log(require('./src/data/generated/changelog.json').length)")
+          git add src/data/generated public/data
+          git commit -m "chore(data): daily pricing sync (${TOTAL_MODELS} models, ${CHANGELOG_COUNT} changelog events)"
+          git push
