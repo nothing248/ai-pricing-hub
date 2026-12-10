@@ -12,6 +12,7 @@ import {
   changelog,
   mechanicsByVendorId,
   pricingCatalog,
+  regionalPromos,
   sourceHealth,
   subscriptions,
   vendorMechanics,
@@ -128,6 +129,7 @@ export default function App() {
         {activeTab === 'subscriptions' && (
           <SubscriptionCatalog
             plans={subscriptions}
+            promos={regionalPromos}
             currency={currency}
             usdToCny={usdToCny}
           />

@@ -937,6 +937,223 @@ select {
   color: var(--ink-muted);
 }
 
+/* Subscriptions Tab & Regional Promo Radar */
+.sub-tab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.promo-radar-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.promo-radar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.promo-disclaimer {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.promo-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.promo-card-soon {
+  border-left: 3px solid var(--warn);
+}
+
+.promo-card-expired {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.promo-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.promo-price-box {
+  text-align: right;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.promo-price-regular {
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.promo-price-deal {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.promo-price-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.promo-elig-list {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.promo-risk-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.promo-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.promo-archive-section {
+  border-top: 1px solid var(--border);
+}
+
+.promo-archive-toggle {
+  width: 100%;
+  border: none;
+  background: var(--bg-subtle);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.promo-archive-toggle:hover {
+  color: var(--ink-primary);
+}
+
+.promo-inline-strip {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--warn-soft);
+  overflow: hidden;
+}
+
+.promo-inline-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warn);
+  cursor: pointer;
+  text-align: left;
+}
+
+.promo-inline-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.promo-inline-preview {
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.promo-inline-list {
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promo-inline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.promo-inline-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.promo-inline-item-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.promo-inline-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 @media (max-width: 1040px) {
   .sim-layout {
     grid-template-columns: 1fr;
@@ -963,7 +1180,18 @@ select {
     grid-template-columns: 1fr;
     gap: 6px;
   }
-  .sub-grid {
+  .sub-grid,
+  .promo-grid {
     grid-template-columns: 1fr;
+  }
+  .promo-card-top {
+    flex-direction: column;
+  }
+  .promo-price-box {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .promo-price-tags {
+    justify-content: flex-start;
   }
 }

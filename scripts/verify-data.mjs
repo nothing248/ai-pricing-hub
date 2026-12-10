@@ -3,6 +3,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { calculateModelMonthlyCost } from '../src/utils/calculator.ts';
+import {
+  daysUntilExpiry,
+  getPromoRuntimeStatus,
+  getStaleLivePromos,
+  getTodayIsoDate,
+  parseIsoDateUtcMs,
+  partitionPromos,
+} from '../src/utils/promos.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -11,6 +19,9 @@ async function main() {
   const catalog = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/generated/pricing-catalog.json'), 'utf-8'));
   const mechanics = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/curated/vendor-mechanics.json'), 'utf-8'));
   const subscriptions = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/curated/subscriptions.json'), 'utf-8'));
+  const regionalPromos = JSON.parse(
+    await fs.readFile(path.join(ROOT, 'src/data/curated/regional-promos.json'), 'utf-8'),
+  );
   const changelog = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/generated/changelog.json'), 'utf-8'));
   const sourceHealth = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/generated/source-health.json'), 'utf-8'));
 
@@ -62,6 +73,104 @@ async function main() {
   assert.ok(changelog.length >= 10, 'Expected at least 10 changelog records');
   assert.ok(sourceHealth.total >= 14, 'Expected source health report for all vendors');
   assert.ok(catalog.fx?.usdToCny > 5 && catalog.fx?.usdToCny < 10, `Unexpected FX rate: ${catalog.fx?.usdToCny}`);
+
+  // 4b. Validate regional-promos.json schema & referential integrity
+  assert.ok(
+    Array.isArray(regionalPromos) && regionalPromos.length >= 8,
+    'Expected at least 8 regional promo records',
+  );
+  const subscriptionById = new Map(subscriptions.map((s) => [s.id, s]));
+  const validPromoTypes = new Set([
+    'regional_intro',
+    'student',
+    'regional_pricing',
+    'hardware_partner',
+    'first_purchase',
+  ]);
+  const validRiskLevels = new Set(['low', 'medium', 'high']);
+  const validChannelTypes = new Set(['official_first_party', 'official_partner']);
+  const validRegionScopes = new Set(['global', 'china', 'emerging', 'turkey', 'multi_region']);
+  const seenPromoIds = new Set();
+
+  for (const promo of regionalPromos) {
+    assert.ok(promo.id && !seenPromoIds.has(promo.id), `Duplicate or empty promo id: ${promo.id}`);
+    seenPromoIds.add(promo.id);
+
+    const parentSub = subscriptionById.get(promo.subscriptionId);
+    assert.ok(parentSub, `Promo ${promo.id} references unknown subscriptionId: ${promo.subscriptionId}`);
+    assert.equal(
+      parentSub.vendorId,
+      promo.vendorId,
+      `Promo ${promo.id} vendorId (${promo.vendorId}) mismatches subscription vendorId (${parentSub.vendorId})`,
+    );
+
+    assert.ok(validPromoTypes.has(promo.promoType), `Invalid promoType on ${promo.id}: ${promo.promoType}`);
+    assert.ok(validRiskLevels.has(promo.riskLevel), `Invalid riskLevel on ${promo.id}: ${promo.riskLevel}`);
+    assert.ok(validChannelTypes.has(promo.channelType), `Invalid channelType on ${promo.id}: ${promo.channelType}`);
+    assert.ok(validRegionScopes.has(promo.regionScope), `Invalid regionScope on ${promo.id}: ${promo.regionScope}`);
+    assert.ok(
+      Number.isFinite(parseIsoDateUtcMs(promo.verifiedDate)),
+      `Invalid verifiedDate on ${promo.id}: ${promo.verifiedDate}`,
+    );
+    if (promo.expiresAt !== null) {
+      assert.ok(
+        Number.isFinite(parseIsoDateUtcMs(promo.expiresAt)),
+        `Invalid expiresAt on ${promo.id}: ${promo.expiresAt}`,
+      );
+    }
+    assert.ok(
+      typeof promo.sourceUrl === 'string' && promo.sourceUrl.startsWith('https://'),
+      `Promo ${promo.id} sourceUrl must use https://`,
+    );
+    assert.ok(
+      Array.isArray(promo.eligibility) &&
+        promo.eligibility.length > 0 &&
+        promo.eligibility.every((item) => typeof item === 'string' && item.trim().length > 0),
+      `Promo ${promo.id} must have a non-empty eligibility string array`,
+    );
+  }
+
+  // 4c. Unit tests for regional promo expiry & staleness logic
+  const studentPromo = regionalPromos.find((p) => p.id === 'google-ai-pro-student-1y');
+  const zhipuPromo = regionalPromos.find((p) => p.id === 'zhipu-glm-flash-50pct-promo');
+  const turkeyProPromo = regionalPromos.find((p) => p.id === 'google-ai-pro-turkey-3m');
+  const expiredIndiaPromo = regionalPromos.find((p) => p.id === 'expired-chatgpt-go-india-1y');
+  assert.ok(studentPromo && zhipuPromo && turkeyProPromo && expiredIndiaPromo);
+
+  assert.equal(getPromoRuntimeStatus(studentPromo, '2026-12-09'), 'expiring_soon');
+  assert.equal(daysUntilExpiry(studentPromo.expiresAt, '2026-12-09'), 22);
+  assert.equal(getPromoRuntimeStatus(zhipuPromo, '2026-12-09'), 'expiring_soon');
+  assert.equal(daysUntilExpiry(zhipuPromo.expiresAt, '2026-12-09'), 15);
+  assert.equal(getPromoRuntimeStatus(turkeyProPromo, '2026-12-09'), 'active');
+  assert.equal(getPromoRuntimeStatus(expiredIndiaPromo, '2026-12-09'), 'expired');
+
+  const partDec09 = partitionPromos(regionalPromos, '2026-12-09');
+  assert.equal(partDec09.live.length, 9, 'Expected 9 live promos on 2026-12-09');
+  assert.equal(partDec09.expired.length, 3, 'Expected 3 expired promos on 2026-12-09');
+  assert.equal(
+    partDec09.expiringSoon[0]?.id,
+    'zhipu-glm-flash-50pct-promo',
+    'Expected soonest-expiring promo first',
+  );
+
+  // Rollover check on 2027-01-01
+  assert.equal(getPromoRuntimeStatus(studentPromo, '2027-01-01'), 'expired');
+  const partJan01 = partitionPromos(regionalPromos, '2027-01-01');
+  assert.ok(partJan01.expired.some((p) => p.id === 'google-ai-pro-student-1y'));
+  assert.ok(!partJan01.live.some((p) => p.id === 'google-ai-pro-student-1y'));
+
+  // Staleness helper test
+  assert.ok(
+    getStaleLivePromos(regionalPromos, '2027-02-01', 30).length > 0,
+    'Expected stale live promos when verifiedDate is >30 days old',
+  );
+
+  const staleNow = getStaleLivePromos(regionalPromos, getTodayIsoDate(), 30);
+  if (staleNow.length > 0) {
+    console.warn(
+      `[verify] Warning: ${staleNow.length} live promo(s) verified >30 days ago: ${staleNow.map((p) => p.id).join(', ')}`,
+    );
+  }
 
   // 5. Unit tests for calculator engine
   const gpt62 = catalog.models.find((m) => m.id === 'openai:gpt-6.2-sol');
@@ -148,7 +257,7 @@ async function main() {
   );
 
   console.log(
-    `[verify] All assertions passed! Verified ${catalog.models.length} models across ${presentVendors.size} platforms and 4 calculator scenarios.`,
+    `[verify] All assertions passed! Verified ${catalog.models.length} models across ${presentVendors.size} platforms, ${regionalPromos.length} regional promos (expiry & staleness checks), and 4 calculator scenarios.`,
   );
 }
 
@@ -156,3 +265,4 @@ main().catch((err) => {
   console.error('[verify] Assertion failed:', err);
   process.exit(1);
 });
+

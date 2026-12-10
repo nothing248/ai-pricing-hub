@@ -241,3 +241,40 @@ export interface SimulationBreakdown {
   appliedTierLabel: string | null;
   peakMultiplierApplied: number;
 }
+
+export type PromoType =
+  | 'regional_intro'
+  | 'student'
+  | 'regional_pricing'
+  | 'hardware_partner'
+  | 'first_purchase';
+
+export type PromoRiskLevel = 'low' | 'medium' | 'high';
+export type PromoChannelType = 'official_first_party' | 'official_partner';
+export type PromoRuntimeStatus = 'active' | 'expiring_soon' | 'expired';
+
+export interface RegionalPromo {
+  id: string;
+  subscriptionId: string;
+  vendorId: string;
+  vendorName: string;
+  planDisplayName: string;
+  title: string;
+  regionLabel: string;
+  regionScope: 'global' | 'china' | 'emerging' | 'turkey' | 'multi_region';
+  promoType: PromoType;
+  channelType: PromoChannelType;
+  regularPriceLabel: string;
+  promoPriceLabel: string;
+  savingsHighlight: string;
+  durationLabel: string;
+  eligibility: string[];
+  riskLevel: PromoRiskLevel;
+  riskNote: string;
+  caveats: string;
+  verifiedDate: string;
+  expiresAt: string | null;
+  expiryLabel: string;
+  sourceUrl: string;
+}
+
