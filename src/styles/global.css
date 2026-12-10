@@ -993,20 +993,40 @@ select {
   border-style: dashed;
 }
 
-.promo-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.promo-price-box {
-  text-align: right;
-  flex-shrink: 0;
+.promo-card-head {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  gap: 7px;
+}
+
+.promo-price-band {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.promo-price-band-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.promo-price-arrow {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.promo-price-band-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .promo-price-regular {
@@ -1016,18 +1036,9 @@ select {
 }
 
 .promo-price-deal {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-primary);
-}
-
-.promo-price-tags {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-top: 2px;
 }
 
 .promo-elig-list {
@@ -1109,10 +1120,17 @@ select {
   flex: 1;
 }
 
+.promo-inline-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .promo-inline-preview {
   font-weight: 500;
   font-size: 11px;
   color: var(--ink-secondary);
+  min-width: 0;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1183,15 +1201,5 @@ select {
   .sub-grid,
   .promo-grid {
     grid-template-columns: 1fr;
-  }
-  .promo-card-top {
-    flex-direction: column;
-  }
-  .promo-price-box {
-    align-items: flex-start;
-    text-align: left;
-  }
-  .promo-price-tags {
-    justify-content: flex-start;
   }
 }

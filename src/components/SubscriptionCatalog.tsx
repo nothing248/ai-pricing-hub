@@ -193,12 +193,16 @@ export function SubscriptionCatalog({
                       >
                         <span className="promo-inline-toggle-left">
                           <Tag size={12} style={{ flexShrink: 0 }} />
-                          <span>区域限时优惠 ({planLivePromos.length})</span>
+                          <span className="promo-inline-label">区域限时优惠 ({planLivePromos.length})</span>
                           <span className="promo-inline-preview">
                             {planLivePromos.map((item) => `${item.regionLabel} · ${item.savingsHighlight}`).join(' / ')}
                           </span>
                         </span>
-                        {isPromoExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                        {isPromoExpanded ? (
+                          <ChevronUp size={13} style={{ flexShrink: 0 }} />
+                        ) : (
+                          <ChevronDown size={13} style={{ flexShrink: 0 }} />
+                        )}
                       </button>
 
                       {isPromoExpanded && (

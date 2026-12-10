@@ -143,39 +143,40 @@ export function RegionalPromoRadar({ promos }: RegionalPromoRadarProps) {
                     key={promo.id}
                     className={`promo-card ${isSoon ? 'promo-card-soon' : ''}`}
                   >
-                    <div className="promo-card-top">
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                          <span className="badge badge-info">
-                            <Globe size={11} />
-                            {promo.regionLabel}
+                    <div className="promo-card-head">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <span className="badge badge-info">
+                          <Globe size={11} />
+                          {promo.regionLabel}
+                        </span>
+                        <span className="badge badge-neutral">
+                          {PROMO_TYPE_LABELS[promo.promoType]}
+                        </span>
+                        {isSoon && daysLeft !== null ? (
+                          <span className="badge badge-warn mono">
+                            <Clock size={11} />
+                            {daysLeft === 0 ? '今日截止' : `剩 ${daysLeft} 天截止`}
                           </span>
-                          <span className="badge badge-neutral">
-                            {PROMO_TYPE_LABELS[promo.promoType]}
-                          </span>
-                          {isSoon && daysLeft !== null ? (
-                            <span className="badge badge-warn mono">
-                              <Clock size={11} />
-                              {daysLeft === 0 ? '今日截止' : `剩 ${daysLeft} 天截止`}
-                            </span>
-                          ) : (
-                            <span className="badge badge-good">进行中</span>
-                          )}
-                        </div>
-                        <h3 style={{ margin: '7px 0 0', fontSize: '14px', fontWeight: 700, lineHeight: 1.35 }}>
-                          {promo.planDisplayName} · {promo.title}
-                        </h3>
+                        ) : (
+                          <span className="badge badge-good">进行中</span>
+                        )}
                       </div>
+                      <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 700, lineHeight: 1.35 }}>
+                        {promo.planDisplayName} · {promo.title}
+                      </h3>
+                    </div>
 
-                      <div className="promo-price-box mono">
-                        <div className="promo-price-regular">{promo.regularPriceLabel}</div>
-                        <div className="promo-price-deal">{promo.promoPriceLabel}</div>
-                        <div className="promo-price-tags">
-                          <span className="badge badge-good">{promo.savingsHighlight}</span>
-                          <span style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
-                            {promo.durationLabel}
-                          </span>
-                        </div>
+                    <div className="promo-price-band mono">
+                      <div className="promo-price-band-main">
+                        <span className="promo-price-regular">{promo.regularPriceLabel}</span>
+                        <span className="promo-price-arrow">→</span>
+                        <span className="promo-price-deal">{promo.promoPriceLabel}</span>
+                      </div>
+                      <div className="promo-price-band-meta">
+                        <span className="badge badge-good">{promo.savingsHighlight}</span>
+                        <span style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
+                          {promo.durationLabel}
+                        </span>
                       </div>
                     </div>
 
@@ -245,31 +246,32 @@ export function RegionalPromoRadar({ promos }: RegionalPromoRadarProps) {
                 <div className="promo-grid">
                   {partitioned.expired.map((promo) => (
                     <article key={promo.id} className="promo-card promo-card-expired">
-                      <div className="promo-card-top">
-                        <div style={{ minWidth: 0, flex: 1 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                            <span className="badge badge-neutral">已结束</span>
-                            <span className="badge badge-info">
-                              <Globe size={11} />
-                              {promo.regionLabel}
-                            </span>
-                            <span className="badge badge-neutral">
-                              {PROMO_TYPE_LABELS[promo.promoType]}
-                            </span>
-                          </div>
-                          <h3 style={{ margin: '7px 0 0', fontSize: '14px', fontWeight: 700, lineHeight: 1.35 }}>
-                            {promo.planDisplayName} · {promo.title}
-                          </h3>
+                      <div className="promo-card-head">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                          <span className="badge badge-neutral">已结束</span>
+                          <span className="badge badge-info">
+                            <Globe size={11} />
+                            {promo.regionLabel}
+                          </span>
+                          <span className="badge badge-neutral">
+                            {PROMO_TYPE_LABELS[promo.promoType]}
+                          </span>
                         </div>
+                        <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 700, lineHeight: 1.35 }}>
+                          {promo.planDisplayName} · {promo.title}
+                        </h3>
+                      </div>
 
-                        <div className="promo-price-box mono">
-                          <div className="promo-price-regular">{promo.regularPriceLabel}</div>
-                          <div className="promo-price-deal" style={{ color: 'var(--ink-muted)' }}>
+                      <div className="promo-price-band mono">
+                        <div className="promo-price-band-main">
+                          <span className="promo-price-regular">{promo.regularPriceLabel}</span>
+                          <span className="promo-price-arrow">→</span>
+                          <span className="promo-price-deal" style={{ color: 'var(--ink-muted)' }}>
                             {promo.promoPriceLabel}
-                          </div>
-                          <div className="promo-price-tags">
-                            <span className="badge badge-neutral">{promo.savingsHighlight}</span>
-                          </div>
+                          </span>
+                        </div>
+                        <div className="promo-price-band-meta">
+                          <span className="badge badge-neutral">{promo.savingsHighlight}</span>
                         </div>
                       </div>
 
