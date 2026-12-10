@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T03:18:11.796Z",
+  "checkedAt": "2026-12-10T03:44:50.097Z",
   "total": 15,
   "reachable": 15,
   "botProtected": 0,
@@ -13,10 +13,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 202,
+      "latencyMs": 217,
       "fingerprint": "032ba2acb17d",
-      "checkedAt": "2026-12-10T03:18:03.652Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:41.787Z",
+      "contentChanged": false
     },
     {
       "vendorId": "anthropic",
@@ -26,9 +26,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 246,
-      "fingerprint": "5201b0307600",
-      "checkedAt": "2026-12-10T03:18:03.752Z",
+      "latencyMs": 295,
+      "fingerprint": "031c88707f0d",
+      "checkedAt": "2026-12-10T03:44:41.925Z",
       "contentChanged": true
     },
     {
@@ -39,9 +39,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1060,
-      "fingerprint": "f30db8731ff3",
-      "checkedAt": "2026-12-10T03:18:04.568Z",
+      "latencyMs": 875,
+      "fingerprint": "5cf024d5d4bc",
+      "checkedAt": "2026-12-10T03:44:42.507Z",
       "contentChanged": true
     },
     {
@@ -52,9 +52,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1188,
-      "fingerprint": "57c3003233cb",
-      "checkedAt": "2026-12-10T03:18:04.698Z",
+      "latencyMs": 1029,
+      "fingerprint": "8c4dcd8e7d6e",
+      "checkedAt": "2026-12-10T03:44:42.663Z",
       "contentChanged": true
     },
     {
@@ -65,9 +65,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1194,
+      "latencyMs": 1530,
       "fingerprint": "42018c642fa5",
-      "checkedAt": "2026-12-10T03:18:04.706Z",
+      "checkedAt": "2026-12-10T03:44:43.166Z",
       "contentChanged": false
     },
     {
@@ -78,10 +78,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 2286,
+      "latencyMs": 2409,
       "fingerprint": "7d99af3a14fd",
-      "checkedAt": "2026-12-10T03:18:05.799Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:44.047Z",
+      "contentChanged": false
     },
     {
       "vendorId": "volcengine",
@@ -91,10 +91,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 5187,
+      "latencyMs": 3767,
       "fingerprint": "ba09aafff937",
-      "checkedAt": "2026-12-10T03:18:08.701Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:45.406Z",
+      "contentChanged": false
     },
     {
       "vendorId": "zhipuai",
@@ -104,10 +104,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 661,
+      "latencyMs": 696,
       "fingerprint": "51758ffe9fcc",
-      "checkedAt": "2026-12-10T03:18:04.177Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:42.337Z",
+      "contentChanged": false
     },
     {
       "vendorId": "moonshotai-cn",
@@ -117,10 +117,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 3556,
+      "latencyMs": 3948,
       "fingerprint": "15809db65b43",
-      "checkedAt": "2026-12-10T03:18:07.073Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:45.590Z",
+      "contentChanged": false
     },
     {
       "vendorId": "minimax-cn",
@@ -130,10 +130,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 7012,
+      "latencyMs": 5047,
       "fingerprint": "bd78ccef3689",
-      "checkedAt": "2026-12-10T03:18:10.532Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:46.692Z",
+      "contentChanged": false
     },
     {
       "vendorId": "amazon-bedrock",
@@ -143,9 +143,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1073,
-      "fingerprint": "15cd825a5b76",
-      "checkedAt": "2026-12-10T03:18:04.595Z",
+      "latencyMs": 931,
+      "fingerprint": "f719b509a0c8",
+      "checkedAt": "2026-12-10T03:44:42.577Z",
       "contentChanged": true
     },
     {
@@ -156,9 +156,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1434,
-      "fingerprint": "1043d70aad15",
-      "checkedAt": "2026-12-10T03:18:04.956Z",
+      "latencyMs": 1134,
+      "fingerprint": "d6adc7a6a52c",
+      "checkedAt": "2026-12-10T03:44:42.782Z",
       "contentChanged": true
     },
     {
@@ -169,9 +169,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 8273,
-      "fingerprint": "2c91c95ec13a",
-      "checkedAt": "2026-12-10T03:18:11.796Z",
+      "latencyMs": 8448,
+      "fingerprint": "75442725d7f7",
+      "checkedAt": "2026-12-10T03:44:50.097Z",
       "contentChanged": true
     },
     {
@@ -182,9 +182,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1090,
-      "fingerprint": "d35805bd0840",
-      "checkedAt": "2026-12-10T03:18:04.614Z",
+      "latencyMs": 845,
+      "fingerprint": "2475360b0738",
+      "checkedAt": "2026-12-10T03:44:42.495Z",
       "contentChanged": true
     },
     {
@@ -195,10 +195,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1168,
+      "latencyMs": 982,
       "fingerprint": "7d0b7e9e947c",
-      "checkedAt": "2026-12-10T03:18:04.693Z",
-      "contentChanged": true
+      "checkedAt": "2026-12-10T03:44:42.633Z",
+      "contentChanged": false
     }
   ]
 }

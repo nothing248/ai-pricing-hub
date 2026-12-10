@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:17:58.024Z",
+  "generatedAt": "2026-12-10T03:44:41.264Z",
   "fx": {
     "base": "USD",
     "usdToCny": 6.6856,
@@ -38,32 +38,32 @@
       "name": "models.dev",
       "url": "https://models.dev/api.json",
       "status": "ok",
-      "latencyMs": 612,
-      "fetchedAt": "2026-12-10T03:17:57.964Z",
+      "latencyMs": 602,
+      "fetchedAt": "2026-12-10T03:44:41.201Z",
       "recordCount": 329
     },
     {
       "name": "LiteLLM",
       "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
       "status": "ok",
-      "latencyMs": 329,
-      "fetchedAt": "2026-12-10T03:17:57.756Z",
+      "latencyMs": 292,
+      "fetchedAt": "2026-12-10T03:44:40.954Z",
       "recordCount": 7488
     },
     {
       "name": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": "ok",
-      "latencyMs": 170,
-      "fetchedAt": "2026-12-10T03:17:57.599Z",
-      "recordCount": 475
+      "latencyMs": 150,
+      "fetchedAt": "2026-12-10T03:44:40.814Z",
+      "recordCount": 474
     },
     {
       "name": "ExchangeRate",
       "url": "https://open.er-api.com/v6/latest/USD",
       "status": "ok",
-      "latencyMs": 535,
-      "fetchedAt": "2026-12-10T03:17:57.967Z",
+      "latencyMs": 538,
+      "fetchedAt": "2026-12-10T03:44:41.204Z",
       "recordCount": 166
     }
   ],
@@ -6339,9 +6339,9 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.52404,
+        "input": 0.5139,
         "output": 1.5639,
-        "diffInputPct": -20.6,
+        "diffInputPct": -22.1,
         "diffOutputPct": -21
       },
       "mechanicsTags": [
@@ -8557,9 +8557,9 @@
       "supportsCache": false,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.52404,
+        "input": 0.5139,
         "output": 1.5639,
-        "diffInputPct": -68.2,
+        "diffInputPct": -68.9,
         "diffOutputPct": -52.6
       },
       "mechanicsTags": [],
@@ -8618,9 +8618,9 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.52404,
+        "input": 0.5139,
         "output": 1.5639,
-        "diffInputPct": -70.8,
+        "diffInputPct": -71.4,
         "diffOutputPct": -56.5
       },
       "mechanicsTags": [],
