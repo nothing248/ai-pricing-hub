@@ -2,6 +2,14 @@
 
 一站式集成海外与国内主流大模型及云/聚合平台的 **API 实时价格、收费机制拆解、订阅/Coding Plan 套餐、月度成本模拟器与自动更新监测流水线**。
 
+- **在线看板**：[https://nothing248.github.io/ai-pricing-hub/](https://nothing248.github.io/ai-pricing-hub/)
+- **公开数据源（JSON API）**：
+  - 全量价格目录：[pricing-catalog.json](https://nothing248.github.io/ai-pricing-hub/data/pricing-catalog.json)
+  - 调价日志与预警：[changelog.json](https://nothing248.github.io/ai-pricing-hub/data/changelog.json)
+  - 官网探活指纹：[source-health.json](https://nothing248.github.io/ai-pricing-hub/data/source-health.json)
+
+---
+
 ## 覆盖范围
 
 - **海外官方 API**：OpenAI (GPT-6.2/6.1/Sora/Image/Realtime)、Anthropic (Claude Fable/Opus/Sonnet/Haiku)、Google Gemini API (Gemini 4/3.8/Veo/TTS/Embedding)、xAI (Grok 4.7/Imagine)
@@ -9,6 +17,20 @@
 - **云与聚合平台**：AWS Bedrock、GCP Vertex AI、Azure AI Foundry、OpenRouter（含直连 vs OpenRouter 价差对比）
 - **专项模态厂商**：ElevenLabs (TTS/STT)、Cohere (Embed/Rerank)、Voyage AI、Jina AI
 - **订阅与 Coding Plan**：ChatGPT Go/Plus/Pro/Business、Claude Pro/Max/Ultra、Google AI Plus/Pro/Ultra、Grok Build (原 Cursor)、GitHub Copilot、百炼 Token Plan / Coding Plan、火山方舟 Agent Plan、智谱 GLM Coding Plan、Kimi Code、MiniMax Token Plan
+
+---
+
+## Agent 交接与维护文档
+
+如果本项目交由其他 AI Agent 或工程人员接手维护，请**优先阅读以下文档**：
+
+| 文档 | 内容摘要 |
+| :--- | :--- |
+| [`AGENTS.md`](AGENTS.md) | **接手必读总入口**：技术栈约束、核心不变量、提交前验证门禁 |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 数据流水线、目录地图、多源去重策略与成本模拟器数学公式 |
+| [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) | `curated/` 与 `generated/` 全部 JSON Schema、字段枚举及 Diff 降噪阈值 |
+| [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) | 新增厂商/模型/模态、页面指纹变更处置、2027-01-01 到期清理等 8 大 SOP |
+| [`docs/HANDOVER_STATUS.md`](docs/HANDOVER_STATUS.md) | 当前线上基线快照、时间敏感调价日历、已知告警及演进路线 |
 
 ---
 
@@ -52,17 +74,19 @@ npm run dev
 # 6. 构建常规静态站点 (dist/) 或单文件离线 HTML (dist-standalone/)
 npm run build
 npm run build:standalone
+
+# 7. 运行代码规范检查
+npm run lint
 ```
 
 ---
 
-## 推送到 GitHub 并开启自动更新与在线托管
+## 自动更新与 GitHub Pages 部署说明
 
-1. 将本仓库推送至 GitHub（默认主分支 `main`）：
-   ```bash
-   git remote add origin https://github.com/<你的账号>/ai-pricing-hub.git
-   git push -u origin main
-   ```
-2. 在 GitHub 仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**。
-3. `.github/workflows/update-pricing.yml` 将于每日 **UTC 02:00（北京时间 10:00）** 自动拉取最新价格、检测官方定价页指纹并提交更新到仓库；每次推送或数据提交都会自动触发 `.github/workflows/deploy-pages.yml` 重新部署在线看板。
-4. 如需手动校准厂商最新订阅档位或新增计费细则，直接编辑 `src/data/curated/` 下的 JSON 文件并运行 `npm run verify:data` 即可。
+- 仓库：`https://github.com/nothing248/ai-pricing-hub`
+- `.github/workflows/update-pricing.yml`：每日 **UTC 02:00（北京时间 10:00）** 自动运行同步、官网探活与校验，若检测到数据或页面指纹更新将自动提交回 `main`。
+- `.github/workflows/deploy-pages.yml`：监听 `main` 分支推送以及 `Sync AI Pricing Data` 工作流完成事件（`workflow_run`），自动构建并部署到 GitHub Pages。
+- 手动即时同步更新：
+  ```bash
+  gh workflow run update-pricing.yml --repo nothing248/ai-pricing-hub
+  ```

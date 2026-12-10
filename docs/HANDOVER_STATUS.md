@@ -1,0 +1,49 @@
+# 交接基线状态、时间敏感待办与演进路线 (`HANDOVER_STATUS.md`)
+
+## 1. 当前上线基线快照（截至 `2026-12-09`）
+
+- **GitHub 仓库**：`https://github.com/nothing248/ai-pricing-hub`（`main` 分支）
+- **在线站点**：`https://nothing248.github.io/ai-pricing-hub/`（GitHub Pages `workflow` 模式，强制 HTTPS）
+- **最近代码基线 Commit**：`f4d2f00`（`ci: trigger Pages deploy automatically after daily pricing sync`）
+- **数据集规模快照**：
+  - 模型总数：**397 款**（`llm: 333`, `audio: 24`, `embedding: 15`, `image: 14`, `video: 11`）
+  - 覆盖平台：**15 个**（10 家官方直连 + 3 家企业云 + OpenRouter 聚合 + 专项模态厂商）
+  - 订阅与 Coding Plan：**24 档**
+  - 调价日志：**13 条**（11 条人工核验基准 + 2 条 OpenRouter 实时自动监测 Diff）
+  - 实时汇率：`1 USD = 6.6849 CNY`（来源 `open.er-api.com`）
+- **自动化运维状态**：
+  - `Sync AI Pricing Data` (`update-pricing.yml`)：`active`，每日 UTC 02:00（北京时间 10:00）定时运行
+  - `Deploy Pricing Dashboard to GitHub Pages` (`deploy-pages.yml`)：`active`，支持 `push` 与 `workflow_run` 自动级联重部署
+  - 15 个官方定价页探活：`15/15 reachable`（HTTP 200）
+
+---
+
+## 2. 时间敏感待办清单（重要！）
+
+以下日期节点对应各厂商已公布的政策变化，临近或到期后请按 [`OPERATIONS_RUNBOOK.md`](OPERATIONS_RUNBOOK.md) 进行核对与更新：
+
+| 目标日期 | 涉及厂商与项目 | 待办事项与受影响文件 |
+| :--- | :--- | :--- |
+| **`2026-12-15`** | Google Gemini 4 Argon | 核实 Argon 是否已正式停止直调并全量路由至 Carbon；检查 `models.dev` 与 `vendor-mechanics.json` 描述。 |
+| **`2026-12-24`** | 智谱 GLM-5.3-Flash (Coding Plan) | 11/24–12/24 期间 Flash 按原积分系数 50% 抵扣活动结束，核对官方是否公布新系数并更新 `subscriptions.json`。 |
+| **`2026-12-31`** | OpenAI ChatGPT Business | Business 席位 Fast 模式按标准倍率计费的优惠期截止，核对新一年费率并更新 `subscriptions.json`。 |
+| **`2027-01-01`** | **Google Gemini 3.8 / 3.7 / 3.6 Flash（高优）** | **过渡优惠结束，标准/Batch/缓存全面翻倍（$0.75/$3.75 → $1.50/$7.50，显式缓存存储 $0.50 → $1.00/1M/hr）**。请严格按 `OPERATIONS_RUNBOOK.md` 的 **SOP 5** 更新 `sync-pricing.mjs`、`vendor-mechanics.json` 与 `seed-changelog.json`。 |
+
+---
+
+## 3. 已知非阻塞告警与说明
+
+1. **GitHub Actions Runner Node 20 弃用提示**：
+   - 部署日志会出现 `actions/checkout@v4`、`actions/setup-node@v4`、`actions/upload-artifact@v4` 基于 Node 20 被强制运行在 Node 24 上的非阻塞提示（当前全绿通过）。后续维护时可将 workflow 中的 action 升级至支持 Node 24 的最新版本（如 `v5`/`v6`）。
+2. **Vite 构建 Chunk 体积提示**：
+   - 由于 `src/data/generated/pricing-catalog.json`（397 款模型约 640 KB）直接静态导入打包以便离线单文件构建，常规 `vite build` 会提示主 JS bundle 超过 500 kB（实际 gzip 约 135 KB，加载很快，属于预期行为）。如需进一步极致优化，可改为常规构建动态 `fetch('./data/pricing-catalog.json')`（但需注意保留对 `VITE_SINGLEFILE=1` 内联模式的支持）。
+3. **国内人民币原厂 API 折算精度**：
+   - `models.dev` 与 `LiteLLM` 收录的阿里云百炼、火山方舟、智谱、Kimi、MiniMax 单价已按历史汇率折算为 USD；因此当实时人民币汇率波动时，页面换算成 CNY 与官方人民币标价可能存在 ±1% 左右微差。若未来需要 100% 精确人民币原价，可在校准层引入 `nativeInputCny` / `nativeOutputCny` 覆盖字段。
+
+---
+
+## 4. 后续推荐演进方向
+
+- **历史价格趋势曲线**：在 `update-pricing.yml` 每日同步时追加轻量化快照（例如仅保留主流 30 款模型的每日输入/输出价格序列），在 `ModelDetailDrawer` 中绘制 90 天调价折线图。
+- **Webhook 调价推送**：在 `update-pricing.yml` 检测到 `auto_diff` 新增或调价事件或 `source-health.json` 出现 `contentChanged: true` 时，通过 GitHub Secrets 配置 Feishu / Slack / Telegram Webhook 发送实时提醒。
+- **国内垂直官网直采器**：针对阿里云百炼、火山方舟、智谱文档站增加轻量级专用解析脚本（Playwright 或 API JSON 抓取），减少对第三方聚合库收录延迟的依赖。

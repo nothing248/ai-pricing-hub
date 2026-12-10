@@ -1,0 +1,125 @@
+# 运维与扩展 SOP 手册 (`OPERATIONS_RUNBOOK.md`)
+
+本文档提供接手 Agent 日常维护与功能扩展的标准作业流程（SOP），按步骤执行即可完成常见变更。
+
+---
+
+## SOP 1：新增 AI 厂商或云平台
+
+**适用场景**：需要新增主流模型厂商或云平台（例如 Mistral 官方、Cohere 官方、腾讯混元、百度千帆等）。
+
+1. **确认上游映射键**：检查 `https://models.dev/api.json` 中的提供商键名（如 `mistral`）。
+2. **更新同步脚本 [`scripts/sync-pricing.mjs`](../scripts/sync-pricing.mjs)**：
+   - 将厂商 ID 加入 `DIRECT_VENDORS`（或 `CLOUD_VENDORS`）。
+   - 在 `VENDOR_DISPLAY` 中补充 `{ name, nameZh, region, nativeCurrency }`。
+   - 若该厂商提供 5 折异步 Batch API，将其加入 `BATCH_50_VENDORS`；在 `FEATURED_SLUGS` 中补充其主力型号 ID；如有峰谷或特殊规则，在 `applyVendorSpecificRules` 补充处理。
+3. **补充收费机制校准 [`src/data/curated/vendor-mechanics.json`](../src/data/curated/vendor-mechanics.json)**：
+   - 新增同 `id` 的对象，完整填写 6 个 `mechanics` 维度与 `officialPricingUrl`。
+4. **更新数据校验断言 [`scripts/verify-data.mjs`](../scripts/verify-data.mjs)**：
+   - 将新厂商 ID 加入 `requiredVendors` 数组，同步更新断言提示。
+5. **运行全量门禁**：`npm run sync && npm run check-sources && npm run verify:data && npm run build && npm run lint`。
+
+---
+
+## SOP 2：更新主力模型 (`isFeatured`) 与模拟器默认对比清单
+
+1. **更新看板默认展示的主力模型**：
+   - 编辑 [`scripts/sync-pricing.mjs`](../scripts/sync-pricing.mjs) 顶部的 `FEATURED_SLUGS` 集合，增删新发布的旗舰或高性价比型号 ID。
+   - 同步检查是否有对应的云平台/国内托管命名需要一起加入。
+2. **更新成本模拟器默认勾选模型**：
+   - 编辑 [`src/App.tsx`](../src/App.tsx) 顶部的 `DEFAULT_SIM_IDS` 数组（建议保持 12–16 款，覆盖海内外主要厂商的旗舰与 Flash/Lite 档位）。
+   - 确认所有新增 ID 均以 `${vendorId}:${modelId}` 形式真实存在于 `pricing-catalog.json` 中。
+3. **验证**：运行 `npm run sync && npm run verify:data && npm run build`。
+
+---
+
+## SOP 3：新增或调整专项模态模型（图像 / 视频 / 语音 / 向量 / 重排）
+
+专项模态模型主要由 [`scripts/sync-pricing.mjs`](../scripts/sync-pricing.mjs) 中的 `buildSpecializedCatalogEntries()` 从 LiteLLM `model_prices_and_context_window.json` 精选提取：
+
+1. 先用节点命令查询 LiteLLM 中目标模型的精确键名与计费字段：
+   ```bash
+   node -e "fetch('https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json').then(r=>r.json()).then(d=>{ for (const [k,v] of Object.entries(d)) if (k.includes('关键词')) console.log(k, v.mode, v); })"
+   ```
+2. 在 `curatedSpecs` 数组中新增 `{ key, vendorId, name, category, subCategory, featured, note }`。
+3. 确认 `category` 属于 `'image' | 'video' | 'audio' | 'embedding'`，且对应字段能正确映射为 `perImage` / `perSecond` / `per1MChars` / `perMinute` / `per1KQueries` / `inputAudio`。
+4. 运行 `npm run sync && npm run verify:data` 验证。
+
+---
+
+## SOP 4：处理官方定价页指纹变动警报 (`contentChanged: true`)
+
+当 `check-sources.mjs` 检测到某厂商官方定价页正文哈希发生变化（`contentChanged: true`）：
+
+1. 运行 `node -e "console.log(require('./src/data/generated/source-health.json').vendors.filter(v => v.contentChanged))"` 查看变动的厂商与 URL。
+2. 人工访问或检索该厂商最新官方定价页，核对以下内容是否调整：
+   - Prompt Caching 写入倍率、读取折扣、TTL 与每小时存储费；
+   - Batch 折扣或能否与缓存叠加；
+   - 长上下文阶梯阈值（如 32K / 100K / 128K / 200K / 272K）；
+   - 订阅或 Coding Plan 的月费、积分规则、高峰系数或工具外 API 调用限制。
+3. 按需更新 [`src/data/curated/vendor-mechanics.json`](../src/data/curated/vendor-mechanics.json) 与 [`src/data/curated/subscriptions.json`](../src/data/curated/subscriptions.json)，并将对应项的 `verifiedDate` 更新为当天日期。
+4. 若属于重要事件或订阅改版，在 [`src/data/curated/seed-changelog.json`](../src/data/curated/seed-changelog.json) 补充一条记录。
+
+---
+
+## SOP 5：到期调价节点清理（示例：2027-01-01 Gemini 3.8/3.6 Flash 翻倍）
+
+**目标**：当预设的未来调价日期正式生效后，移除过期的“即将生效预警”并确认线上数据已切为新价。
+
+1. 运行 `npm run sync` 确认 `models.dev` 中 `gemini-3.8-flash` / `gemini-3.7-flash` / `gemini-3.6-flash` 已更新为 `$1.50 / $7.50`。
+   - 若上游 `models.dev` 尚未同步新价，可临时在 `applyVendorSpecificRules` 中覆盖或提 PR 至 `models.dev`。
+2. 编辑 [`scripts/sync-pricing.mjs`](../scripts/sync-pricing.mjs) 的 `applyVendorSpecificRules`：
+   - 移除 `scheduledAlert = '2027-01-01 起价格翻倍至 $1.50 / $7.50'`；
+   - 将 `cacheStoragePerHour` 从 `0.5` 更新为 `1.0`，同步更新 `billingNotes` 文案。
+3. 编辑 [`src/data/curated/vendor-mechanics.json`](../src/data/curated/vendor-mechanics.json) 中 `google` 的 `caching` 与 `peakAndSpeed` 描述，移除“将于 2027-01-01 翻倍”未来时态表述并刷新 `verifiedDate`。
+4. 编辑 [`src/data/curated/seed-changelog.json`](../src/data/curated/seed-changelog.json)：将 `seed-2027-01-01-gemini-flash-double` 的 `eventType` 从 `'scheduled_alert'` 改为 `'price_increase'`（标题改为“已生效”），确保顶部预警横幅不再误报过期倒计时。
+5. 运行全量门禁测试与构建并推送。
+
+---
+
+## SOP 6：GitHub Actions 运维与排查
+
+- **查看最近运行状态**：
+  ```bash
+  gh run list --repo nothing248/ai-pricing-hub --limit 10
+  ```
+- **手动触发一次同步（将自动级联重部署 Pages）**：
+  ```bash
+  gh workflow run update-pricing.yml --repo nothing248/ai-pricing-hub
+  ```
+- **仅手动触发静态站点重部署**：
+  ```bash
+  gh workflow run deploy-pages.yml --repo nothing248/ai-pricing-hub
+  ```
+- **查看失败日志**：
+  ```bash
+  gh run view <run_id> --repo nothing248/ai-pricing-hub --log-failed
+  ```
+- **检查 GitHub Pages 配置状态**：
+  ```bash
+  gh api /repos/nothing248/ai-pricing-hub/pages
+  ```
+
+---
+
+## SOP 7：上游数据源故障或 Schema 变更排障
+
+- **部分源失败**：`sync-pricing.mjs` 采用局部容错设计。若仅 `open.er-api.com` 或 `OpenRouter` 单源超时，脚本会自动沿用历史汇率或降级而不中断同步；但在 `changelog` 页签「自动化上游数据源」会显示 `异常降级`。
+- **全部主源失败**：`!modelsDevRaw && !litellmRaw && !openRouterRaw` 时脚本会直接抛出错误并保持原 JSON 不被覆盖（CI 报错但不会污染数据）。
+- **Schema 破坏性变更**：若 `models.dev` 修改 `cost` 字段结构（如 `tiers` 或 `input`/`output` 改名），`verify-data.mjs` 会捕获分类缺失或无效数字；此时应检查 `parseTiers` 与 `DIRECT_VENDORS` 解析代码。
+
+---
+
+## SOP 8：前端改动后的视觉与交互验收清单
+
+每次修改 `src/components/`、`src/styles/` 或新增表格列后，建议本地启动 `npm run preview -- --port 4173 --host 127.0.0.1` 并验证：
+1. **控制台零报错**：Console 与 Uncaught Page Errors 为 0。
+2. **桌面端 (`1440×900`)**：
+   - 切换 `USD $` ↔ `CNY ¥` 与 `/ 1M` ↔ `/ 1K`，确认所有数字右对齐且无换行错位；
+   - 逐一切换 5 个产品线标签（`llm` / `image` / `video` / `audio` / `embedding`），确认专项模态单位完整显示；
+   - 点击任意行打开 `ModelDetailDrawer`，验证长上下文阶梯表与跨平台对比；
+   - 依次访问 5 大一级页签（比价表、机制矩阵、订阅、成本模拟器、调价日志）。
+3. **移动端 (`390×844`)**：
+   - 检查页面级无横向滚动溢出（`document.documentElement.scrollWidth <= window.innerWidth`）；
+   - 表格支持容器内局部横向滚动，卡片与模拟器滑块正常单列堆叠。
+4. **单文件离线包验证**：运行 `npm run build:standalone`，确认 `dist-standalone/index.html` 生成无报错。

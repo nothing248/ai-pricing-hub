@@ -1,0 +1,84 @@
+# 数据契约与字段规范 (`DATA_SCHEMA.md`)
+
+所有 JSON 结构与 TypeScript 接口定义以 [`src/types/pricing.ts`](../src/types/pricing.ts) 为准。本文档说明各数据源文件的字段语义、合法枚举及同步生成逻辑。
+
+---
+
+## 1. 人工核验校准层 (`src/data/curated/`)
+
+### 1.1 `vendor-mechanics.json` (`VendorMechanics[]`)
+记录 **15 个平台** 的收费机制细节与官方溯源链接：
+- **核心识别字段**：
+  - `id`: 必须与 `sync-pricing.mjs` 中的 `vendorId` 严格一致（如 `openai`, `anthropic`, `google`, `xai`, `deepseek`, `alibaba-cn`, `volcengine`, `zhipuai`, `moonshotai-cn`, `minimax-cn`, `amazon-bedrock`, `google-vertex`, `azure`, `openrouter`, `specialized`）。
+  - `region`: `'global' | 'china' | 'cloud'`
+  - `nativeCurrency`: `'USD' | 'CNY'`
+  - `officialPricingUrl`: 用于 [`check-sources.mjs`](../scripts/check-sources.mjs) 每日探活及前端「官网」外链。
+  - `verifiedDate`: 最近人工复核日期（`YYYY-MM-DD`）。
+- **`mechanics` 六大维度**：
+  - `caching`: `{ mode, writeMultiplier, readDiscount, ttlOrStorage, notes }`
+  - `batch`: `{ supported: boolean, discount, sla, stacksWithCache: boolean, notes }`
+  - `contextTiers`: `{ hasTiers: boolean, thresholds, billingRule, notes }`
+  - `peakAndSpeed`: `{ hasPeakPricing: boolean, peakSchedule, fastModeMultiplier, notes }`
+  - `reasoningAndTools`: `{ reasoningBilling, webSearchFee, codeExecOrOther, dataResidency }`
+  - `billingAndFreeTier`: `{ paymentModel, freeTier, rateLimitNotes }`
+
+### 1.2 `subscriptions.json` (`SubscriptionPlan[]`)
+记录海内外订阅制会员与国内 Coding / Token Plan（当前共 **24 档**）：
+- `id`: 全局唯一标识（如 `claude-max`, `aliyun-token-plan`）
+- `vendorId`: 对应厂商 ID（须与 `vendor-mechanics.json` 对齐）
+- `region`: `'global' | 'china'`
+- `category`: `'consumer_chat' | 'coding_plan' | 'team_enterprise'`
+- `priceMonthly`: 原币种月费数字；`currency`: `'USD' | 'CNY'`；`annualPriceMonthly`: 年付折合月价（不支持年付则 `null`）
+- `quotaUnit` & `quotaSummary`: 额度计量单位（5h 滚动窗 / 积分 / AFP 燃料值 / 请求次数 / AI Credits）
+- `includedApiCreditsUsd`: 订阅附赠的可用于官方 API 的美元额度（无则为 `0`）
+- `allowsApiOrCiAutomation`: `boolean` — **核心避坑红线**，标明是否允许脱机脚本/CI/自建后端调用
+- `peakPenalty`: 高峰倍扣或加速倍率消耗说明
+- `caveats`: 限购、补货时间、条款限制或站点口径差异提示
+
+### 1.3 `seed-changelog.json` (`ChangelogEvent[]`)
+人工维护的行业重大调价与定时调价预警基线：
+- `eventType`: `'scheduled_alert' | 'price_drop' | 'price_increase' | 'new_model' | 'mechanics_update'`
+  - 注：前端顶部预警横幅（`src/App.tsx`）默认自动抓取第一条 `eventType === 'scheduled_alert'` 进行醒目提示。
+- `sourceType`: `'curated'`（手工基线固定为 `'curated'`，自动对比事件为 `'auto_diff'`）
+
+---
+
+## 2. 自动生成数据层 (`src/data/generated/` 与 `public/data/`)
+
+### 2.1 `pricing-catalog.json` (`PricingCatalog`)
+- **顶层元数据**：
+  - `generatedAt`: ISO 时间戳
+  - `fx`: `{ base: 'USD', usdToCny: number, source: string, updatedAt: string }`（汇率拉取失败时回退上一份快照汇率或 `6.685`）
+  - `stats`: `{ totalModels, countsByCategory, countsByVendor }`
+  - `sources`: 4 个上游数据源本次抓取的状态、延迟毫秒数与记录数
+- **`models[]` (`CatalogModel`)**：
+  - `id`: 稳定主键 `${vendorId}:${modelId}`（全库唯一）
+  - `category`: `'llm' | 'image' | 'video' | 'audio' | 'embedding'`
+  - `billingUnit`: `'per_1m_tokens' | 'per_image' | 'per_second' | 'per_1m_chars' | 'per_minute' | 'per_1k_queries'`
+  - `pricing` (**全字段统一为 USD**)：
+    - Token 计量（每 1M tokens）：`input`, `output`, `cacheRead`, `cacheWrite`, `batchInput`, `batchOutput`, `inputAudio`, `outputAudio`, `inputImage`, `outputImage`
+    - 专项计量：`perImage`（$/张）、`perImageTiers`（如 `{ "1K": 0.04, "2K": 0.06 }`）、`perSecond`（$/秒）、`perSecondTiers`（如 `{ "480p": ..., "720p": ..., "1080p": ..., "4k": ... }`）、`per1MChars`（$/1M 字符）、`perMinute`（$/分钟）、`per1KQueries`（$/1K 查询）、`searchPer1K`（$/1K 搜索）
+  - `tiers[]`: `PriceTier[]` 长上下文阶梯（每项含 `thresholdTokens`, `label`, `input`, `output`, `cacheRead`, `cacheWrite`）
+  - `openRouterDelta`: 直连与 OpenRouter 的价格对照 `{ openRouterId, input, output, diffInputPct, diffOutputPct }`
+  - `peakMultiplier`: 峰时倍率（DeepSeek 为 `2`，其余为 `null`）
+  - `scheduledAlert`: 模型级定时调价预警文案（如 Gemini 3.8/3.7/3.6 Flash 2027-01-01 翻倍预警）
+  - `cacheStoragePerHour`: 显式缓存每百万 tokens 每小时存储费（USD）
+
+### 2.2 `changelog.json` (`ChangelogEvent[]`) & 自动 Diff 规则
+由 `generateChangelogDiff` 合并 `seed-changelog.json` + 历史 `auto_diff` 事件 + 本次比对新生成的 `auto_diff` 事件：
+- **幂等键设计**：
+  - 新增模型：`auto-${today}-new-${next.id}`
+  - 价格变动：`auto-${today}-${direction}-${next.id}-${oldIn}-${newIn}-${oldOut}-${newOut}`
+  - 主力模型下线：`auto-${today}-removed-${prev.id}`（仅当 `prev.isFeatured === true` 时告警，避免海量冷门快照下线刷屏）
+- **噪音抑制阈值**：
+  - 通用浮点容差 `> 1e-6` 且变动比例 `>= 0.5%` 才记为调价。
+  - 对于 `nativeCurrency === 'CNY'` 的国内厂商（阿里云、火山、智谱、Kimi、MiniMax），上游按每日汇率折算 USD 时常有微小波动，因此额外过滤 `< 2.5%` 的变动，防止因汇率小幅波动每天产生虚假调价日志。
+
+### 2.3 `source-health.json` (`SourceHealthReport`)
+记录 [`check-sources.mjs`](../scripts/check-sources.mjs) 对 15 个官网定价页的探活结果：
+- `status`:
+  - `'reachable'`: HTTP 2xx/3xx
+  - `'bot_protected'`: HTTP 403 / 429（页面存在但触发了 Cloudflare 等防爬拦截，非死链）
+  - `'unreachable'`: HTTP >= 400（除 403/429 外）或请求超时（10s）/网络异常
+- `fingerprint`: 去除 `<script>` 标签并归一化空白后前 40,000 字符的 SHA-256 摘要前 12 位。
+- `contentChanged`: 本次 `fingerprint` 与上次记录的 `fingerprint` 不一致时置为 `true`。
