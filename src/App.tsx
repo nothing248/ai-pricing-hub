@@ -1,11 +1,12 @@
 import { AlertTriangle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ApiPricingTable } from './components/ApiPricingTable.tsx';
 import { ChangelogAndSources } from './components/ChangelogAndSources.tsx';
 import { CostSimulator } from './components/CostSimulator.tsx';
 import { MechanicsMatrix } from './components/MechanicsMatrix.tsx';
 import { ModelDetailDrawer } from './components/ModelDetailDrawer.tsx';
 import { Navigation, type ActiveTab } from './components/Navigation.tsx';
+import { RegionalPromoRadar } from './components/RegionalPromoRadar.tsx';
 import { SubscriptionCatalog } from './components/SubscriptionCatalog.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import {
@@ -19,6 +20,7 @@ import {
 } from './data/index.ts';
 import type { CatalogModel, CurrencyMode, ThemeMode, TokenUnitMode } from './types/pricing.ts';
 import { exportCatalogCsv, exportCatalogJson } from './utils/format.ts';
+import { getTodayIsoDate, partitionPromos } from './utils/promos.ts';
 
 const DEFAULT_SIM_IDS = [
   'openai:gpt-6.2-sol',
@@ -51,6 +53,10 @@ export default function App() {
 
   const usdToCny = pricingCatalog.fx.usdToCny || 6.685;
   const scheduledAlert = changelog.find((e) => e.eventType === 'scheduled_alert');
+  const livePromosCount = useMemo(
+    () => partitionPromos(regionalPromos, getTodayIsoDate()).live.length,
+    [],
+  );
 
   const handleToggleSimModel = (modelId: string) => {
     setSelectedSimIds((prev) =>
@@ -86,6 +92,7 @@ export default function App() {
           models: pricingCatalog.models.length,
           vendors: vendorMechanics.length,
           subscriptions: subscriptions.length,
+          promos: livePromosCount,
           changelog: changelog.length,
         }}
       />
@@ -132,6 +139,14 @@ export default function App() {
             promos={regionalPromos}
             currency={currency}
             usdToCny={usdToCny}
+            onOpenPromos={() => setActiveTab('promos')}
+          />
+        )}
+
+        {activeTab === 'promos' && (
+          <RegionalPromoRadar
+            promos={regionalPromos}
+            onOpenSubscriptions={() => setActiveTab('subscriptions')}
           />
         )}
 

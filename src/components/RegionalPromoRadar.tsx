@@ -4,11 +4,12 @@ import {
   Clock,
   ExternalLink,
   Globe,
+  Search,
   ShieldAlert,
   Tag,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import type { RegionalPromo } from '../types/pricing.ts';
+import type { PromoRiskLevel, RegionalPromo } from '../types/pricing.ts';
 import {
   PROMO_TYPE_LABELS,
   RISK_LEVEL_META,
@@ -20,27 +21,48 @@ import {
 
 interface RegionalPromoRadarProps {
   promos: RegionalPromo[];
+  onOpenSubscriptions?: () => void;
 }
 
 type PromoFilter = 'all' | 'regional_intro' | 'student' | 'regional_pricing' | 'other';
+type RiskFilter = 'all' | PromoRiskLevel;
 
-export function RegionalPromoRadar({ promos }: RegionalPromoRadarProps) {
+export function RegionalPromoRadar({ promos, onOpenSubscriptions }: RegionalPromoRadarProps) {
   const [typeFilter, setTypeFilter] = useState<PromoFilter>('all');
+  const [riskFilter, setRiskFilter] = useState<RiskFilter>('all');
+  const [search, setSearch] = useState('');
   const [showArchive, setShowArchive] = useState(false);
-  const [radarExpanded, setRadarExpanded] = useState(true);
 
   const todayIso = useMemo(() => getTodayIsoDate(), []);
   const partitioned = useMemo(() => partitionPromos(promos, todayIso), [promos, todayIso]);
 
+  const kpiStats = useMemo(() => {
+    const uniqueVendors = new Set(partitioned.live.map((p) => p.vendorId)).size;
+    const lowRiskCount = partitioned.live.filter((p) => p.riskLevel === 'low').length;
+    const medRiskCount = partitioned.live.filter((p) => p.riskLevel === 'medium').length;
+    const highRiskCount = partitioned.live.filter((p) => p.riskLevel === 'high').length;
+    const nextExpiring = partitioned.expiringSoon[0] ?? null;
+    return { uniqueVendors, lowRiskCount, medRiskCount, highRiskCount, nextExpiring };
+  }, [partitioned]);
+
   const filteredLivePromos = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return partitioned.live.filter((p) => {
-      if (typeFilter === 'all') return true;
       if (typeFilter === 'other') {
-        return p.promoType === 'first_purchase' || p.promoType === 'hardware_partner';
+        if (p.promoType !== 'first_purchase' && p.promoType !== 'hardware_partner') return false;
+      } else if (typeFilter !== 'all' && p.promoType !== typeFilter) {
+        return false;
       }
-      return p.promoType === typeFilter;
+      if (riskFilter !== 'all' && p.riskLevel !== riskFilter) {
+        return false;
+      }
+      if (q) {
+        const hay = `${p.planDisplayName} ${p.vendorName} ${p.title} ${p.regionLabel} ${p.promoPriceLabel} ${p.savingsHighlight} ${p.eligibility.join(' ')} ${p.caveats}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
-  }, [partitioned.live, typeFilter]);
+  }, [partitioned.live, typeFilter, riskFilter, search]);
 
   const filterOptions: { id: PromoFilter; label: string; count: number }[] = [
     { id: 'all', label: '全部有效', count: partitioned.live.length },
@@ -68,70 +90,137 @@ export function RegionalPromoRadar({ promos }: RegionalPromoRadarProps) {
     },
   ];
 
-  return (
-    <section aria-label="区域限时优惠雷达" className="panel" id="regional-promo-radar">
-      <div className="promo-radar-head">
-        <div>
-          <div className="promo-radar-title-row">
-            <Tag size={15} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-            <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>区域限时优惠雷达</h2>
-            <span className="badge badge-good mono">进行中 {partitioned.live.length} 项</span>
-            {partitioned.expiringSoon.length > 0 && (
-              <span className="badge badge-warn mono">
-                30天内截止 {partitioned.expiringSoon.length} 项
-              </span>
-            )}
-          </div>
-          <p className="promo-disclaimer">
-            仅收录官方一线与品牌合作渠道，不收录第三方激活码；已过期条目按本地日期自动折叠归档。
-          </p>
-        </div>
+  const riskOptions: { id: RiskFilter; label: string; count: number }[] = [
+    { id: 'all', label: '全部风险', count: partitioned.live.length },
+    { id: 'low', label: '仅低风险', count: kpiStats.lowRiskCount },
+    { id: 'medium', label: '中风险', count: kpiStats.medRiskCount },
+    { id: 'high', label: '高风险', count: kpiStats.highRiskCount },
+  ];
 
-        <button
-          id="btn-promo-radar-toggle"
-          type="button"
-          className="icon-btn"
-          onClick={() => setRadarExpanded((prev) => !prev)}
-          aria-expanded={radarExpanded}
-        >
-          {radarExpanded ? (
-            <>
-              收起雷达 <ChevronUp size={13} />
-            </>
-          ) : (
-            <>
-              展开雷达 <ChevronDown size={13} />
-            </>
-          )}
-        </button>
+  return (
+    <div>
+      <div className="kpi-strip">
+        <div className="kpi-card">
+          <div className="kpi-label">当前有效区域优惠</div>
+          <div className="kpi-value">{partitioned.live.length}</div>
+          <div className="kpi-sub">
+            覆盖 {kpiStats.uniqueVendors} 家厂商 · 仅官方/合作渠道
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">30天内即将截止</div>
+          <div
+            className="kpi-value"
+            style={partitioned.expiringSoon.length > 0 ? { color: 'var(--warn)' } : undefined}
+          >
+            {partitioned.expiringSoon.length}
+          </div>
+          <div className="kpi-sub">
+            {kpiStats.nextExpiring
+              ? `最近：${kpiStats.nextExpiring.planDisplayName} (${kpiStats.nextExpiring.expiresAt})`
+              : '暂无临期活动'}
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">低风险官方直购</div>
+          <div className="kpi-value" style={{ color: 'var(--good)' }}>
+            {kpiStats.lowRiskCount}
+          </div>
+          <div className="kpi-sub">
+            中风险 {kpiStats.medRiskCount} 项 · 高风险 {kpiStats.highRiskCount} 项
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div className="kpi-label">已结束避坑归档</div>
+          <div className="kpi-value">{partitioned.expired.length}</div>
+          <div className="kpi-sub">按 {todayIso} 自动折叠防过时误导</div>
+        </div>
       </div>
 
-      {radarExpanded && (
-        <>
-          <div className="toolbar">
-            <div className="toolbar-row">
-              <div className="chip-group">
-                {filterOptions.map((opt) => (
-                  <button
-                    key={opt.id}
-                    id={`promo-filter-${opt.id}`}
-                    type="button"
-                    className={`chip ${typeFilter === opt.id ? 'active' : ''}`}
-                    onClick={() => setTypeFilter(opt.id)}
-                  >
-                    <span>{opt.label}</span>
-                    <span className="chip-count">{opt.count}</span>
-                  </button>
-                ))}
-              </div>
-              <span className="mono" style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
-                判定基准日期 {todayIso}
-              </span>
+      <section aria-label="区域限时优惠雷达" className="panel" id="regional-promo-radar">
+        <div className="promo-radar-head">
+          <div>
+            <div className="promo-radar-title-row">
+              <Tag size={15} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+              <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>区域限时优惠雷达</h2>
+              <span className="badge badge-good mono">进行中 {partitioned.live.length} 项</span>
+              {partitioned.expiringSoon.length > 0 && (
+                <span className="badge badge-warn mono">
+                  30天内截止 {partitioned.expiringSoon.length} 项
+                </span>
+              )}
+            </div>
+            <p className="promo-disclaimer">
+              仅收录官方一线与品牌合作渠道，不收录第三方激活码；已过期条目按本地日期自动折叠归档。
+            </p>
+          </div>
+
+          {onOpenSubscriptions && (
+            <button
+              id="btn-promo-to-subscriptions"
+              type="button"
+              className="icon-btn"
+              onClick={onOpenSubscriptions}
+            >
+              查看标准订阅价 →
+            </button>
+          )}
+        </div>
+
+        <div className="toolbar">
+          <div className="toolbar-row">
+            <div className="chip-group">
+              {filterOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  id={`promo-filter-${opt.id}`}
+                  type="button"
+                  className={`chip ${typeFilter === opt.id ? 'active' : ''}`}
+                  onClick={() => setTypeFilter(opt.id)}
+                >
+                  <span>{opt.label}</span>
+                  <span className="chip-count">{opt.count}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="search-box">
+              <Search size={14} />
+              <input
+                id="promo-search-input"
+                type="search"
+                className="search-input"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="搜索地区（土耳其/印度/北京）、厂商、套餐或门槛..."
+              />
             </div>
           </div>
 
-          {filteredLivePromos.length > 0 ? (
-            <div className="promo-grid">
+          <div className="toolbar-row">
+            <div className="chip-group">
+              {riskOptions.map((opt) => (
+                <button
+                  key={opt.id}
+                  id={`promo-risk-filter-${opt.id}`}
+                  type="button"
+                  className={`chip ${riskFilter === opt.id ? 'active' : ''}`}
+                  onClick={() => setRiskFilter(opt.id)}
+                >
+                  <span>{opt.label}</span>
+                  <span className="chip-count">{opt.count}</span>
+                </button>
+              ))}
+            </div>
+
+            <span className="mono" style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
+              当前匹配 {filteredLivePromos.length} / {partitioned.live.length} 项 · 判定基准 {todayIso}
+            </span>
+          </div>
+        </div>
+
+        {filteredLivePromos.length > 0 ? (
+          <div className="promo-grid">
               {filteredLivePromos.map((promo) => {
                 const status = getPromoRuntimeStatus(promo, todayIso);
                 const daysLeft = daysUntilExpiry(promo.expiresAt, todayIso);
@@ -309,8 +398,7 @@ export function RegionalPromoRadar({ promos }: RegionalPromoRadarProps) {
               )}
             </div>
           )}
-        </>
-      )}
-    </section>
+      </section>
+    </div>
   );
 }

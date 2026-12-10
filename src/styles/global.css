@@ -937,12 +937,7 @@ select {
   color: var(--ink-muted);
 }
 
-/* Subscriptions Tab & Regional Promo Radar */
-.sub-tab-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+/* Regional Promo Radar & Inline Strips */
 
 .promo-radar-head {
   padding: 14px 16px;
@@ -1170,6 +1165,21 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.promo-inline-jump {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  padding: 4px 0 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.promo-inline-jump:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 1040px) {

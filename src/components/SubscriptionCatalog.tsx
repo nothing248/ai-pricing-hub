@@ -3,13 +3,13 @@ import { useMemo, useState } from 'react';
 import type { CurrencyMode, RegionalPromo, SubscriptionPlan } from '../types/pricing.ts';
 import { formatMoney, formatNativeMoney } from '../utils/format.ts';
 import { RISK_LEVEL_META, getTodayIsoDate, partitionPromos } from '../utils/promos.ts';
-import { RegionalPromoRadar } from './RegionalPromoRadar.tsx';
 
 interface SubscriptionCatalogProps {
   plans: SubscriptionPlan[];
   promos: RegionalPromo[];
   currency: CurrencyMode;
   usdToCny: number;
+  onOpenPromos?: () => void;
 }
 
 type SubFilter = 'all' | 'global' | 'china' | 'coding_plan' | 'api_allowed' | 'has_promo';
@@ -19,6 +19,7 @@ export function SubscriptionCatalog({
   promos,
   currency,
   usdToCny,
+  onOpenPromos,
 }: SubscriptionCatalogProps) {
   const [filter, setFilter] = useState<SubFilter>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
@@ -64,10 +65,7 @@ export function SubscriptionCatalog({
   };
 
   return (
-    <div className="sub-tab-stack">
-      <RegionalPromoRadar promos={promos} />
-
-      <section aria-label="海内外订阅制与 Coding Plan 套餐目录" className="panel">
+    <section aria-label="海内外订阅制与 Coding Plan 套餐目录" className="panel">
         <div className="toolbar">
           <div className="toolbar-row">
             <div className="chip-group">
@@ -239,9 +237,18 @@ export function SubscriptionCatalog({
                                     官方活动页 <ExternalLink size={10} style={{ verticalAlign: '-1px' }} />
                                   </a>
                                 </div>
-                              </div>
-                            );
-                          })}
+                                </div>
+                              );
+                            })}
+                          {onOpenPromos && (
+                            <button
+                              type="button"
+                              className="promo-inline-jump"
+                              onClick={onOpenPromos}
+                            >
+                              前往「区域限时优惠」查看完整雷达与避坑归档 →
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -375,8 +382,7 @@ export function SubscriptionCatalog({
             </table>
           </div>
         )}
-      </section>
-    </div>
+    </section>
   );
 }
 
