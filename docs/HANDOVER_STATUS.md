@@ -1,16 +1,18 @@
 # 交接基线状态、时间敏感待办与演进路线 (`HANDOVER_STATUS.md`)
 
-## 1. 当前上线基线快照（截至 `2026-12-09`）
+## 1. 当前上线基线快照（截至 `2026-12-10` UTC）
 
 - **GitHub 仓库**：`https://github.com/nothing248/ai-pricing-hub`（`main` 分支）
 - **在线站点**：`https://nothing248.github.io/ai-pricing-hub/`（GitHub Pages `workflow` 模式，强制 HTTPS）
-- **最近代码基线 Commit**：`f4d2f00`（`ci: trigger Pages deploy automatically after daily pricing sync`）
+- **最新功能基线**：已完成「区域限时优惠」独立一级模块合并上线（`explore/regional-promos-radar` → `main`），同步更新全部交接文档与自动化校验门禁
 - **数据集规模快照**：
-  - 模型总数：**397 款**（`llm: 333`, `audio: 24`, `embedding: 15`, `image: 14`, `video: 11`）
+  - 模型总数：**397 款**（`llm: 334`, `audio: 24`, `embedding: 15`, `image: 13`, `video: 11`）
   - 覆盖平台：**15 个**（10 家官方直连 + 3 家企业云 + OpenRouter 聚合 + 专项模态厂商）
   - 订阅与 Coding Plan：**24 档**
-  - 调价日志：**13 条**（11 条人工核验基准 + 2 条 OpenRouter 实时自动监测 Diff）
-  - 实时汇率：`1 USD = 6.6849 CNY`（来源 `open.er-api.com`）
+  - 区域限时优惠：**12 条**（9 条在期/临期 + 3 条已结束避坑归档，独立一级页签展示并与「订阅与套餐」双向联动，按本地日期自动过期折叠）
+  - 一级功能模块：**6 大页签**（API 比价表 / 计费机制矩阵 / 订阅与套餐 / 区域限时优惠 / 成本模拟器 / 调价日志与更新源）
+  - 调价日志：**38 条**（11 条人工核验基准 + 27 条自动监测 Diff）
+  - 实时汇率：`1 USD = 6.6856 CNY`（来源 `open.er-api.com`）
 - **自动化运维状态**：
   - `Sync AI Pricing Data` (`update-pricing.yml`)：`active`，每日 UTC 02:00（北京时间 10:00）定时运行
   - `Deploy Pricing Dashboard to GitHub Pages` (`deploy-pages.yml`)：`active`，支持 `push` 与 `workflow_run` 自动级联重部署
@@ -25,9 +27,11 @@
 | 目标日期 | 涉及厂商与项目 | 待办事项与受影响文件 |
 | :--- | :--- | :--- |
 | **`2026-12-15`** | Google Gemini 4 Argon | 核实 Argon 是否已正式停止直调并全量路由至 Carbon；检查 `models.dev` 与 `vendor-mechanics.json` 描述。 |
-| **`2026-12-24`** | 智谱 GLM-5.3-Flash (Coding Plan) | 11/24–12/24 期间 Flash 按原积分系数 50% 抵扣活动结束，核对官方是否公布新系数并更新 `subscriptions.json`。 |
-| **`2026-12-31`** | OpenAI ChatGPT Business | Business 席位 Fast 模式按标准倍率计费的优惠期截止，核对新一年费率并更新 `subscriptions.json`。 |
+| **`2026-12-24`** | 智谱 GLM-5.3-Flash (Coding Plan) | 11/24–12/24 期间 Flash 按原积分系数 50% 抵扣活动结束，核对官方是否公布新系数并更新 `subscriptions.json`；`regional-promos.json` 中的 `zhipu-glm-flash-50pct-promo` 将于次日自动折叠归档，需同步刷新状态。 |
+| **`2026-12-31`** | OpenAI ChatGPT Business | Business 席位 Fast 模式按标准倍率计费的优惠期截止，核对新一年费率并更新 `subscriptions.json` 与 `regional-promos.json`（`chatgpt-business-fast-promo` 次日自动折叠归档）。 |
+| **`2026-12-31`** | Google AI Pro 高校学生免费 1 年 | `regional-promos.json` 中 `google-ai-pro-student-1y` 申领截止（到期后前端自动归档），请按 `OPERATIONS_RUNBOOK.md` 的 **SOP 9** 核实 2027 年是否延期或上线新教育活动并刷新 `verifiedDate`。 |
 | **`2027-01-01`** | **Google Gemini 3.8 / 3.7 / 3.6 Flash（高优）** | **过渡优惠结束，标准/Batch/缓存全面翻倍（$0.75/$3.75 → $1.50/$7.50，显式缓存存储 $0.50 → $1.00/1M/hr）**。请严格按 `OPERATIONS_RUNBOOK.md` 的 **SOP 5** 更新 `sync-pricing.mjs`、`vendor-mechanics.json` 与 `seed-changelog.json`。 |
+| **`每 30 天（下次 2027-01-08）`** | **区域动态优惠定期复核** | `verify:data` 会对 `verifiedDate` 超过 30 天的在期活动（如土耳其区 Google AI Pro/Ultra、印度/东南亚 ChatGPT Go、阿里云百炼大陆新客补贴、GitHub Copilot Student 等 `expiresAt: null` 动态条目）发出告警；按 **SOP 9** 核验官网页并刷新 `verifiedDate`。 |
 
 ---
 
@@ -47,3 +51,4 @@
 - **历史价格趋势曲线**：在 `update-pricing.yml` 每日同步时追加轻量化快照（例如仅保留主流 30 款模型的每日输入/输出价格序列），在 `ModelDetailDrawer` 中绘制 90 天调价折线图。
 - **Webhook 调价推送**：在 `update-pricing.yml` 检测到 `auto_diff` 新增或调价事件或 `source-health.json` 出现 `contentChanged: true` 时，通过 GitHub Secrets 配置 Feishu / Slack / Telegram Webhook 发送实时提醒。
 - **国内垂直官网直采器**：针对阿里云百炼、火山方舟、智谱文档站增加轻量级专用解析脚本（Playwright 或 API JSON 抓取），减少对第三方聚合库收录延迟的依赖。
+- **API 数据驻留溢价与国内双站对照**：在 [`src/utils/calculator.ts`](../src/utils/calculator.ts) 中增加可选的数据驻留（如欧盟/美国推理端点 `+10%`）溢价开关，并补充阿里云百炼、智谱（`bigmodel.cn` vs `z.ai`）、火山引擎（方舟 vs BytePlus）国内站与国际站 API 价差对照。

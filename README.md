@@ -1,6 +1,6 @@
 # AI 模型全平台定价与计费机制集成看板 (`ai-pricing-hub`)
 
-一站式集成海外与国内主流大模型及云/聚合平台的 **API 实时价格、收费机制拆解、订阅/Coding Plan 套餐、月度成本模拟器与自动更新监测流水线**。
+一站式集成海外与国内主流大模型及云/聚合平台的 **API 实时价格、收费机制拆解、订阅/Coding Plan 套餐、区域限时优惠雷达、月度成本模拟器与自动更新监测流水线**。
 
 - **在线看板**：[https://nothing248.github.io/ai-pricing-hub/](https://nothing248.github.io/ai-pricing-hub/)
 - **公开数据源（JSON API）**：
@@ -17,6 +17,7 @@
 - **云与聚合平台**：AWS Bedrock、GCP Vertex AI、Azure AI Foundry、OpenRouter（含直连 vs OpenRouter 价差对比）
 - **专项模态厂商**：ElevenLabs (TTS/STT)、Cohere (Embed/Rerank)、Voyage AI、Jina AI
 - **订阅与 Coding Plan**：ChatGPT Go/Plus/Pro/Business、Claude Pro/Max/Ultra、Google AI Plus/Pro/Ultra、Grok Build (原 Cursor)、GitHub Copilot、百炼 Token Plan / Coding Plan、火山方舟 Agent Plan、智谱 GLM Coding Plan、Kimi Code、MiniMax Token Plan
+- **区域限时优惠（独立模块）**：跟踪海外与国内官方一线直出及品牌硬件/运营商联名区域活动（如 Google AI Pro/Ultra 土耳其区新户折扣、高校学生免 1 年、ChatGPT Go 印度/东南亚新兴市场低价档、阿里云百炼大陆新客补贴、智谱 GLM 限时积分抵扣等），提供风控分级、按本地日期自动过期与默认折叠的「已结束活动避坑归档」
 
 ---
 
@@ -29,7 +30,7 @@
 | [`AGENTS.md`](AGENTS.md) | **接手必读总入口**：技术栈约束、核心不变量、提交前验证门禁 |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 数据流水线、目录地图、多源去重策略与成本模拟器数学公式 |
 | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) | `curated/` 与 `generated/` 全部 JSON Schema、字段枚举及 Diff 降噪阈值 |
-| [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) | 新增厂商/模型/模态、页面指纹变更处置、2027-01-01 到期清理等 8 大 SOP |
+| [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) | 新增厂商/模型/模态、页面指纹变更处置、2027-01-01 到期清理、区域限时优惠维护等 9 大 SOP |
 | [`docs/HANDOVER_STATUS.md`](docs/HANDOVER_STATUS.md) | 当前线上基线快照、时间敏感调价日历、已知告警及演进路线 |
 
 ---
@@ -48,7 +49,7 @@ src/data/generated/changelog.json         (历史调价 Diff + 即将生效预�
         ▼  [npm run check-sources]
 src/data/generated/source-health.json     (HTTP 状态与页面变动信号)
         │
-        +  src/data/curated/              (人工核验的缓存/Batch/阶梯/订阅机制校准层)
+        +  src/data/curated/              (人工核验的缓存/Batch/阶梯/订阅与区域限时优惠校准层)
 ```
 
 ---
@@ -65,7 +66,7 @@ npm run sync
 # 3. 探测 15 个官方定价页可用性与页面内容指纹变化
 npm run check-sources
 
-# 4. 运行数据完整性校验与成本模拟器公式单元测试
+# 4. 运行数据完整性校验、区域优惠过期校验与成本模拟器公式单元测试
 npm run verify:data
 
 # 5. 启动本地开发预览

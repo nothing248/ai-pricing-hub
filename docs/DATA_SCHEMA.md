@@ -41,6 +41,21 @@
   - 注：前端顶部预警横幅（`src/App.tsx`）默认自动抓取第一条 `eventType === 'scheduled_alert'` 进行醒目提示。
 - `sourceType`: `'curated'`（手工基线固定为 `'curated'`，自动对比事件为 `'auto_diff'`）
 
+### 1.4 `regional-promos.json` (`RegionalPromo[]`)
+记录海内外个人订阅制与 Coding Plan 的**官方区域限时优惠**（当前共 **12 条**：9 条在期/临期 + 3 条已结束避坑归档，与 `subscriptions.json` 标准挂牌价严格隔离，防止混淆）：
+- **渠道准入原则**：仅收录官方一线直出（`official_first_party`）与品牌官方硬件/运营商联名合作（`official_partner`），严禁收录第三方灰产激活码/合租链接。
+- **核心识别与关联字段**：
+  - `id`: 全局唯一标识
+  - `subscriptionId` & `vendorId`: 必须严格引用 `subscriptions.json` 中已存在的 `id` 与对应 `vendorId`（由 [`verify-data.mjs`](../scripts/verify-data.mjs) 强校验）
+  - `promoType`: `'regional_intro' | 'student' | 'regional_pricing' | 'hardware_partner' | 'first_purchase'`
+  - `regionScope`: `'global' | 'china' | 'emerging' | 'turkey' | 'multi_region'`
+  - `riskLevel`: `'low' | 'medium' | 'high'` — 提示跨区支付、封号风控、功能缩水或频繁涨价风险
+  - `eligibility`: `string[]` — 领取前置门槛标签列表
+- **运行时自动过期与时效校验**：
+  - `expiresAt`: `'YYYY-MM-DD' | null`（`null` 表示长期区域定价或无固定截止日的动态活动）。当浏览器本地日期超过 `expiresAt` 时，[`src/utils/promos.ts`](../src/utils/promos.ts) 自动将其判定为 `'expired'`；独立一级页签「区域限时优惠」将其移出有效列表并统一折叠归档至「已结束活动归档」供避坑参考，同时从「订阅与套餐」页签的卡片/表格内联优惠徽章中移除；距截止 `<= 30` 天自动标记 `'expiring_soon'` 倒计时。
+  - `verifiedDate`: 最近人工核验日期（`YYYY-MM-DD`）；[`verify-data.mjs`](../scripts/verify-data.mjs) 会对超过 30 天未复核的在期活动发出告警。
+  - `sourceUrl`: 必须为 `https://` 官方活动页或官方帮助文档地址。
+
 ---
 
 ## 2. 自动生成数据层 (`src/data/generated/` 与 `public/data/`)

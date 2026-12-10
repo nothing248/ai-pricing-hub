@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T15:52:20.442Z",
+  "checkedAt": "2026-12-10T03:18:11.796Z",
   "total": 15,
   "reachable": 15,
   "botProtected": 0,
@@ -13,10 +13,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 238,
-      "fingerprint": "6afaf2c01cd0",
-      "checkedAt": "2026-12-09T15:52:12.577Z",
-      "contentChanged": false
+      "latencyMs": 202,
+      "fingerprint": "032ba2acb17d",
+      "checkedAt": "2026-12-10T03:18:03.652Z",
+      "contentChanged": true
     },
     {
       "vendorId": "anthropic",
@@ -26,10 +26,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 281,
-      "fingerprint": "59f7497523de",
-      "checkedAt": "2026-12-09T15:52:12.675Z",
-      "contentChanged": false
+      "latencyMs": 246,
+      "fingerprint": "5201b0307600",
+      "checkedAt": "2026-12-10T03:18:03.752Z",
+      "contentChanged": true
     },
     {
       "vendorId": "google",
@@ -39,10 +39,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1126,
-      "fingerprint": "8c6eac67c573",
-      "checkedAt": "2026-12-09T15:52:13.521Z",
-      "contentChanged": false
+      "latencyMs": 1060,
+      "fingerprint": "f30db8731ff3",
+      "checkedAt": "2026-12-10T03:18:04.568Z",
+      "contentChanged": true
     },
     {
       "vendorId": "xai",
@@ -52,10 +52,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1304,
-      "fingerprint": "32bd0d2772fc",
-      "checkedAt": "2026-12-09T15:52:13.701Z",
-      "contentChanged": false
+      "latencyMs": 1188,
+      "fingerprint": "57c3003233cb",
+      "checkedAt": "2026-12-10T03:18:04.698Z",
+      "contentChanged": true
     },
     {
       "vendorId": "deepseek",
@@ -65,9 +65,9 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1102,
+      "latencyMs": 1194,
       "fingerprint": "42018c642fa5",
-      "checkedAt": "2026-12-09T15:52:13.501Z",
+      "checkedAt": "2026-12-10T03:18:04.706Z",
       "contentChanged": false
     },
     {
@@ -78,10 +78,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 2888,
-      "fingerprint": "355b75953e8e",
-      "checkedAt": "2026-12-09T15:52:15.288Z",
-      "contentChanged": false
+      "latencyMs": 2286,
+      "fingerprint": "7d99af3a14fd",
+      "checkedAt": "2026-12-10T03:18:05.799Z",
+      "contentChanged": true
     },
     {
       "vendorId": "volcengine",
@@ -91,10 +91,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 4867,
-      "fingerprint": "957295a25a10",
-      "checkedAt": "2026-12-09T15:52:17.268Z",
-      "contentChanged": false
+      "latencyMs": 5187,
+      "fingerprint": "ba09aafff937",
+      "checkedAt": "2026-12-10T03:18:08.701Z",
+      "contentChanged": true
     },
     {
       "vendorId": "zhipuai",
@@ -104,10 +104,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1006,
-      "fingerprint": "757b0a1de8a6",
-      "checkedAt": "2026-12-09T15:52:13.409Z",
-      "contentChanged": false
+      "latencyMs": 661,
+      "fingerprint": "51758ffe9fcc",
+      "checkedAt": "2026-12-10T03:18:04.177Z",
+      "contentChanged": true
     },
     {
       "vendorId": "moonshotai-cn",
@@ -117,10 +117,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 3332,
-      "fingerprint": "2e04c60f8523",
-      "checkedAt": "2026-12-09T15:52:15.736Z",
-      "contentChanged": false
+      "latencyMs": 3556,
+      "fingerprint": "15809db65b43",
+      "checkedAt": "2026-12-10T03:18:07.073Z",
+      "contentChanged": true
     },
     {
       "vendorId": "minimax-cn",
@@ -130,10 +130,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 6522,
-      "fingerprint": "fa244380327a",
-      "checkedAt": "2026-12-09T15:52:18.929Z",
-      "contentChanged": false
+      "latencyMs": 7012,
+      "fingerprint": "bd78ccef3689",
+      "checkedAt": "2026-12-10T03:18:10.532Z",
+      "contentChanged": true
     },
     {
       "vendorId": "amazon-bedrock",
@@ -143,10 +143,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1089,
-      "fingerprint": "fc5ae349774d",
-      "checkedAt": "2026-12-09T15:52:13.497Z",
-      "contentChanged": false
+      "latencyMs": 1073,
+      "fingerprint": "15cd825a5b76",
+      "checkedAt": "2026-12-10T03:18:04.595Z",
+      "contentChanged": true
     },
     {
       "vendorId": "google-vertex",
@@ -156,10 +156,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1581,
-      "fingerprint": "0e1c7866dd0f",
-      "checkedAt": "2026-12-09T15:52:13.990Z",
-      "contentChanged": false
+      "latencyMs": 1434,
+      "fingerprint": "1043d70aad15",
+      "checkedAt": "2026-12-10T03:18:04.956Z",
+      "contentChanged": true
     },
     {
       "vendorId": "azure",
@@ -169,10 +169,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 8032,
-      "fingerprint": "ca0a075d85b2",
-      "checkedAt": "2026-12-09T15:52:20.442Z",
-      "contentChanged": false
+      "latencyMs": 8273,
+      "fingerprint": "2c91c95ec13a",
+      "checkedAt": "2026-12-10T03:18:11.796Z",
+      "contentChanged": true
     },
     {
       "vendorId": "openrouter",
@@ -182,10 +182,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1105,
-      "fingerprint": "7605bb861423",
-      "checkedAt": "2026-12-09T15:52:13.515Z",
-      "contentChanged": false
+      "latencyMs": 1090,
+      "fingerprint": "d35805bd0840",
+      "checkedAt": "2026-12-10T03:18:04.614Z",
+      "contentChanged": true
     },
     {
       "vendorId": "specialized",
@@ -195,10 +195,10 @@
       "verifiedDate": "2026-12-09",
       "status": "reachable",
       "httpCode": 200,
-      "latencyMs": 1227,
-      "fingerprint": "d57060f41405",
-      "checkedAt": "2026-12-09T15:52:13.638Z",
-      "contentChanged": false
+      "latencyMs": 1168,
+      "fingerprint": "7d0b7e9e947c",
+      "checkedAt": "2026-12-10T03:18:04.693Z",
+      "contentChanged": true
     }
   ]
 }

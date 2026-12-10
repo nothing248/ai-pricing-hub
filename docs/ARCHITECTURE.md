@@ -15,6 +15,7 @@
 | 人工核验校准层 (src/data/curated/*.json)                                 |
 |  - vendor-mechanics.json  (15 平台缓存/Batch/阶梯/峰谷/驻留/免费额度)     |
 |  - subscriptions.json     (24 档海内外订阅与国内 Coding/Token Plan)     |
+|  - regional-promos.json   (12 条官方区域限时优惠与过期避坑归档，隔离标准价)|
 |  - seed-changelog.json    (人工基准调价里程碑与未来定时调价预警)         |
 +------------------------------------+------------------------------------+
                                      | npm run sync
@@ -30,7 +31,7 @@
 +------------------------------------+------------------------------------+
                                      | npm run verify:data
                                      v
-| 校验门禁: 5 模态覆盖 + 15 平台覆盖 + 数值合法性 + calculator.ts 单元测试 |
+| 校验门禁: 5 模态 + 15 平台 + 区域优惠/promos.ts + calculator.ts 单元测试 |
 +------------------------------------+------------------------------------+
                                      |
           +--------------------------+--------------------------+
@@ -51,18 +52,20 @@
 | :--- | :--- |
 | [`scripts/sync-pricing.mjs`](../scripts/sync-pricing.mjs) | 多源抓取、模型分类、去重、OpenRouter 价差匹配、LiteLLM 专项模态构建、官方规则注入与幂等 Diff |
 | [`scripts/check-sources.mjs`](../scripts/check-sources.mjs) | 15 个官方定价页 HTTP 探活（10s 超时）与去脚本正文 SHA-256 指纹比对 |
-| [`scripts/verify-data.mjs`](../scripts/verify-data.mjs) | 校验生成目录与校准层结构约束，直接调用 `calculator.ts` 运行 4 组公式单元测试 |
-| [`src/types/pricing.ts`](../src/types/pricing.ts) | 全量领域 TypeScript 接口（`CatalogModel`、`VendorMechanics`、`SubscriptionPlan`、`ChangelogEvent`、`SimulationScenario` 等） |
-| [`src/data/index.ts`](../src/data/index.ts) | 静态打包导入 `curated/` 与 `generated/` JSON，构建 `mechanicsByVendorId` 查找表 |
+| [`scripts/verify-data.mjs`](../scripts/verify-data.mjs) | 校验生成目录与校准层结构约束（含 `regional-promos.json` 外键/有效性/超期告警），并直接调用 `calculator.ts` 与 `promos.ts` 运行公式与自动过期单元测试 |
+| [`src/types/pricing.ts`](../src/types/pricing.ts) | 全量领域 TypeScript 接口（`CatalogModel`、`VendorMechanics`、`SubscriptionPlan`、`RegionalPromo`、`ChangelogEvent`、`SimulationScenario` 等） |
+| [`src/data/index.ts`](../src/data/index.ts) | 静态打包导入 `curated/` 与 `generated/` JSON，构建 `mechanicsByVendorId` 与 `promosBySubscriptionId` 查找表并导出 `regionalPromos` |
 | [`src/utils/format.ts`](../src/utils/format.ts) | `convertUsd`、`formatMoney`（自适应小数位精度）、`formatContextTokens`、`formatDiscountBadge`、`exportCatalogCsv`（含 UTF-8 BOM）、`exportCatalogJson` |
 | [`src/utils/calculator.ts`](../src/utils/calculator.ts) | `resolveActiveRates`（长上下文阶梯匹配）、`calculateModelMonthlyCost`（月度成本分项引擎） |
-| [`src/App.tsx`](../src/App.tsx) | 全局状态管理（5 大页签、USD/CNY、/1M vs /1K、浅/深主题、默认 14 款模拟模型、预警横幅、详情抽屉） |
+| [`src/utils/promos.ts`](../src/utils/promos.ts) | 区域限时优惠运行时引擎（Node 22 兼容）：`getPromoRuntimeStatus`、`partitionPromos`（按本地日期自动分区有效/临期/过期归档）、`getStaleLivePromos`（超 30 天未复核检测） |
+| [`src/App.tsx`](../src/App.tsx) | 全局状态管理（6 大一级页签、`livePromosCount` 动态角标、USD/CNY、/1M vs /1K、浅/深主题、默认 14 款模拟模型、预警横幅、详情抽屉） |
 | [`src/components/TopBar.tsx`](../src/components/TopBar.tsx) | 顶部栏：实时汇率胶囊、币种/单位切换、CSV/JSON 导出、主题切换 |
-| [`src/components/Navigation.tsx`](../src/components/Navigation.tsx) | 5 个一级功能页签切换及动态角标计数 |
+| [`src/components/Navigation.tsx`](../src/components/Navigation.tsx) | 6 个一级功能页签切换及动态角标计数（含与「订阅与套餐」同级的「区域限时优惠」页签） |
 | [`src/components/ApiPricingTable.tsx`](../src/components/ApiPricingTable.tsx) | 多维比价表（产品线/区域/厂商/特征筛选、动态 KPI 卡、LLM 列与专项模态自适应列、排序、默认 80 行折叠展开） |
 | [`src/components/ModelDetailDrawer.tsx`](../src/components/ModelDetailDrawer.tsx) | 右侧抽屉：完整分档单价、长上下文阶梯表、OpenRouter/同款跨平台对比、厂商机制摘要、一键加入模拟器 |
 | [`src/components/MechanicsMatrix.tsx`](../src/components/MechanicsMatrix.tsx) | 15 平台 × 6 维度收费机制横向矩阵，支持区域过滤与固定 2–4 家并排对比 |
-| [`src/components/SubscriptionCatalog.tsx`](../src/components/SubscriptionCatalog.tsx) | 24 档海内外订阅与国内 Coding Plan，支持卡片/表格双视图与 API 自动化权限筛选 |
+| [`src/components/SubscriptionCatalog.tsx`](../src/components/SubscriptionCatalog.tsx) | 24 档海内外订阅与国内 Coding Plan，支持卡片/表格双视图、API 自动化权限与「含区域限时优惠」筛选、内联优惠条展开及跳转「区域限时优惠」页签 |
+| [`src/components/RegionalPromoRadar.tsx`](../src/components/RegionalPromoRadar.tsx) | 独立的「区域限时优惠」一级页签：4 卡片 KPI 概览、活动类型/风控等级筛选、关键词搜索、按本地日期自动过期与默认折叠的「已结束活动避坑归档」、以及与「订阅与套餐」的双向跳转 |
 | [`src/components/CostSimulator.tsx`](../src/components/CostSimulator.tsx) | 5 套预设负载模板 + 滑块输入 + 水平堆叠条形图 + 按量 vs 订阅拐点建议 |
 | [`src/components/ChangelogAndSources.tsx`](../src/components/ChangelogAndSources.tsx) | 调价历史/即将生效预警时间线 + 4 大上游数据源状态 + 15 大官方网页探活面板 |
 

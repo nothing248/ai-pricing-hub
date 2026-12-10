@@ -57,7 +57,7 @@
    - Batch 折扣或能否与缓存叠加；
    - 长上下文阶梯阈值（如 32K / 100K / 128K / 200K / 272K）；
    - 订阅或 Coding Plan 的月费、积分规则、高峰系数或工具外 API 调用限制。
-3. 按需更新 [`src/data/curated/vendor-mechanics.json`](../src/data/curated/vendor-mechanics.json) 与 [`src/data/curated/subscriptions.json`](../src/data/curated/subscriptions.json)，并将对应项的 `verifiedDate` 更新为当天日期。
+3. 按需更新 [`src/data/curated/vendor-mechanics.json`](../src/data/curated/vendor-mechanics.json)、[`src/data/curated/subscriptions.json`](../src/data/curated/subscriptions.json) 与 [`src/data/curated/regional-promos.json`](../src/data/curated/regional-promos.json)，并将对应项的 `verifiedDate` 更新为当天日期。
 4. 若属于重要事件或订阅改版，在 [`src/data/curated/seed-changelog.json`](../src/data/curated/seed-changelog.json) 补充一条记录。
 
 ---
@@ -118,8 +118,28 @@
    - 切换 `USD $` ↔ `CNY ¥` 与 `/ 1M` ↔ `/ 1K`，确认所有数字右对齐且无换行错位；
    - 逐一切换 5 个产品线标签（`llm` / `image` / `video` / `audio` / `embedding`），确认专项模态单位完整显示；
    - 点击任意行打开 `ModelDetailDrawer`，验证长上下文阶梯表与跨平台对比；
-   - 依次访问 5 大一级页签（比价表、机制矩阵、订阅、成本模拟器、调价日志）。
+   - 依次访问 6 大一级页签（比价表、机制矩阵、订阅与套餐、区域限时优惠、成本模拟器、调价日志），确认导航栏无意外折行或溢出；
+   - 在「区域限时优惠」页签验证 4 卡片 KPI、活动类型/风控等级筛选、关键词搜索、默认折叠的「已结束活动归档」展开/收起、卡片头无价格挤压重叠，以及与「订阅与套餐」内联优惠条的双向跳转。
 3. **移动端 (`390×844`)**：
    - 检查页面级无横向滚动溢出（`document.documentElement.scrollWidth <= window.innerWidth`）；
    - 表格支持容器内局部横向滚动，卡片与模拟器滑块正常单列堆叠。
 4. **单文件离线包验证**：运行 `npm run build:standalone`，确认 `dist-standalone/index.html` 生成无报错。
+
+---
+
+## SOP 9：维护区域限时优惠 (`regional-promos.json`) 与过期/超期复核
+
+**适用场景**：新增官方区域限时促销、核实即将截止活动、处置 `verify:data` 超 30 天未复核告警、或确认高知名度活动永久下线并转为避坑归档。
+
+1. **渠道准入红线与标准价隔离**：
+   - 仅收录 `official_first_party`（官方一线直出）与 `official_partner`（品牌硬件/运营商官方联名合作）渠道，严禁收录第三方灰产激活码、代充或合租链接。
+   - 严禁将任何限时折扣/补贴价写入 [`src/data/curated/subscriptions.json`](../src/data/curated/subscriptions.json) 的标准 `priceMonthly` 字段；区域优惠统一维护在 [`src/data/curated/regional-promos.json`](../src/data/curated/regional-promos.json)。
+2. **外键对齐与必填字段约束**：
+   - `subscriptionId` 与 `vendorId` 必须与 `subscriptions.json` 中已有订阅档位严格一致。
+   - `sourceUrl` 必须为 `https://` 官网活动页或官方帮助文档链接；`eligibility` 数组不能为空；如实标注 `riskLevel`（`'low' | 'medium' | 'high'`）与 `riskNote`。
+3. **自动过期与已结束避坑归档维护**：
+   - 若活动有明确截止日期，填写 `expiresAt: 'YYYY-MM-DD'`；[`src/utils/promos.ts`](../src/utils/promos.ts) 会在本地日期超过截止日后自动切换为 `'expired'`，将其折叠入「已结束活动归档」并从「订阅与套餐」内联徽章隐藏（无需改动前端代码）。
+   - 若确认某高知名度活动已永久下线（例如媒体/社媒仍流传过时免费攻略或钓鱼仿冒站），请**保留**该条目并在 `expiresAt` 填写实际截止日期，同时更新 `title`、`expiryLabel`、`riskNote`、`caveats` 与 `verifiedDate`，使其作为「已结束避坑归档」提示用户勿踩坑。
+4. **超 30 天未复核告警处置**：
+   - 当 `npm run verify:data` 输出 `[verify] Warning: N live promo(s) verified >30 days ago` 时，逐条打开对应 `sourceUrl` 核查最新状态（重点关注 `expiresAt: null` 的土耳其区、新兴市场及中国大陆新客补贴活动），更新价格/条款并将 `verifiedDate` 刷新为当天日期（`YYYY-MM-DD`）。
+5. **验证门禁**：执行 `npm run verify:data && npm run build && npm run build:standalone && npm run lint`（均须退出码 0 且无错误/警告）。

@@ -1,6 +1,12 @@
-import { Calculator, CreditCard, History, Layers, Table2 } from 'lucide-react';
+import { Calculator, CreditCard, History, Layers, Table2, Tag } from 'lucide-react';
 
-export type ActiveTab = 'pricing' | 'mechanics' | 'subscriptions' | 'simulator' | 'changelog';
+export type ActiveTab =
+  | 'pricing'
+  | 'mechanics'
+  | 'subscriptions'
+  | 'promos'
+  | 'simulator'
+  | 'changelog';
 
 interface NavigationProps {
   activeTab: ActiveTab;
@@ -9,6 +15,7 @@ interface NavigationProps {
     models: number;
     vendors: number;
     subscriptions: number;
+    promos: number;
     changelog: number;
   };
 }
@@ -18,6 +25,7 @@ export function Navigation({ activeTab, onTabChange, counts }: NavigationProps) 
     { id: 'pricing', label: 'API 比价表', count: counts.models, icon: Table2 },
     { id: 'mechanics', label: '计费机制矩阵', count: counts.vendors, icon: Layers },
     { id: 'subscriptions', label: '订阅与套餐', count: counts.subscriptions, icon: CreditCard },
+    { id: 'promos', label: '区域限时优惠', count: counts.promos, icon: Tag },
     { id: 'simulator', label: '成本模拟器', icon: Calculator },
     { id: 'changelog', label: '调价日志与更新源', count: counts.changelog, icon: History },
   ];
