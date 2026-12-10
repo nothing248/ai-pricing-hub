@@ -17,6 +17,9 @@
   - `Sync AI Pricing Data` (`update-pricing.yml`)：`active`，每日 UTC 02:00（北京时间 10:00）定时运行
   - `Deploy Pricing Dashboard to GitHub Pages` (`deploy-pages.yml`)：`active`，支持 `push` 与 `workflow_run` 自动级联重部署
   - 15 个官方定价页探活：`15/15 reachable`（HTTP 200）
+- **访问统计（GA4）**：
+  - 已集成 Google Analytics 4（默认生产衡量 ID `G-CMLYFPT35J`，经 `vite.config.ts` 构建期注入并由 `.github/workflows/deploy-pages.yml` 支持 `vars.VITE_GA_MEASUREMENT_ID` 覆盖/关闭）
+  - 覆盖基础 PV/UV、6 大页签虚拟 `page_view` 及 6 类核心交互事件；`npm run dev` 与 `build:standalone` 单文件离线包默认自动禁用（详见 `OPERATIONS_RUNBOOK.md` 的 **SOP 10**）
 
 ---
 

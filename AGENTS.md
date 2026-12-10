@@ -39,8 +39,9 @@
 3. **核心计算与状态引擎保持无浏览器依赖与 Node 22 兼容**：
    - [`src/utils/calculator.ts`](src/utils/calculator.ts) 与 [`src/utils/promos.ts`](src/utils/promos.ts) 同时被前端 Vite 与校验脚本 [`scripts/verify-data.mjs`](scripts/verify-data.mjs)（`node scripts/verify-data.mjs`）导入运行。
    - 严禁在 `calculator.ts` 或 `promos.ts` 中使用 DOM/Window/Vite 专属 API，严禁使用非类型擦除语法（如 TypeScript `enum`、参数属性），类型导入必须写 `import type`。
-4. **双模式 Vite 构建兼容**：
+4. **双模式 Vite 构建兼容与 GA4 隔离**：
    - [`vite.config.ts`](vite.config.ts) 必须保留对 `VITE_BASE`（GitHub Pages 子路径 `/ai-pricing-hub/`）和 `VITE_SINGLEFILE=1`（输出单文件离线包 `dist-standalone/index.html`）的支持；`index.html` 中严禁使用绝对根路径静态资源（如 `/favicon.svg`），以免子路径或单文件模式 404。
+   - [`vite.config.ts`](vite.config.ts) 同时负责构建期 GA4（默认生产衡量 ID `G-CMLYFPT35J`，支持 `VITE_GA_MEASUREMENT_ID` 覆盖或设为 `off` 关闭）脚本注入，**必须确保** `VITE_SINGLEFILE=1` 单文件离线包完全剥离 GA4 标签与外链请求，`npm run dev` 默认禁用 GA4。
 5. **视觉与信息密度规范（Editorial Pricing Ledger）**：
    - 保持温纸浅色主调（`#F6F5F0`）与深岩灰暗色模式（`#111418` + `#2AA1B7`），严禁在暗色模式下使用紫/紫罗兰渐变、霓虹边框、网格背景或标题装饰胶囊。
    - 表格与模拟器的所有数值列必须使用 `.mono`（`JetBrains Mono` + `tabular-nums`）并保持右对齐。
@@ -71,5 +72,5 @@ npm run lint            # oxlint 静态检查（要求 0 errors, 0 warnings）
 | 项目入口说明 | 人类使用者快速上手、本地命令与功能概览 | [`README.md`](README.md) |
 | 系统架构与代码地图 | 模块职责、数据流图、同步去重算法、成本计算数学公式 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | 数据契约与字段规范 | `curated/` 与 `generated/` 全部 JSON Schema、枚举与 Diff 阈值 | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) |
-| 运维与扩展 SOP 手册 | 新增厂商/模态/模型、指纹警报处置、2027-01-01 调价清理、区域限时优惠维护、CI 排障 | [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) |
+| 运维与扩展 SOP 手册 | 新增厂商/模态/模型、指纹警报处置、2027-01-01 调价清理、区域限时优惠维护、GA4 埋点维护、CI 排障 | [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) |
 | 交接基线与待办清单 | 当前线上状态快照、时间敏感调价日历、已知告警与后续演进方向 | [`docs/HANDOVER_STATUS.md`](docs/HANDOVER_STATUS.md) |

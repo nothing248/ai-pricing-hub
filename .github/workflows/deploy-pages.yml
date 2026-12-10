@@ -42,6 +42,7 @@ jobs:
       - name: Build static site
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID || 'G-CMLYFPT35J' }}
         run: npm run build
 
       - name: Upload Pages artifact

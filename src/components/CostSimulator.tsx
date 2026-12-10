@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { CatalogModel, CurrencyMode, SimulationScenario } from '../types/pricing.ts';
+import { trackSimulatorPreset } from '../utils/analytics.ts';
 import { calculateModelMonthlyCost } from '../utils/calculator.ts';
 import { formatContextTokens, formatMoney } from '../utils/format.ts';
 
@@ -143,6 +144,7 @@ export function CostSimulator({
   const applyPreset = (preset: PresetScenario) => {
     setActivePreset(preset.id);
     setScenario(preset.scenario);
+    trackSimulatorPreset(preset.id, preset.label);
   };
 
   return (

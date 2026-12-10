@@ -37,7 +37,7 @@
           +--------------------------+--------------------------+
           v                                                     v
   vite build (dist/)                              VITE_SINGLEFILE=1 (dist-standalone/)
-  部署至 GitHub Pages                              单文件离线交互 HTML 交付包
+  部署至 GitHub Pages（含 GA4 gtag.js）            单文件离线交互 HTML（自动禁用 GA4）
 ```
 
 ### GitHub Actions 级联触发机制
@@ -58,6 +58,8 @@
 | [`src/utils/format.ts`](../src/utils/format.ts) | `convertUsd`、`formatMoney`（自适应小数位精度）、`formatContextTokens`、`formatDiscountBadge`、`exportCatalogCsv`（含 UTF-8 BOM）、`exportCatalogJson` |
 | [`src/utils/calculator.ts`](../src/utils/calculator.ts) | `resolveActiveRates`（长上下文阶梯匹配）、`calculateModelMonthlyCost`（月度成本分项引擎） |
 | [`src/utils/promos.ts`](../src/utils/promos.ts) | 区域限时优惠运行时引擎（Node 22 兼容）：`getPromoRuntimeStatus`、`partitionPromos`（按本地日期自动分区有效/临期/过期归档）、`getStaleLivePromos`（超 30 天未复核检测） |
+| [`vite.config.ts`](../vite.config.ts) & [`src/vite-env.d.ts`](../src/vite-env.d.ts) | 双模式构建配置（`VITE_BASE` 子路径与 `VITE_SINGLEFILE=1` 离线单文件）与 GA4 构建期 `transformIndexHtml` 标签注入（通过 `VITE_GA_MEASUREMENT_ID` / CI `vars.VITE_GA_MEASUREMENT_ID` 控制开关并定义 `__GA_MEASUREMENT_ID__`） |
+| [`src/utils/analytics.ts`](../src/utils/analytics.ts) | GA4 访问统计与 SPA 交互事件封装（`page_view` 6 页签虚拟浏览与 `<StrictMode>` 去重、`model_detail_view`、`export_catalog`、`preference_change`、`simulator_model_select`、`simulator_preset_select`、`alert_banner_click`；单文件离线包与非 HTTP(S) 环境自动禁用） |
 | [`src/App.tsx`](../src/App.tsx) | 全局状态管理（6 大一级页签、`livePromosCount` 动态角标、USD/CNY、/1M vs /1K、浅/深主题、默认 14 款模拟模型、预警横幅、详情抽屉） |
 | [`src/components/TopBar.tsx`](../src/components/TopBar.tsx) | 顶部栏：实时汇率胶囊、币种/单位切换、CSV/JSON 导出、主题切换 |
 | [`src/components/Navigation.tsx`](../src/components/Navigation.tsx) | 6 个一级功能页签切换及动态角标计数（含与「订阅与套餐」同级的「区域限时优惠」页签） |

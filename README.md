@@ -30,7 +30,7 @@
 | [`AGENTS.md`](AGENTS.md) | **接手必读总入口**：技术栈约束、核心不变量、提交前验证门禁 |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 数据流水线、目录地图、多源去重策略与成本模拟器数学公式 |
 | [`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md) | `curated/` 与 `generated/` 全部 JSON Schema、字段枚举及 Diff 降噪阈值 |
-| [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) | 新增厂商/模型/模态、页面指纹变更处置、2027-01-01 到期清理、区域限时优惠维护等 9 大 SOP |
+| [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) | 新增厂商/模型/模态、页面指纹变更处置、2027-01-01 到期清理、区域限时优惠维护等 10 大 SOP |
 | [`docs/HANDOVER_STATUS.md`](docs/HANDOVER_STATUS.md) | 当前线上基线快照、时间敏感调价日历、已知告警及演进路线 |
 
 ---

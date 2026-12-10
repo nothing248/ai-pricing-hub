@@ -123,7 +123,7 @@
 3. **移动端 (`390×844`)**：
    - 检查页面级无横向滚动溢出（`document.documentElement.scrollWidth <= window.innerWidth`）；
    - 表格支持容器内局部横向滚动，卡片与模拟器滑块正常单列堆叠。
-4. **单文件离线包验证**：运行 `npm run build:standalone`，确认 `dist-standalone/index.html` 生成无报错。
+4. **单文件离线包验证**：运行 `npm run build:standalone`，确认 `dist-standalone/index.html` 生成无报错，且产物中不包含 `googletagmanager.com` 或 GA4 衡量 ID（避免离线打开时发起外部统计请求）。
 
 ---
 
@@ -143,3 +143,31 @@
 4. **超 30 天未复核告警处置**：
    - 当 `npm run verify:data` 输出 `[verify] Warning: N live promo(s) verified >30 days ago` 时，逐条打开对应 `sourceUrl` 核查最新状态（重点关注 `expiresAt: null` 的土耳其区、新兴市场及中国大陆新客补贴活动），更新价格/条款并将 `verifiedDate` 刷新为当天日期（`YYYY-MM-DD`）。
 5. **验证门禁**：执行 `npm run verify:data && npm run build && npm run build:standalone && npm run lint`（均须退出码 0 且无错误/警告）。
+
+---
+
+## SOP 10：维护 Google Analytics 4 (GA4) 访问统计与交互埋点
+
+**适用场景**：更换或临时停用 GA4 衡量 ID、在本地联调 GA4 DebugView、或扩展新的交互埋点事件。
+
+1. **衡量 ID 与开关配置**：
+   - 默认生产衡量 ID 为 `G-CMLYFPT35J`，定义于 [`vite.config.ts`](../vite.config.ts)（`DEFAULT_GA_MEASUREMENT_ID`）及 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)（`VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID || 'G-CMLYFPT35J' }}`）。
+   - 如需在生产环境中更换衡量 ID，可在 GitHub 仓库 `Settings -> Secrets and variables -> Actions -> Variables` 新增或修改 `VITE_GA_MEASUREMENT_ID`；如需临时关闭统计，将其设为 `off`、`false`、`none` 或 `0` 即可（无需修改代码）。
+2. **多环境隔离规则**：
+   - **`npm run dev`**：默认不注入 GA4 脚本，避免本地开发产生脏数据；如需联调，执行 `VITE_GA_MEASUREMENT_ID=G-CMLYFPT35J npm run dev`。
+   - **`npm run preview`**：构建产物在 `localhost` / `127.0.0.1` 访问时自动向 `gtag('config', ...)` 传入 `debug_mode: true`，可在 GA4 后台 `Admin -> DebugView` 实时验证上报。
+   - **`npm run build:standalone`（`VITE_SINGLEFILE=1`）及 `file://` 协议**：构建期强制跳过 GA4 注入，运行时 [`isAnalyticsEnabled()`](../src/utils/analytics.ts) 也会校验 `http:` / `https:` 协议，确保离线 HTML 无外部网络请求。
+3. **当前埋点事件字典与扩展规范**：
+   - 所有埋点统一收口于 [`src/utils/analytics.ts`](../src/utils/analytics.ts)：
+     - `page_view`：6 大一级页签虚拟浏览（携带 `tab_id`、`page_path`、`page_title`，内置 `<StrictMode>` 双重挂载去重；`gtag('config', ...)` 已设 `send_page_view: false` 防止首屏重复计数）。
+     - `model_detail_view`：打开模型详情抽屉或跨平台切换模型（`model_id`、`model_name`、`vendor_id`、`vendor_name`、`category`）。
+     - `export_catalog`：导出全量价目表（`file_format: 'csv' | 'json'`、`currency`、`model_count`）。
+     - `preference_change`：顶部栏切换币种、Token 单位或深浅主题（`setting_name`、`setting_value`）。
+     - `simulator_model_select`：在成本模拟器或模型抽屉中增删对比模型（`action`、`model_id`、`source`）。
+     - `simulator_preset_select`：点击成本模拟器业务场景模板（`preset_id`、`preset_label`）。
+     - `alert_banner_click`：点击顶部重要调价预警横幅跳转日志（`event_id`）。
+   - **扩展约束**：严禁在组件中直接调用 `window.gtag`、严禁上报任何用户身份/敏感信息（PII），且不得向 [`src/utils/calculator.ts`](../src/utils/calculator.ts) 或 [`src/utils/promos.ts`](../src/utils/promos.ts) 引入任何埋点或浏览器 API 依赖。
+4. **验证命令**：
+   - 执行 `npm run build`，确认 `dist/index.html` 包含 `googletagmanager.com/gtag/js?id=G-CMLYFPT35J`。
+   - 执行 `npm run build:standalone` 与 `VITE_GA_MEASUREMENT_ID=off npm run build`，确认输出 HTML 中 `googletagmanager.com` 出现次数为 `0`（完成后重跑 `npm run build` 恢复默认产物）。
+   - 执行 `npm run verify:data && npm run lint`，确保校验与静态检查全部 0 警告通过。

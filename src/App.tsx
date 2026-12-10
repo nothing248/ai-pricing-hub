@@ -19,6 +19,14 @@ import {
   vendorMechanics,
 } from './data/index.ts';
 import type { CatalogModel, CurrencyMode, ThemeMode, TokenUnitMode } from './types/pricing.ts';
+import {
+  trackBannerClick,
+  trackCatalogExport,
+  trackModelDetailView,
+  trackPreferenceChange,
+  trackSimulatorModelAction,
+  trackTabView,
+} from './utils/analytics.ts';
 import { exportCatalogCsv, exportCatalogJson } from './utils/format.ts';
 import { getTodayIsoDate, partitionPromos } from './utils/promos.ts';
 
@@ -51,6 +59,10 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    trackTabView(activeTab);
+  }, [activeTab]);
+
   const usdToCny = pricingCatalog.fx.usdToCny || 6.685;
   const scheduledAlert = changelog.find((e) => e.eventType === 'scheduled_alert');
   const livePromosCount = useMemo(
@@ -58,14 +70,53 @@ export default function App() {
     [],
   );
 
+  const handleCurrencyChange = (next: CurrencyMode) => {
+    if (next === currency) return;
+    setCurrency(next);
+    trackPreferenceChange('currency', next);
+  };
+
+  const handleUnitModeChange = (next: TokenUnitMode) => {
+    if (next === unitMode) return;
+    setUnitMode(next);
+    trackPreferenceChange('unit_mode', next);
+  };
+
+  const handleThemeToggle = () => {
+    const next: ThemeMode = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    trackPreferenceChange('theme', next);
+  };
+
+  const handleSelectModel = (model: CatalogModel) => {
+    setSelectedModel(model);
+    trackModelDetailView(model);
+  };
+
+  const handleExportCsv = () => {
+    exportCatalogCsv(pricingCatalog.models, currency, usdToCny);
+    trackCatalogExport('csv', currency, pricingCatalog.models.length);
+  };
+
+  const handleExportJson = () => {
+    exportCatalogJson(pricingCatalog.models);
+    trackCatalogExport('json', currency, pricingCatalog.models.length);
+  };
+
   const handleToggleSimModel = (modelId: string) => {
+    const isRemoving = selectedSimIds.includes(modelId);
     setSelectedSimIds((prev) =>
       prev.includes(modelId) ? prev.filter((id) => id !== modelId) : [...prev, modelId],
     );
+    trackSimulatorModelAction(isRemoving ? 'remove' : 'add', modelId, 'simulator');
   };
 
   const handleSimulateFromDrawer = (modelId: string) => {
+    const alreadyInSim = selectedSimIds.includes(modelId);
     setSelectedSimIds((prev) => (prev.includes(modelId) ? prev : [...prev, modelId]));
+    if (!alreadyInSim) {
+      trackSimulatorModelAction('add', modelId, 'drawer');
+    }
     setSelectedModel(null);
     setActiveTab('simulator');
   };
@@ -74,15 +125,15 @@ export default function App() {
     <div className="app-shell">
       <TopBar
         currency={currency}
-        onCurrencyChange={setCurrency}
+        onCurrencyChange={handleCurrencyChange}
         unitMode={unitMode}
-        onUnitModeChange={setUnitMode}
+        onUnitModeChange={handleUnitModeChange}
         theme={theme}
-        onThemeToggle={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        onThemeToggle={handleThemeToggle}
         usdToCny={usdToCny}
         generatedAt={pricingCatalog.generatedAt}
-        onExportCsv={() => exportCatalogCsv(pricingCatalog.models, currency, usdToCny)}
-        onExportJson={() => exportCatalogJson(pricingCatalog.models)}
+        onExportCsv={handleExportCsv}
+        onExportJson={handleExportJson}
       />
 
       <Navigation
@@ -111,7 +162,10 @@ export default function App() {
               id="btn-banner-view-changelog"
               type="button"
               className="alert-link-btn"
-              onClick={() => setActiveTab('changelog')}
+              onClick={() => {
+                trackBannerClick(scheduledAlert.id);
+                setActiveTab('changelog');
+              }}
             >
               查看调价明细 →
             </button>
@@ -127,7 +181,7 @@ export default function App() {
             usdToCny={usdToCny}
             generatedAt={pricingCatalog.generatedAt}
             selectedModelId={selectedModel?.id ?? null}
-            onSelectModel={setSelectedModel}
+            onSelectModel={handleSelectModel}
           />
         )}
 
@@ -177,7 +231,7 @@ export default function App() {
         unitMode={unitMode}
         usdToCny={usdToCny}
         onClose={() => setSelectedModel(null)}
-        onSelectModel={setSelectedModel}
+        onSelectModel={handleSelectModel}
         onSimulateModel={handleSimulateFromDrawer}
       />
     </div>
