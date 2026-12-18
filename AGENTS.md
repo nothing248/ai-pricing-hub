@@ -11,6 +11,7 @@
 - **在线 GitHub Pages**：`https://nothing248.github.io/ai-pricing-hub/`
 - **开放静态 JSON 端点**（由 `public/data/` 构建发布，可供外部脚本直接消费）：
   - `https://nothing248.github.io/ai-pricing-hub/data/pricing-catalog.json`
+  - `https://nothing248.github.io/ai-pricing-hub/data/token-rules-catalog.json`
   - `https://nothing248.github.io/ai-pricing-hub/data/changelog.json`
   - `https://nothing248.github.io/ai-pricing-hub/data/source-health.json`
 
@@ -30,15 +31,15 @@
 
 1. **禁止手工编辑生成目录**：
    - `src/data/generated/*` 与 `public/data/*` 是自动化脚本的构建产物（两处必须保持字节级一致）。
-   - 任何模型价格、汇率或机制变更，只能通过编辑 `src/data/curated/*` 或 [`scripts/sync-pricing.mjs`](scripts/sync-pricing.mjs) 后重新执行 `npm run sync` / `npm run check-sources` 生成。
+   - 任何模型价格、汇率、Token 换算规则或机制变更，只能通过编辑 `src/data/curated/*`、[`scripts/sync-pricing.mjs`](scripts/sync-pricing.mjs) 或 [`scripts/sync-token-rules.mjs`](scripts/sync-token-rules.mjs) 后重新执行 `npm run sync` / `npm run check-sources` 生成。
 2. **内部货币基准统一为 USD**：
    - `pricing-catalog.json` 中 `models[].pricing` 与 `tiers[]` 内所有单价**必须统一以 USD 计价**（无论 `nativeCurrency` 为 `USD` 还是 `CNY`）。
    - 前端展示时由 [`src/utils/format.ts`](src/utils/format.ts) 依据 `pricingCatalog.fx.usdToCny` 统一换算；以下两类校准文件例外：
      - `subscriptions.json` 保留各自原币种 `currency`（`USD` / `CNY`）与 `priceMonthly`；
      - `regional-promos.json` 以原始地区币种展示文案独立维护官方区域限时优惠（与 `subscriptions.json` 标准挂牌价严格隔离，仅收录官方直出或官方品牌/运营商联名渠道，严禁灰产激活码或合租链接）。
 3. **核心计算与状态引擎保持无浏览器依赖与 Node 22 兼容**：
-   - [`src/utils/calculator.ts`](src/utils/calculator.ts) 与 [`src/utils/promos.ts`](src/utils/promos.ts) 同时被前端 Vite 与校验脚本 [`scripts/verify-data.mjs`](scripts/verify-data.mjs)（`node scripts/verify-data.mjs`）导入运行。
-   - 严禁在 `calculator.ts` 或 `promos.ts` 中使用 DOM/Window/Vite 专属 API，严禁使用非类型擦除语法（如 TypeScript `enum`、参数属性），类型导入必须写 `import type`。
+   - [`src/utils/calculator.ts`](src/utils/calculator.ts)、[`src/utils/tokenizer.ts`](src/utils/tokenizer.ts) 与 [`src/utils/promos.ts`](src/utils/promos.ts) 同时被前端 Vite 与校验脚本 [`scripts/verify-data.mjs`](scripts/verify-data.mjs)（`node scripts/verify-data.mjs`）导入运行。
+   - 严禁在 `calculator.ts`、`tokenizer.ts` 或 `promos.ts` 中使用 DOM/Window/Vite 专属 API（浏览器文件解析须隔离在 [`src/utils/mediaInspector.ts`](src/utils/mediaInspector.ts)），严禁使用非类型擦除语法（如 TypeScript `enum`、参数属性），类型导入必须写 `import type`。
 4. **双模式 Vite 构建兼容与 GA4 隔离**：
    - [`vite.config.ts`](vite.config.ts) 必须保留对 `VITE_BASE`（GitHub Pages 子路径 `/ai-pricing-hub/`）和 `VITE_SINGLEFILE=1`（输出单文件离线包 `dist-standalone/index.html`）的支持；`index.html` 中严禁使用绝对根路径静态资源（如 `/favicon.svg`），以免子路径或单文件模式 404。
    - [`vite.config.ts`](vite.config.ts) 同时负责构建期 GA4（默认生产衡量 ID `G-CMLYFPT35J`，支持 `VITE_GA_MEASUREMENT_ID` 覆盖或设为 `off` 关闭）脚本注入，**必须确保** `VITE_SINGLEFILE=1` 单文件离线包完全剥离 GA4 标签与外链请求，`npm run dev` 默认禁用 GA4。
@@ -53,9 +54,9 @@
 任何逻辑、样式、脚本或校准数据改动，在提交推送前必须顺序通过以下命令（全部退出码为 0）：
 
 ```bash
-npm run sync            # 同步 4 大上游数据源与汇率，更新生成数据与 Diff 日志
-npm run check-sources   # 探测 15 个官方定价页可用性与页面 SHA-256 指纹
-npm run verify:data     # 校验 5 大模态完整性、15 平台覆盖率、区域限时优惠结构/引用/自动过期及 4 组成本计算单元测试
+npm run sync            # 同步 4 大上游价目数据源 + 5 大官方 Token 规则文档并更新 Diff 日志
+npm run check-sources   # 探测 15 个官方定价页与 14 份官方 Token/多模态规则文档可用性及指纹/漂移
+npm run verify:data     # 校验 5 模态、15 平台、区域优惠、Token 换算规则与 4+6 组核心算法单元测试
 npm run build           # TypeScript 类型检查 (tsc -b) + 生产站点构建 (dist/)
 npm run build:standalone # 单文件离线包构建验证 (dist-standalone/)
 npm run lint            # oxlint 静态检查（要求 0 errors, 0 warnings）

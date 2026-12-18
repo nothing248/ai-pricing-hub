@@ -171,3 +171,19 @@
    - 执行 `npm run build`，确认 `dist/index.html` 包含 `googletagmanager.com/gtag/js?id=G-CMLYFPT35J`。
    - 执行 `npm run build:standalone` 与 `VITE_GA_MEASUREMENT_ID=off npm run build`，确认输出 HTML 中 `googletagmanager.com` 出现次数为 `0`（完成后重跑 `npm run build` 恢复默认产物）。
    - 执行 `npm run verify:data && npm run lint`，确保校验与静态检查全部 0 警告通过。
+
+---
+
+## SOP 11：多模态 Token 换算规则漂移处置与新代际校准
+
+**适用场景**：`sync-token-rules.mjs` 报告提取降级/参数漂移（`driftAlerts`），或 `verify:data` 告警新上线主力模型落入兜底规则（`fallbackFeatured`），或某 `curated_monitored` 规则超过 60 天未复核。
+
+1. **策略 A 数值漂移确认与回写基线**：
+   - `npm run sync` 已自动将通过合理性边界校验的纯数值变更写入 `token-rules-catalog.json` 并生成 `changelog.json` 记录。
+   - 若上游文档永久调整了参数（如视觉 Patch 上限或 `multiplier`），查看 `token-rules-catalog.json` 的 `driftAlerts[]`，核对官方原页后同步更新 [`src/data/curated/tokenization-rules.json`](../src/data/curated/tokenization-rules.json) 对应数值并刷新 `verifiedDate`，以消除漂移告警。
+2. **提取器降级 (`extractorStatus: 'degraded'`) 排障**：
+   - 若 OpenAI / Anthropic / Google / DeepSeek / Qwen 官方文档改版导致正则未命中，运行 `npm run sync:tokens` 查看对应摘要，检查 [`scripts/sync-token-rules.mjs`](../scripts/sync-token-rules.mjs) 中 `extract*Params` 正则并更新匹配锚点。
+3. **新代际模型落入兜底规则**：
+   - 当厂商发布跨代新作（例如 `gpt-7`、`claude-6`、`gemini-5`）且新旧视觉算法不同时，在 [`src/data/curated/tokenization-rules.json`](../src/data/curated/tokenization-rules.json) 中更新 `matchModelPatterns` 或新增规则档案，严禁让新算法静默沿用旧代上限。
+4. **验证**：执行 `npm run sync && npm run check-sources && npm run verify:data && npm run build && npm run build:standalone && npm run lint`。
+

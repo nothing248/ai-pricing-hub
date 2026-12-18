@@ -8,6 +8,7 @@ const TAB_TITLES: Record<ActiveTab, string> = {
   mechanics: '计费机制矩阵',
   subscriptions: '订阅与套餐',
   promos: '区域限时优惠',
+  tokens: 'Token 换算器',
   simulator: '成本模拟器',
   changelog: '调价日志与更新源',
 };
@@ -109,3 +110,18 @@ export function trackBannerClick(eventId: string): void {
     event_id: eventId,
   });
 }
+
+export function trackTokenPreset(presetId: string, presetLabel: string): void {
+  sendEvent('token_preset_select', {
+    preset_id: presetId,
+    preset_label: presetLabel,
+  });
+}
+
+export function trackTokenToSimulator(modelId: string, totalInputTokens: number): void {
+  sendEvent('token_to_simulator', {
+    model_id: modelId,
+    total_input_tokens: totalInputTokens,
+  });
+}
+

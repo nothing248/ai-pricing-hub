@@ -1,0 +1,909 @@
+[
+  {
+    "id": "openai-patch",
+    "vendorId": "openai",
+    "vendorName": "OpenAI 官方 API",
+    "profileName": "OpenAI GPT-6 / GPT-5.2+ (Patch 算法)",
+    "matchModelPatterns": [
+      "^gpt-6",
+      "^gpt-5\\.[2-9]",
+      "^gpt-5-(mini|nano)",
+      "^gpt-4\\.1-(mini|nano)",
+      "^o4-mini"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 1.0,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.26,
+      "codeTokensPerChar": 0.34,
+      "notes": "o200k_base 系列分词：英文约 1 词 ≈ 1.3 tokens，中文约 1 汉字 ≈ 1.0 token。"
+    },
+    "image": {
+      "algorithm": "openai_patch",
+      "patchSize": 32,
+      "lowMaxEdge": 512,
+      "highPatchBudget": 2500,
+      "highMaxEdge": 2048,
+      "originalPatchBudget": 10000,
+      "originalMaxEdge": 6000,
+      "multiplier": 1.2,
+      "notes": "32×32px Patch 覆盖后乘以 1.2× 系数；high 限制 2,500 Patch；GPT-5.5/6 默认 auto 走 original，4K 图可达 9,792 tokens。"
+    },
+    "audio": {
+      "nativeSupported": true,
+      "tokensPerSecond": 20,
+      "contextTokensPerSecond": 10,
+      "billingMultiplier": 2,
+      "billingBasis": "audio_input_rate",
+      "notes": "Audio Understanding：上下文占约 600 tokens/分钟（10 tok/s），计费按 2× 音频乘数即 1,200 输入 tokens/分钟（20 tok/s）。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 280,
+      "tokensPerFrameHigh": 1200,
+      "audioTokensPerSecond": 20,
+      "defaultFps": 1,
+      "notes": "GPT-6/5 主线非原生视频直传，按抽帧图像序列 + 音轨估算。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 256,
+        "medium": 900,
+        "high": 1500
+      },
+      "includesExtractedText": true,
+      "notes": "Responses/File Inputs 默认将 PDF 每页同时提取文本与渲染页图入模，detail 仅影响页图视觉 Token。"
+    },
+    "pitfallHighlights": [
+      "GPT-5.5/6 省略 detail 时 auto 会走 original（最多 10,000 Patch），4K 截图暴涨至 9,792 tok，显式设 high 仅约 2,931 tok。",
+      "GPT-6.3 Astra 原生音频输入包含 2× 计费乘数（1,200 tok/分钟）。",
+      "GPT-6 系列单次输入超过 272K 会触发长上下文整单 2× 阶梯价。"
+    ],
+    "officialDocsUrl": "https://developers.openai.com/api/docs/guides/images-vision",
+    "officialTokenizerUrl": "https://developers.openai.com/api/docs/guides/image-cost-calculator",
+    "monitorDocs": [
+      {
+        "id": "openai-images-vision",
+        "label": "OpenAI Images & Vision",
+        "url": "https://developers.openai.com/api/docs/guides/images-vision.md",
+        "format": "markdown"
+      },
+      {
+        "id": "openai-audio-understanding",
+        "label": "OpenAI Audio Understanding",
+        "url": "https://developers.openai.com/api/docs/guides/audio-understanding.md",
+        "format": "markdown"
+      },
+      {
+        "id": "openai-file-inputs",
+        "label": "OpenAI File Inputs (PDF)",
+        "url": "https://developers.openai.com/api/docs/guides/file-inputs.md",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "openai-legacy-tile",
+    "vendorId": "openai",
+    "vendorName": "OpenAI 官方 API",
+    "profileName": "OpenAI GPT-4o / GPT-4.1 / o3 (经典 Tile)",
+    "matchModelPatterns": [
+      "^gpt-4o",
+      "^gpt-4\\.1$",
+      "^gpt-5$",
+      "^gpt-5\\.1",
+      "^o1",
+      "^o3"
+    ],
+    "isDefaultForVendor": false,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 1.0,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.26,
+      "codeTokensPerChar": 0.34,
+      "notes": "o200k_base 分词规则，英文约 1.3 tok/词，中文约 1.0 tok/字。"
+    },
+    "image": {
+      "algorithm": "openai_tile",
+      "lowFixedTokens": 85,
+      "baseTokens": 85,
+      "tileTokens": 170,
+      "tileSize": 512,
+      "maxEdge": 2048,
+      "shortSideTarget": 768,
+      "notes": "经典 512×512 Tile：low 固定 85 tokens；high 先缩入 2048×2048 再将短边缩至 768px，按 85 + 170×瓦片数计费。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 20,
+      "billingBasis": "stt_fallback",
+      "notes": "常规 chat/responses 端点不支持直接音频文件（需 gpt-realtime 或先 Whisper 转写）。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 85,
+      "tokensPerFrameHigh": 765,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "不支持原生视频，需前端抽帧后按 Tile 图像计费。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 85,
+        "medium": 765,
+        "high": 1105
+      },
+      "includesExtractedText": true,
+      "notes": "每页提取文本 + 按 Tile 视觉块渲染。"
+    },
+    "pitfallHighlights": [
+      "1024×1024 在 detail:high 下缩至 768×768 占 4 块 Tile = 765 tokens；detail:low 恒定 85 tokens。",
+      "GPT-5/5.1 的 Tile 基准为 70+140×tiles，GPT-4o/4.1 为 85+170×tiles。"
+    ],
+    "officialDocsUrl": "https://developers.openai.com/api/docs/guides/images-vision#tile-based-image-tokenization",
+    "officialTokenizerUrl": "https://developers.openai.com/api/docs/guides/image-cost-calculator",
+    "monitorDocs": [
+      {
+        "id": "openai-images-vision",
+        "label": "OpenAI Images & Vision",
+        "url": "https://developers.openai.com/api/docs/guides/images-vision.md",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "anthropic-hires",
+    "vendorId": "anthropic",
+    "vendorName": "Anthropic Claude 官方",
+    "profileName": "Anthropic Claude 4.7+ / 5.5 (高清视觉档)",
+    "matchModelPatterns": [
+      "^claude-(opus|sonnet|haiku|fable)-(4[.\\-][7-9]|[5-9])"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 1.5,
+      "enTokensPerWord": 1.33,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.36,
+      "notes": "Claude 中文分词相对偏碎（约 1 汉字 ≈ 1.5 tokens），长篇纯中文输入比国产模型多消耗约 2–2.5 倍 Token。"
+    },
+    "image": {
+      "algorithm": "anthropic_patch",
+      "patchSize": 28,
+      "maxEdge": 2576,
+      "maxTokens": 4784,
+      "notes": "28×28px Patch：Claude 4.7 及后续版本自动开启 High-resolution 档，长边上限 2,576px、单图上限 4,784 tokens。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "Claude API 不支持原生音频输入，需先通过 Whisper/ASR 转写为文本。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 1560,
+      "tokensPerFrameHigh": 2691,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "不支持原生视频，需抽帧为多图（单请求最多 600 张图，200K 模型限 100 张）。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 1200,
+        "medium": 1568,
+        "high": 1568
+      },
+      "includesExtractedText": true,
+      "notes": "官方 PDF 接口同时向模型传入每页提取文本（约 1,500–3,000 tok）与页图（PDF 强制约束在标准档上限 1,568 视觉 tokens/页）。"
+    },
+    "pitfallHighlights": [
+      "Claude 5.5 / 4.7+ 图像上限从 1,568 升至 4,784 tokens（3.1×），4K 高清截图直接吃满 4,784 tokens。",
+      "中文分词系数高达 ~1.5 tok/字，纯中文长文档输入成本往往高于预期。",
+      "Haiku 5.5 单次请求超过 100K tokens 时整单单价直接跳涨 5 倍（$0.10 → $0.50）。"
+    ],
+    "officialDocsUrl": "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "officialTokenizerUrl": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+    "monitorDocs": [
+      {
+        "id": "anthropic-vision",
+        "label": "Anthropic Vision & Resolution",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+        "format": "markdown"
+      },
+      {
+        "id": "anthropic-pdf-support",
+        "label": "Anthropic PDF Support",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "anthropic-standard",
+    "vendorId": "anthropic",
+    "vendorName": "Anthropic Claude 官方",
+    "profileName": "Anthropic Claude 4.6 及早期 (标准视觉档)",
+    "matchModelPatterns": [
+      "^claude-(opus|sonnet|haiku|fable)-(3|4[.\\-][0-6])"
+    ],
+    "isDefaultForVendor": false,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 1.5,
+      "enTokensPerWord": 1.33,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.36,
+      "notes": "与 5.5 系列相同，中文约 1 汉字 ≈ 1.5 tokens。"
+    },
+    "image": {
+      "algorithm": "anthropic_patch",
+      "patchSize": 28,
+      "maxEdge": 1568,
+      "maxTokens": 1568,
+      "notes": "Standard 档：28×28px Patch，长边超过 1,568px 或总 Patch 超过 1,568 时等比下采样封顶。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "不支持原生音频输入。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 1560,
+      "tokensPerFrameHigh": 1560,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "不支持原生视频，按抽帧标准档图片估算。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 1200,
+        "medium": 1568,
+        "high": 1568
+      },
+      "includesExtractedText": true,
+      "notes": "提取文本 + 最高 1,568 视觉 tokens/页。"
+    },
+    "pitfallHighlights": [
+      "1080p 与 4K 图片均会自动下采样至 1456×819（固定 1,560 tokens），显著省于 Claude 5.5 的 2,691–4,784 tokens。"
+    ],
+    "officialDocsUrl": "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "officialTokenizerUrl": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+    "monitorDocs": [
+      {
+        "id": "anthropic-vision",
+        "label": "Anthropic Vision & Resolution",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "google-gemini-3-4",
+    "vendorId": "google",
+    "vendorName": "Google AI Studio / Gemini",
+    "profileName": "Google Gemini 4 / 3.x (MediaResolution)",
+    "matchModelPatterns": [
+      "^gemini-(3|4)",
+      "^gemini-flash-latest",
+      "^gemini-pro-latest"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 0.95,
+      "enTokensPerWord": 1.28,
+      "enTokensPerChar": 0.25,
+      "codeTokensPerChar": 0.33,
+      "notes": "SentencePiece 256K 大词表：英文约 4 字符/token，中文约 1 汉字 ≈ 0.95 token。"
+    },
+    "image": {
+      "algorithm": "gemini_resolution",
+      "low": 280,
+      "medium": 560,
+      "high": 1120,
+      "ultraHigh": 2240,
+      "notes": "按 media_resolution 档位固定预算：low 280 / medium 560 / high(默认) 1,120 / ultra_high 2,240，不随原图分辨率暴涨。"
+    },
+    "audio": {
+      "nativeSupported": true,
+      "tokensPerSecond": 25,
+      "billingBasis": "audio_input_rate",
+      "notes": "Gemini 3/4 固定按每秒 25 tokens 计费（1,500 tokens/分钟），不受 media_resolution 影响。"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 70,
+      "tokensPerFrameHigh": 280,
+      "audioTokensPerSecond": 25,
+      "defaultFps": 1,
+      "agenticDiscountFactor": 0.12,
+      "notes": "默认 1 FPS：low/medium 为 70 tok/帧 + 25 tok/秒音轨（约 95 tok/s）；high 为 280 tok/帧（约 305 tok/s）；开启 Agentic 模式长视频可省最高 88%。"
+    },
+    "pdf": {
+      "mode": "fixed_visual_plus_text",
+      "visualTokensPerPage": {
+        "low": 280,
+        "medium": 560,
+        "high": 1120
+      },
+      "includesExtractedText": true,
+      "notes": "默认 medium 560 视觉 tok/页 + PDF 原生文本，官方建议标准文档无需调至 high。"
+    },
+    "pitfallHighlights": [
+      "视频将 media_resolution 从默认 low/med 切到 high 会让每秒帧消耗翻 4 倍（70 → 280 tok/帧）。",
+      "5 分钟以上长视频强烈建议启用 AGENTIC 模式（最高降本 88%）。",
+      "Gemini 3.8/3.7/3.6 Flash 将于 2027-01-01 起输入单价翻倍（$0.75 → $1.50）。"
+    ],
+    "officialDocsUrl": "https://ai.google.dev/gemini-api/docs/media-resolution",
+    "officialTokenizerUrl": "https://ai.google.dev/gemini-api/docs/tokens",
+    "monitorDocs": [
+      {
+        "id": "google-media-resolution",
+        "label": "Gemini 3/4 Media Resolution",
+        "url": "https://ai.google.dev/gemini-api/docs/media-resolution.md.txt",
+        "format": "markdown"
+      },
+      {
+        "id": "google-tokens",
+        "label": "Gemini Token Counting",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens.md.txt",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "google-gemini-2.5",
+    "vendorId": "google",
+    "vendorName": "Google AI Studio / Gemini",
+    "profileName": "Google Gemini 2.5 / 2.0 (经典 Tile)",
+    "matchModelPatterns": [
+      "^gemini-2\\.",
+      "^gemini-1\\."
+    ],
+    "isDefaultForVendor": false,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 0.95,
+      "enTokensPerWord": 1.28,
+      "enTokensPerChar": 0.25,
+      "codeTokensPerChar": 0.33,
+      "notes": "与 Gemini 3/4 共用 256K 词表。"
+    },
+    "image": {
+      "algorithm": "gemini_legacy_tile",
+      "smallThreshold": 384,
+      "tileSize": 768,
+      "tokensPerTile": 258,
+      "notes": "宽高均 ≤384px 固定 258 tok；大图按 768×768px 切片，每片 258 tokens。"
+    },
+    "audio": {
+      "nativeSupported": true,
+      "tokensPerSecond": 32,
+      "billingBasis": "audio_input_rate",
+      "notes": "经典固定每秒 32 tokens（1,920 tok/分钟）；注意 2.5 Flash-Lite 音频单价 $0.30 是文本 $0.10 的 3 倍！"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 66,
+      "tokensPerFrameHigh": 258,
+      "audioTokensPerSecond": 32,
+      "defaultFps": 1,
+      "notes": "静态 1 FPS：258 tok/帧（low 66 tok/帧）+ 32 tok/秒音频。"
+    },
+    "pdf": {
+      "mode": "fixed_visual_plus_text",
+      "visualTokensPerPage": {
+        "low": 258,
+        "medium": 258,
+        "high": 258
+      },
+      "includesExtractedText": true,
+      "notes": "Gemini 2.5 每页固定 258 视觉 tokens + 提取文本。"
+    },
+    "pitfallHighlights": [
+      "Gemini 2.5 Flash-Lite 音频输入单价为文本的 3 倍（$0.30 vs $0.10/1M），但 PDF 仅 258 tok/页极便宜。"
+    ],
+    "officialDocsUrl": "https://ai.google.dev/gemini-api/docs/tokens",
+    "officialTokenizerUrl": "https://ai.google.dev/gemini-api/docs/tokens",
+    "monitorDocs": [
+      {
+        "id": "google-tokens",
+        "label": "Gemini Token Counting",
+        "url": "https://ai.google.dev/gemini-api/docs/tokens.md.txt",
+        "format": "markdown"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "deepseek-v4",
+    "vendorId": "deepseek",
+    "vendorName": "DeepSeek 官方开放平台",
+    "profileName": "DeepSeek V4 / V4.1 (官方字符系数)",
+    "matchModelPatterns": [
+      "^deepseek-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "official_estimate",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 0.6,
+      "enTokensPerWord": 1.35,
+      "enTokensPerChar": 0.3,
+      "codeTokensPerChar": 0.33,
+      "notes": "官方公布换算比：1 汉字 ≈ 0.6 token，1 英文字符 ≈ 0.3 token，中文压缩率行业第一梯队。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1284505,
+      "overheadTokens": 4,
+      "notes": "V4.1 Flash 支持视觉输入（V4 Pro 为纯文本模型）；视觉分支按动态 Patch 近似估算。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "官方 API 暂不支持原生音频输入，需先做 STT 转写。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 512,
+      "tokensPerFrameHigh": 1024,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "不支持原生视频，需先抽帧转图（仅支持图像模态的 Flash 可直接看帧图）。"
+    },
+    "pdf": {
+      "mode": "text_only_default",
+      "visualTokensPerPage": {
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "includesExtractedText": true,
+      "notes": "纯文本抽取送入上下文，无额外页图视觉开销。"
+    },
+    "pitfallHighlights": [
+      "1 汉字仅 ≈ 0.6 token，处理万字中文比 Claude 节省约 60% Token。",
+      "工作日北京时间 09:00–12:00 & 14:00–18:00 为 2.0× 峰时计价。",
+      "DeepSeek V4 Pro 仅支持纯文本输入，多模态需选用 V4.1 Flash 或其余视觉模型。"
+    ],
+    "officialDocsUrl": "https://api-docs.deepseek.com/quick_start/token_usage",
+    "officialTokenizerUrl": "https://api-docs.deepseek.com/quick_start/token_usage",
+    "monitorDocs": [
+      {
+        "id": "deepseek-token-usage",
+        "label": "DeepSeek Token & Usage",
+        "url": "https://api-docs.deepseek.com/quick_start/token_usage",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "alibaba-qwen-32",
+    "vendorId": "alibaba-cn",
+    "vendorName": "阿里云百炼（通义千问 Qwen）",
+    "profileName": "阿里云百炼 Qwen4 / Qwen3.5–3.8 / VL (32×32 Patch)",
+    "matchModelPatterns": [
+      "^qwen(4|3\\.[5-9]|3-vl|3-omni|-plus|-max|-flash|-coder|-vl)"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "exact_formula",
+    "syncMode": "auto_synced",
+    "text": {
+      "cjkTokensPerChar": 0.65,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.33,
+      "notes": "Qwen 151K 大词表：中文约 1 汉字 ≈ 0.65 token，英文约 1.3 token/词。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 32,
+      "minPixels": 4096,
+      "maxPixelsLow": 524288,
+      "maxPixelsHigh": 2097152,
+      "overheadTokens": 2,
+      "notes": "官方文档：Qwen4 / 3.5–3.8 / Qwen3-VL 每个视觉 Token 对应 32×32 像素，按 [min_pixels, max_pixels] 等比对齐缩放。"
+    },
+    "audio": {
+      "nativeSupported": true,
+      "tokensPerSecond": 25,
+      "billingBasis": "audio_input_rate",
+      "notes": "仅 Qwen-Omni 系列支持原生音频（约 25 tok/s）；注意 Qwen3.5-Omni 音频单价约文本的 7.5 倍。"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 256,
+      "tokensPerFrameHigh": 768,
+      "audioTokensPerSecond": 25,
+      "defaultFps": 1,
+      "temporalMergeFactor": 0.5,
+      "notes": "按帧采样 + 相邻 2 帧时空合并压缩（约 0.5× 视觉 Token）。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 400,
+        "medium": 800,
+        "high": 1200
+      },
+      "includesExtractedText": true,
+      "notes": "支持多图/文档视觉理解或纯文本提取。"
+    },
+    "pitfallHighlights": [
+      "百炼部分模型按 0–32K / 32K–128K 整单跳档，大量高清图极易把整单推入高阶梯。",
+      "Qwen3.5-Omni 音频输入单价远高于文本，长音频务必核算与语音转写方案的价差。"
+    ],
+    "officialDocsUrl": "https://help.aliyun.com/zh/model-studio/vision",
+    "officialTokenizerUrl": null,
+    "monitorDocs": [
+      {
+        "id": "alibaba-qwen-vision",
+        "label": "阿里云百炼 图像与视频理解",
+        "url": "https://help.aliyun.com/zh/model-studio/vision",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "volcengine-doubao",
+    "vendorId": "volcengine",
+    "vendorName": "火山引擎方舟（豆包 Doubao）",
+    "profileName": "火山方舟 Doubao-Seed 2.x (全模态估算)",
+    "matchModelPatterns": [
+      "^doubao-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "heuristic_estimate",
+    "syncMode": "curated_monitored",
+    "text": {
+      "cjkTokensPerChar": 0.65,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.33,
+      "notes": "中文约 1 汉字 ≈ 0.65 token。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1284505,
+      "overheadTokens": 2,
+      "notes": "按动态视觉切片与高低清晰度预算估算。"
+    },
+    "audio": {
+      "nativeSupported": true,
+      "tokensPerSecond": 25,
+      "billingBasis": "audio_input_rate",
+      "notes": "Doubao-Seed 2.x 支持原生音频，但音频输入单价高达文本单价的 15 倍（如 Seed 2.2 Turbo 音频 $6.71 vs 文本 $0.45/1M）！"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 256,
+      "tokensPerFrameHigh": 640,
+      "audioTokensPerSecond": 25,
+      "defaultFps": 1,
+      "notes": "支持视频抽帧 + 音轨联合理解。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 400,
+        "medium": 800,
+        "high": 1200
+      },
+      "includesExtractedText": true,
+      "notes": "支持附件 PDF 原生理解或抽取纯文本。"
+    },
+    "pitfallHighlights": [
+      "豆包 Seed 2.x 音频输入单价为文本的 15 倍！长会议录音直传比「STT 转写 + 文本」贵数倍。",
+      "部分豆包模型按 0–32K / 32K–128K / >128K 整单跳档。"
+    ],
+    "officialDocsUrl": "https://www.volcengine.com/docs/82379/1330310",
+    "officialTokenizerUrl": null,
+    "monitorDocs": [
+      {
+        "id": "volcengine-doubao-pricing",
+        "label": "火山方舟 模型计费说明",
+        "url": "https://www.volcengine.com/docs/82379/1330310",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "zhipuai-glm",
+    "vendorId": "zhipuai",
+    "vendorName": "智谱开放平台（GLM）",
+    "profileName": "智谱 GLM-5.4 / 5.3-Flash / 4.6V",
+    "matchModelPatterns": [
+      "^glm-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "heuristic_estimate",
+    "syncMode": "curated_monitored",
+    "text": {
+      "cjkTokensPerChar": 0.68,
+      "enTokensPerWord": 1.32,
+      "enTokensPerChar": 0.28,
+      "codeTokensPerChar": 0.34,
+      "notes": "GLM 原生中文词表，约 1 汉字 ≈ 0.68 token（部分早期视觉接口按 1.6 估算）。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1284505,
+      "overheadTokens": 2,
+      "notes": "GLM-5.4 / 5.3-Flash 原生支持多模态视觉输入，按动态分辨率切片估算。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 25,
+      "billingBasis": "stt_fallback",
+      "notes": "标准对话主力模型以图/视频/文件为主，音频建议使用 GLM-ASR-2512 或 GLM-Realtime。"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 256,
+      "tokensPerFrameHigh": 640,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "GLM-5.4 / 5.3-Flash 支持原生视频输入。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 400,
+        "medium": 750,
+        "high": 1200
+      },
+      "includesExtractedText": true,
+      "notes": "原生支持文件与 PDF 输入理解。"
+    },
+    "pitfallHighlights": [
+      "GLM-5.4 与 5.3-Flash 已取消长上下文阶梯，1M 全区间平坦计价。"
+    ],
+    "officialDocsUrl": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "officialTokenizerUrl": "https://docs.bigmodel.cn/api-reference/%E6%A8%A1%E5%9E%8B-api/%E6%96%87%E6%9C%AC%E5%88%86%E8%AF%8D%E5%99%A8",
+    "monitorDocs": [
+      {
+        "id": "zhipuai-pricing",
+        "label": "智谱 API 定价与模态说明",
+        "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "moonshot-kimi",
+    "vendorId": "moonshotai-cn",
+    "vendorName": "月之暗面 Kimi 开放平台",
+    "profileName": "Moonshot Kimi K3.1 / K3",
+    "matchModelPatterns": [
+      "^kimi-",
+      "^moonshot-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "heuristic_estimate",
+    "syncMode": "curated_monitored",
+    "text": {
+      "cjkTokensPerChar": 0.65,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.33,
+      "notes": "Kimi 原生中文词表，约 1 汉字 ≈ 0.65 token（官方提供 estimate-token-count API 精确查询）。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1284505,
+      "overheadTokens": 2,
+      "notes": "K3.1 Pro / K3 原生视觉理解，按动态分辨率切片估算。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "官方对话接口暂不支持原生音频文件输入。"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 256,
+      "tokensPerFrameHigh": 640,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "K3 系列支持短视频视觉理解。"
+    },
+    "pdf": {
+      "mode": "text_only_default",
+      "visualTokensPerPage": {
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "includesExtractedText": true,
+      "notes": "Kimi Files API 以提取文档纯文本内容为主，超长研报无需承担每页千 Token 视觉开销。"
+    },
+    "pitfallHighlights": [
+      "PDF 走 Files 接口提取纯文本为主，结合 1M 上下文平坦价，长文档性价比优于图文双轨模型。"
+    ],
+    "officialDocsUrl": "https://platform.kimi.ai/docs/guide/use-kimi-vision-model",
+    "officialTokenizerUrl": "https://platform.kimi.ai/docs/api/estimate",
+    "monitorDocs": [
+      {
+        "id": "moonshot-kimi-vision",
+        "label": "Kimi Vision & Multimodal Docs",
+        "url": "https://platform.kimi.ai/docs/guide/use-kimi-vision-model",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "minimax-m4",
+    "vendorId": "minimax-cn",
+    "vendorName": "MiniMax 开放平台",
+    "profileName": "MiniMax M4 / M3.1",
+    "matchModelPatterns": [
+      "^minimax-",
+      "^MiniMax-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "heuristic_estimate",
+    "syncMode": "curated_monitored",
+    "text": {
+      "cjkTokensPerChar": 0.65,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.27,
+      "codeTokensPerChar": 0.33,
+      "notes": "中文约 1 汉字 ≈ 0.65 token。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1284505,
+      "overheadTokens": 2,
+      "notes": "MiniMax-M4 / M3.1 原生多模态输入估算。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "M4 对话主打文本/图片/视频；语音合成由 Speech-02 独立按万字符计费。"
+    },
+    "video": {
+      "nativeSupported": true,
+      "tokensPerFrameLow": 256,
+      "tokensPerFrameHigh": 640,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "支持视频输入理解。"
+    },
+    "pdf": {
+      "mode": "text_only_default",
+      "visualTokensPerPage": {
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "includesExtractedText": true,
+      "notes": "长文档通常提取纯文本送入 1M 上下文。"
+    },
+    "pitfallHighlights": [
+      "M4 / M3.1-Flash 实现 1M 全上下文平坦价，注意勿选 Highspeed 2× 版本测算常规成本。"
+    ],
+    "officialDocsUrl": "https://platform.minimaxi.com/document/Price",
+    "officialTokenizerUrl": null,
+    "monitorDocs": [
+      {
+        "id": "minimax-pricing",
+        "label": "MiniMax 定价与模态文档",
+        "url": "https://platform.minimaxi.com/document/Price",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  },
+  {
+    "id": "xai-grok",
+    "vendorId": "xai",
+    "vendorName": "xAI Grok 官方",
+    "profileName": "xAI Grok 4.7 / 4.x",
+    "matchModelPatterns": [
+      "^grok-"
+    ],
+    "isDefaultForVendor": true,
+    "accuracyTier": "heuristic_estimate",
+    "syncMode": "curated_monitored",
+    "text": {
+      "cjkTokensPerChar": 1.05,
+      "enTokensPerWord": 1.3,
+      "enTokensPerChar": 0.26,
+      "codeTokensPerChar": 0.34,
+      "notes": "英语分词紧凑（~1.3 tok/词），中文约 1 汉字 ≈ 1.05 token。"
+    },
+    "image": {
+      "algorithm": "qwen_patch",
+      "patchSize": 28,
+      "minPixels": 3136,
+      "maxPixelsLow": 401408,
+      "maxPixelsHigh": 1568000,
+      "overheadTokens": 2,
+      "notes": "Grok 4.x 支持高分辨率视觉输入与多图分析。"
+    },
+    "audio": {
+      "nativeSupported": false,
+      "tokensPerSecond": 0,
+      "billingBasis": "stt_fallback",
+      "notes": "实时语音走 Voice API ($0.08/分钟)，标准对话模型需先转写文本。"
+    },
+    "video": {
+      "nativeSupported": false,
+      "tokensPerFrameLow": 384,
+      "tokensPerFrameHigh": 1024,
+      "audioTokensPerSecond": 0,
+      "defaultFps": 1,
+      "notes": "Grok 4.7 暂不支持原生视频输入，需抽帧转多图。"
+    },
+    "pdf": {
+      "mode": "text_plus_image",
+      "visualTokensPerPage": {
+        "low": 300,
+        "medium": 700,
+        "high": 1200
+      },
+      "includesExtractedText": true,
+      "notes": "支持文档与 PDF 附件输入。"
+    },
+    "pitfallHighlights": [
+      "Grok 4.7/4.6 输入超过 200K tokens 时整单输入/输出/缓存费率全线 2× 翻倍！"
+    ],
+    "officialDocsUrl": "https://docs.grok.com/developers/pricing",
+    "officialTokenizerUrl": null,
+    "monitorDocs": [
+      {
+        "id": "xai-grok-pricing",
+        "label": "xAI Grok API Pricing",
+        "url": "https://docs.grok.com/developers/pricing",
+        "format": "html"
+      }
+    ],
+    "verifiedDate": "2026-12-17"
+  }
+]

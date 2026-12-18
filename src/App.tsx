@@ -8,6 +8,7 @@ import { ModelDetailDrawer } from './components/ModelDetailDrawer.tsx';
 import { Navigation, type ActiveTab } from './components/Navigation.tsx';
 import { RegionalPromoRadar } from './components/RegionalPromoRadar.tsx';
 import { SubscriptionCatalog } from './components/SubscriptionCatalog.tsx';
+import { TokenConverter } from './components/TokenConverter.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import {
   changelog,
@@ -16,6 +17,7 @@ import {
   regionalPromos,
   sourceHealth,
   subscriptions,
+  tokenRulesCatalog,
   vendorMechanics,
 } from './data/index.ts';
 import type { CatalogModel, CurrencyMode, ThemeMode, TokenUnitMode } from './types/pricing.ts';
@@ -26,9 +28,11 @@ import {
   trackPreferenceChange,
   trackSimulatorModelAction,
   trackTabView,
+  trackTokenToSimulator,
 } from './utils/analytics.ts';
 import { exportCatalogCsv, exportCatalogJson } from './utils/format.ts';
 import { getTodayIsoDate, partitionPromos } from './utils/promos.ts';
+import { resolveDefaultTokenModels } from './utils/tokenizer.ts';
 
 const DEFAULT_SIM_IDS = [
   'openai:gpt-6.2-sol',
@@ -54,6 +58,14 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [selectedModel, setSelectedModel] = useState<CatalogModel | null>(null);
   const [selectedSimIds, setSelectedSimIds] = useState<string[]>(DEFAULT_SIM_IDS);
+  const [selectedTokenModelIds, setSelectedTokenModelIds] = useState<string[]>(() =>
+    resolveDefaultTokenModels(pricingCatalog.models),
+  );
+  const [importedSimInput, setImportedSimInput] = useState<{
+    tokens: number;
+    sourceLabel: string;
+    revision: number;
+  } | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -111,6 +123,27 @@ export default function App() {
     trackSimulatorModelAction(isRemoving ? 'remove' : 'add', modelId, 'simulator');
   };
 
+  const handleToggleTokenModel = (modelId: string) => {
+    setSelectedTokenModelIds((prev) =>
+      prev.includes(modelId) ? prev.filter((id) => id !== modelId) : [...prev, modelId],
+    );
+  };
+
+  const handleSendTokensToSimulator = (
+    modelId: string,
+    totalInputTokens: number,
+    sourceLabel: string,
+  ) => {
+    setSelectedSimIds((prev) => (prev.includes(modelId) ? prev : [...prev, modelId]));
+    setImportedSimInput((prev) => ({
+      tokens: totalInputTokens,
+      sourceLabel,
+      revision: (prev?.revision ?? 0) + 1,
+    }));
+    trackTokenToSimulator(modelId, totalInputTokens);
+    setActiveTab('simulator');
+  };
+
   const handleSimulateFromDrawer = (modelId: string) => {
     const alreadyInSim = selectedSimIds.includes(modelId);
     setSelectedSimIds((prev) => (prev.includes(modelId) ? prev : [...prev, modelId]));
@@ -144,6 +177,7 @@ export default function App() {
           vendors: vendorMechanics.length,
           subscriptions: subscriptions.length,
           promos: livePromosCount,
+          tokenRules: tokenRulesCatalog.profiles.length,
           changelog: changelog.length,
         }}
       />
@@ -204,6 +238,19 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'tokens' && (
+          <TokenConverter
+            models={pricingCatalog.models}
+            rulesCatalog={tokenRulesCatalog}
+            currency={currency}
+            usdToCny={usdToCny}
+            selectedModelIds={selectedTokenModelIds}
+            onToggleModel={handleToggleTokenModel}
+            onSendToSimulator={handleSendTokensToSimulator}
+            onOpenChangelog={() => setActiveTab('changelog')}
+          />
+        )}
+
         {activeTab === 'simulator' && (
           <CostSimulator
             models={pricingCatalog.models}
@@ -211,6 +258,8 @@ export default function App() {
             usdToCny={usdToCny}
             selectedSimIds={selectedSimIds}
             onToggleSimModel={handleToggleSimModel}
+            importedInput={importedSimInput}
+            onClearImportedInput={() => setImportedSimInput(null)}
           />
         )}
 
@@ -237,3 +286,4 @@ export default function App() {
     </div>
   );
 }
+

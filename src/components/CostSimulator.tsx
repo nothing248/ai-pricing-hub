@@ -10,6 +10,8 @@ interface CostSimulatorProps {
   usdToCny: number;
   selectedSimIds: string[];
   onToggleSimModel: (modelId: string) => void;
+  importedInput?: { tokens: number; sourceLabel: string; revision: number } | null;
+  onClearImportedInput?: () => void;
 }
 
 interface PresetScenario {
@@ -103,10 +105,29 @@ export function CostSimulator({
   usdToCny,
   selectedSimIds,
   onToggleSimModel,
+  importedInput,
+  onClearImportedInput,
 }: CostSimulatorProps) {
-  const [scenario, setScenario] = useState<SimulationScenario>(PRESET_SCENARIOS[1].scenario);
-  const [activePreset, setActivePreset] = useState<string>('coding_agent');
+  const [scenario, setScenario] = useState<SimulationScenario>(() =>
+    importedInput
+      ? {
+          ...PRESET_SCENARIOS[1].scenario,
+          avgInputTokens: Math.max(100, Math.min(1_000_000, Math.round(importedInput.tokens))),
+        }
+      : PRESET_SCENARIOS[1].scenario,
+  );
+  const [activePreset, setActivePreset] = useState<string>(() => (importedInput ? 'custom' : 'coding_agent'));
+  const [appliedRevision, setAppliedRevision] = useState<number>(() => importedInput?.revision ?? 0);
   const [modelSearch, setModelSearch] = useState<string>('');
+
+  if (importedInput && importedInput.revision !== appliedRevision) {
+    setAppliedRevision(importedInput.revision);
+    setActivePreset('custom');
+    setScenario((prev) => ({
+      ...prev,
+      avgInputTokens: Math.max(100, Math.min(1_000_000, Math.round(importedInput.tokens))),
+    }));
+  }
 
   const llmModels = useMemo(() => {
     return models.filter((m) => m.category === 'llm' && (m.pricing.input ?? 0) >= 0);
@@ -181,6 +202,29 @@ export function CostSimulator({
         {/* Left Controls */}
         <div className="panel sim-controls">
           <h2 style={{ margin: 0, fontSize: '15px' }}>工作负载参数配置</h2>
+
+          {importedInput && (
+            <div className="sim-import-banner" role="status">
+              <div style={{ fontSize: '12px', lineHeight: 1.45 }}>
+                已从 <strong>Token 换算器</strong> 导入单次输入{' '}
+                <strong className="mono">{importedInput.tokens.toLocaleString()} Tokens</strong>
+                <div style={{ color: 'var(--ink-muted)', marginTop: '2px' }}>
+                  测算基准：{importedInput.sourceLabel}
+                </div>
+              </div>
+              {onClearImportedInput && (
+                <button
+                  id="btn-clear-sim-import"
+                  type="button"
+                  className="icon-btn"
+                  style={{ padding: '3px 8px', fontSize: '11px' }}
+                  onClick={onClearImportedInput}
+                >
+                  清除标记
+                </button>
+              )}
+            </div>
+          )}
 
           <div className="sim-field">
             <label htmlFor="sim-req-day">

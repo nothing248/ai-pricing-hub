@@ -203,6 +203,94 @@ export function ChangelogAndSources({ events, catalog, sourceHealth }: Changelog
             ))}
           </div>
         </div>
+
+        {sourceHealth.tokenDocs && sourceHealth.tokenDocs.length > 0 && (
+          <div className="panel">
+            <div className="toolbar">
+              <div className="toolbar-row">
+                <h2 style={{ margin: 0, fontSize: '15px' }}>官方 Token 规则文档探活与漂移监控</h2>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  {sourceHealth.tokenDocsSummary && sourceHealth.tokenDocsSummary.driftCount > 0 && (
+                    <span className="badge badge-warn mono">
+                      {sourceHealth.tokenDocsSummary.driftCount} 处参数漂移
+                    </span>
+                  )}
+                  <span className="mono" style={{ fontSize: '12px', color: 'var(--good)' }}>
+                    {sourceHealth.tokenDocsSummary?.reachable ??
+                      sourceHealth.tokenDocs.filter((d) => d.status === 'reachable').length}
+                    /{sourceHealth.tokenDocs.length} 可直达
+                  </span>
+                </div>
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
+                每日自动提取 5 家机读文档（OpenAI / Anthropic / Google / DeepSeek / Qwen）并监测全部规则页指纹
+              </div>
+            </div>
+
+            <div className="source-list">
+              {sourceHealth.tokenDocs.map((doc) => (
+                <div key={doc.id} className="source-item">
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                      <span style={{ fontWeight: 600, fontSize: '13px' }}>{doc.label}</span>
+                      {doc.syncMode === 'auto_synced' ? (
+                        <span
+                          className={`badge ${
+                            doc.extractorStatus === 'ok' ? 'badge-info' : 'badge-warn'
+                          }`}
+                        >
+                          {doc.extractorStatus === 'ok' ? '自动解析正常' : '提取降级'}
+                        </span>
+                      ) : (
+                        <span className="badge badge-neutral">指纹监控</span>
+                      )}
+                      {doc.ruleDriftDetected && (
+                        <span className="badge badge-warn" title={doc.driftSummary ?? undefined}>
+                          参数漂移
+                        </span>
+                      )}
+                      {doc.contentChanged && <span className="badge badge-warn">文档内容有变动</span>}
+                    </div>
+                    <div className="mono" style={{ fontSize: '11px', color: 'var(--ink-muted)' }}>
+                      HTTP {doc.httpCode ?? 'ERR'} · {doc.latencyMs}ms · SHA:{doc.fingerprint ?? '—'}
+                    </div>
+                    {doc.driftSummary && (
+                      <div className="mono" style={{ fontSize: '11px', color: 'var(--warn)', marginTop: '2px' }}>
+                        {doc.driftSummary}
+                      </div>
+                    )}
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                    {doc.status === 'reachable' ? (
+                      <span className="badge badge-good">
+                        <CheckCircle2 size={11} /> 正常
+                      </span>
+                    ) : doc.status === 'bot_protected' ? (
+                      <span className="badge badge-warn">
+                        <ShieldAlert size={11} /> 反爬保护
+                      </span>
+                    ) : (
+                      <span className="badge badge-danger">
+                        <AlertTriangle size={11} /> 不可达
+                      </span>
+                    )}
+                    <a
+                      href={doc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="icon-btn"
+                      style={{ padding: '4px 7px' }}
+                      aria-label={`访问 ${doc.label}`}
+                    >
+                      <ExternalLink size={11} />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

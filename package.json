@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "sync": "node scripts/sync-pricing.mjs",
+    "sync": "node scripts/sync-pricing.mjs && node scripts/sync-token-rules.mjs",
+    "sync:tokens": "node scripts/sync-token-rules.mjs",
     "check-sources": "node scripts/check-sources.mjs",
     "verify:data": "node scripts/verify-data.mjs",
     "build": "tsc -b && vite build",

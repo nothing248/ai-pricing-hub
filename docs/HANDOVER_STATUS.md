@@ -1,25 +1,26 @@
 # 交接基线状态、时间敏感待办与演进路线 (`HANDOVER_STATUS.md`)
 
-## 1. 当前上线基线快照（截至 `2026-12-10` UTC）
+## 1. 当前上线基线快照（截至 `2026-12-18` UTC）
 
 - **GitHub 仓库**：`https://github.com/nothing248/ai-pricing-hub`（`main` 分支）
 - **在线站点**：`https://nothing248.github.io/ai-pricing-hub/`（GitHub Pages `workflow` 模式，强制 HTTPS）
-- **最新功能基线**：已完成「区域限时优惠」独立一级模块合并上线（`explore/regional-promos-radar` → `main`），同步更新全部交接文档与自动化校验门禁
+- **最新功能基线**：已新增 **「Token 换算器」**（多模态输入 → Token → 单次输入成本横评 + 策略 A 上游规则混合自动同步 + 一键带入成本模拟器），同步更新全部校验门禁与文档
 - **数据集规模快照**：
-  - 模型总数：**397 款**（`llm: 334`, `audio: 24`, `embedding: 15`, `image: 13`, `video: 11`）
+  - 模型总数：**390+ 款**（覆盖 `llm`, `audio`, `embedding`, `image`, `video` 5 大模态）
   - 覆盖平台：**15 个**（10 家官方直连 + 3 家企业云 + OpenRouter 聚合 + 专项模态厂商）
+  - 多模态 Token 换算规则：**13 套**（8 套支持 5 大机读官方文档自动同步 + 5 套人工核验与指纹监控；每日探活 14 份官方规则文档）
   - 订阅与 Coding Plan：**24 档**
   - 区域限时优惠：**12 条**（9 条在期/临期 + 3 条已结束避坑归档，独立一级页签展示并与「订阅与套餐」双向联动，按本地日期自动过期折叠）
-  - 一级功能模块：**6 大页签**（API 比价表 / 计费机制矩阵 / 订阅与套餐 / 区域限时优惠 / 成本模拟器 / 调价日志与更新源）
-  - 调价日志：**38 条**（11 条人工核验基准 + 27 条自动监测 Diff）
-  - 实时汇率：`1 USD = 6.6856 CNY`（来源 `open.er-api.com`）
+  - 一级功能模块：**7 大页签**（API 比价表 / 计费机制矩阵 / 订阅与套餐 / 区域限时优惠 / Token 换算器 / 成本模拟器 / 调价日志与更新源）
+  - 调价与规则日志：含人工基准 + 价目与 Token 换算规则自动 Diff
+  - 实时汇率：每日自 `open.er-api.com` 自动同步
 - **自动化运维状态**：
-  - `Sync AI Pricing Data` (`update-pricing.yml`)：`active`，每日 UTC 02:00（北京时间 10:00）定时运行
+  - `Sync AI Pricing Data` (`update-pricing.yml`)：`active`，每日 UTC 02:00（北京时间 10:00）定时运行（含 `sync-pricing` + `sync-token-rules` + `check-sources` + `verify:data`）
   - `Deploy Pricing Dashboard to GitHub Pages` (`deploy-pages.yml`)：`active`，支持 `push` 与 `workflow_run` 自动级联重部署
-  - 15 个官方定价页探活：`15/15 reachable`（HTTP 200）
+  - 官方文档探活：同步覆盖 15 个官方定价页与 14 份官方 Token/多模态规则文档
 - **访问统计（GA4）**：
   - 已集成 Google Analytics 4（默认生产衡量 ID `G-CMLYFPT35J`，经 `vite.config.ts` 构建期注入并由 `.github/workflows/deploy-pages.yml` 支持 `vars.VITE_GA_MEASUREMENT_ID` 覆盖/关闭）
-  - 覆盖基础 PV/UV、6 大页签虚拟 `page_view` 及 6 类核心交互事件；`npm run dev` 与 `build:standalone` 单文件离线包默认自动禁用（详见 `OPERATIONS_RUNBOOK.md` 的 **SOP 10**）
+  - 覆盖基础 PV/UV、7 大页签虚拟 `page_view` 及 8 类核心交互事件；`npm run dev` 与 `build:standalone` 单文件离线包默认自动禁用（详见 `OPERATIONS_RUNBOOK.md` 的 **SOP 10**）
 
 ---
 

@@ -207,6 +207,27 @@ export interface SourceHealthVendor {
   contentChanged: boolean;
 }
 
+export interface SourceHealthTokenDoc {
+  id: string;
+  vendorId: string;
+  vendorName: string;
+  label: string;
+  url: string;
+  format: 'markdown' | 'html';
+  syncMode: TokenSyncMode;
+  verifiedDate: string;
+  status: 'reachable' | 'bot_protected' | 'unreachable';
+  httpCode: number | null;
+  latencyMs: number;
+  fingerprint: string | null;
+  checkedAt: string;
+  contentChanged: boolean;
+  extractorStatus: TokenExtractorStatus;
+  ruleDriftDetected: boolean;
+  driftSummary: string | null;
+  error?: string;
+}
+
 export interface SourceHealthReport {
   checkedAt: string;
   total: number;
@@ -214,6 +235,14 @@ export interface SourceHealthReport {
   botProtected: number;
   unreachable: number;
   vendors: SourceHealthVendor[];
+  tokenDocs?: SourceHealthTokenDoc[];
+  tokenDocsSummary?: {
+    total: number;
+    reachable: number;
+    botProtected: number;
+    unreachable: number;
+    driftCount: number;
+  };
 }
 
 export interface SimulationScenario {
@@ -277,4 +306,246 @@ export interface RegionalPromo {
   expiryLabel: string;
   sourceUrl: string;
 }
+
+export type TokenAccuracyTier = 'exact_formula' | 'official_estimate' | 'heuristic_estimate';
+export type TokenSyncMode = 'auto_synced' | 'curated_monitored';
+export type TokenExtractorStatus = 'ok' | 'degraded' | 'not_applicable';
+export type ImageDetailLevel = 'low' | 'medium' | 'high' | 'original';
+export type PdfDensityLevel = 'sparse' | 'standard' | 'dense';
+export type PdfParseMode = 'multimodal' | 'text_only';
+
+export interface TextTokenRule {
+  cjkTokensPerChar: number;
+  enTokensPerWord: number;
+  enTokensPerChar: number;
+  codeTokensPerChar: number;
+  notes: string;
+}
+
+export type ImageTokenRule =
+  | {
+      algorithm: 'openai_patch';
+      patchSize: number;
+      lowMaxEdge: number;
+      highPatchBudget: number;
+      highMaxEdge: number;
+      originalPatchBudget: number;
+      originalMaxEdge: number;
+      multiplier: number;
+      notes: string;
+    }
+  | {
+      algorithm: 'openai_tile';
+      lowFixedTokens: number;
+      baseTokens: number;
+      tileTokens: number;
+      tileSize: number;
+      maxEdge: number;
+      shortSideTarget: number;
+      notes: string;
+    }
+  | {
+      algorithm: 'anthropic_patch';
+      patchSize: number;
+      maxEdge: number;
+      maxTokens: number;
+      notes: string;
+    }
+  | {
+      algorithm: 'gemini_resolution';
+      low: number;
+      medium: number;
+      high: number;
+      ultraHigh: number;
+      notes: string;
+    }
+  | {
+      algorithm: 'gemini_legacy_tile';
+      smallThreshold: number;
+      tileSize: number;
+      tokensPerTile: number;
+      notes: string;
+    }
+  | {
+      algorithm: 'qwen_patch';
+      patchSize: number;
+      minPixels: number;
+      maxPixelsLow: number;
+      maxPixelsHigh: number;
+      overheadTokens: number;
+      notes: string;
+    };
+
+export interface AudioTokenRule {
+  nativeSupported: boolean;
+  tokensPerSecond: number;
+  contextTokensPerSecond?: number;
+  billingMultiplier?: number;
+  billingBasis: 'text_input' | 'audio_input_rate' | 'stt_fallback';
+  notes: string;
+}
+
+export interface VideoTokenRule {
+  nativeSupported: boolean;
+  tokensPerFrameLow: number;
+  tokensPerFrameHigh: number;
+  audioTokensPerSecond: number;
+  defaultFps: number;
+  temporalMergeFactor?: number;
+  agenticDiscountFactor?: number;
+  notes: string;
+}
+
+export interface PdfTokenRule {
+  mode: 'text_plus_image' | 'fixed_visual_plus_text' | 'text_only_default';
+  visualTokensPerPage: {
+    low: number;
+    medium: number;
+    high: number;
+  };
+  includesExtractedText: boolean;
+  notes: string;
+}
+
+export interface TokenDocSourceSpec {
+  id: string;
+  label: string;
+  url: string;
+  format: 'markdown' | 'html';
+}
+
+export interface TokenizationRuleProfile {
+  id: string;
+  vendorId: string;
+  vendorName: string;
+  profileName: string;
+  matchModelPatterns: string[];
+  isDefaultForVendor: boolean;
+  accuracyTier: TokenAccuracyTier;
+  syncMode: TokenSyncMode;
+  text: TextTokenRule;
+  image: ImageTokenRule;
+  audio: AudioTokenRule;
+  video: VideoTokenRule;
+  pdf: PdfTokenRule;
+  pitfallHighlights: string[];
+  officialDocsUrl: string;
+  officialTokenizerUrl: string | null;
+  monitorDocs: TokenDocSourceSpec[];
+  verifiedDate: string;
+  lastSyncedAt?: string;
+  extractorStatus?: TokenExtractorStatus;
+  syncedFields?: string[];
+  driftFromCurated?: string[];
+}
+
+export interface TokenRuleUpstreamSourceMeta {
+  id: string;
+  vendorId: string;
+  label: string;
+  url: string;
+  status: 'ok' | 'degraded' | 'error';
+  latencyMs: number;
+  fetchedAt: string;
+  extractedSummary: string;
+  error?: string;
+}
+
+export interface TokenRuleDriftAlert {
+  profileId: string;
+  field: string;
+  curatedValue: number;
+  upstreamValue: number;
+  sourceUrl: string;
+}
+
+export interface TokenRulesCatalog {
+  generatedAt: string;
+  autoSyncedSources: TokenRuleUpstreamSourceMeta[];
+  driftAlerts: TokenRuleDriftAlert[];
+  profiles: TokenizationRuleProfile[];
+}
+
+export interface MultimodalInputPayload {
+  text: {
+    enabled: boolean;
+    mode: 'paste' | 'counts';
+    rawText: string;
+    cjkChars: number;
+    enWords: number;
+    codeChars: number;
+  };
+  image: {
+    enabled: boolean;
+    count: number;
+    width: number;
+    height: number;
+    detail: ImageDetailLevel;
+  };
+  audio: {
+    enabled: boolean;
+    durationSec: number;
+    compareSttFallback: boolean;
+  };
+  video: {
+    enabled: boolean;
+    durationSec: number;
+    fps: number;
+    detail: 'low' | 'high';
+    includeAudio: boolean;
+    useAgenticMode: boolean;
+  };
+  pdf: {
+    enabled: boolean;
+    pages: number;
+    density: PdfDensityLevel;
+    parseMode: PdfParseMode;
+    detail: 'low' | 'medium' | 'high';
+  };
+}
+
+export interface TextStats {
+  cjkChars: number;
+  enWords: number;
+  latinChars: number;
+  codeSymbols: number;
+  totalChars: number;
+}
+
+export type UnsupportedModalityKind = 'image' | 'audio' | 'video' | 'pdf';
+
+export interface TokenEstimateResult {
+  modelId: string;
+  vendorId: string;
+  profileId: string;
+  profileName: string;
+  accuracyTier: TokenAccuracyTier;
+  syncMode: TokenSyncMode;
+  extractorStatus: TokenExtractorStatus;
+  matchedByFallback: boolean;
+  breakdown: {
+    text: number;
+    image: number;
+    audio: number;
+    video: number;
+    pdf: number;
+  };
+  totalInputTokens: number;
+  textLikeTokens: number;
+  audioTokens: number;
+  effectiveTextRateUsdPer1M: number;
+  effectiveAudioRateUsdPer1M: number;
+  audioUsesDedicatedRate: boolean;
+  sttFallbackCostUsd: number;
+  singleRequestUsd: number;
+  per1KRequestsUsd: number;
+  appliedTierLabel: string | null;
+  exceedsContextWindow: boolean;
+  nativeAllModalitiesSupported: boolean;
+  unsupportedModalities: UnsupportedModalityKind[];
+  warnings: string[];
+  fallbackNotes: string[];
+  imageResizedLabel: string | null;
+}
+
 
