@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:48:52.314Z",
+  "generatedAt": "2026-12-21T08:39:42.803Z",
   "autoSyncedSources": [
     {
       "id": "openai-vision-audio",
@@ -7,8 +7,8 @@
       "label": "OpenAI Vision & Audio (.md)",
       "url": "https://developers.openai.com/api/docs/guides/images-vision.md",
       "status": "ok",
-      "latencyMs": 157,
-      "fetchedAt": "2026-12-20T07:48:50.299Z",
+      "latencyMs": 163,
+      "fetchedAt": "2026-12-21T08:39:41.160Z",
       "extractedSummary": "patch=32px, budget=2500, mult=1.2x, tile=85+170, audio=20 tok/s"
     },
     {
@@ -17,8 +17,8 @@
       "label": "Anthropic Vision & PDF (.md)",
       "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
       "status": "ok",
-      "latencyMs": 174,
-      "fetchedAt": "2026-12-20T07:48:50.347Z",
+      "latencyMs": 175,
+      "fetchedAt": "2026-12-21T08:39:41.185Z",
       "extractedSummary": "patch=28px, hires=2576px/4784, std=1568px/1568, pdf<=1568"
     },
     {
@@ -26,10 +26,11 @@
       "vendorId": "google",
       "label": "Google Gemini MediaResolution & Tokens (.md.txt)",
       "url": "https://ai.google.dev/gemini-api/docs/media-resolution.md.txt",
-      "status": "ok",
-      "latencyMs": 584,
-      "fetchedAt": "2026-12-20T07:48:50.693Z",
-      "extractedSummary": "img=280/560/1120/2240, vid=70/280, audio=25/s, legacy=258/32s"
+      "status": "error",
+      "latencyMs": 797,
+      "fetchedAt": "2026-12-21T08:39:41.820Z",
+      "extractedSummary": "部分字段未命中，已保留人工校准兜底值",
+      "error": "fetch failed"
     },
     {
       "id": "deepseek-token-usage",
@@ -37,8 +38,8 @@
       "label": "DeepSeek Token & Usage",
       "url": "https://api-docs.deepseek.com/quick_start/token_usage",
       "status": "ok",
-      "latencyMs": 1739,
-      "fetchedAt": "2026-12-20T07:48:51.920Z",
+      "latencyMs": 1615,
+      "fetchedAt": "2026-12-21T08:39:42.640Z",
       "extractedSummary": "1 中文≈0.6 tok, 1 英文字符≈0.3 tok"
     },
     {
@@ -47,8 +48,8 @@
       "label": "阿里云百炼 图像与视频理解",
       "url": "https://help.aliyun.com/zh/model-studio/vision",
       "status": "ok",
-      "latencyMs": 2131,
-      "fetchedAt": "2026-12-20T07:48:52.313Z",
+      "latencyMs": 1777,
+      "fetchedAt": "2026-12-21T08:39:42.803Z",
       "extractedSummary": "Qwen4/3.5+ patch=32x32 px"
     }
   ],
@@ -150,7 +151,7 @@
         "audio.billingMultiplier"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -231,7 +232,7 @@
         "image.tileTokens"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -313,7 +314,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -387,7 +388,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -465,22 +466,10 @@
         }
       ],
       "verifiedDate": "2026-12-17",
-      "syncedFields": [
-        "image.low",
-        "image.medium",
-        "image.high",
-        "image.ultraHigh",
-        "video.tokensPerFrameLow",
-        "video.tokensPerFrameHigh",
-        "video.audioTokensPerSecond",
-        "audio.tokensPerSecond",
-        "pdf.visualTokensPerPage.low",
-        "pdf.visualTokensPerPage.medium",
-        "pdf.visualTokensPerPage.high"
-      ],
+      "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
-      "extractorStatus": "ok"
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
+      "extractorStatus": "degraded"
     },
     {
       "id": "google-gemini-2.5",
@@ -546,19 +535,10 @@
         }
       ],
       "verifiedDate": "2026-12-17",
-      "syncedFields": [
-        "image.smallThreshold",
-        "image.tileSize",
-        "image.tokensPerTile",
-        "audio.tokensPerSecond",
-        "video.audioTokensPerSecond",
-        "pdf.visualTokensPerPage.low",
-        "pdf.visualTokensPerPage.medium",
-        "pdf.visualTokensPerPage.high"
-      ],
+      "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
-      "extractorStatus": "ok"
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
+      "extractorStatus": "degraded"
     },
     {
       "id": "deepseek-v4",
@@ -632,7 +612,7 @@
         "text.enTokensPerChar"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -706,7 +686,7 @@
         "image.patchSize"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "ok"
     },
     {
@@ -777,7 +757,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -847,7 +827,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -918,7 +898,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -989,7 +969,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -1059,7 +1039,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-20T07:48:52.314Z",
+      "lastSyncedAt": "2026-12-21T08:39:42.803Z",
       "extractorStatus": "not_applicable"
     }
   ]
