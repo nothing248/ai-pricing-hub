@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T08:33:52.838Z",
+  "generatedAt": "2026-12-25T08:49:07.616Z",
   "autoSyncedSources": [
     {
       "id": "openai-vision-audio",
@@ -7,8 +7,8 @@
       "label": "OpenAI Vision & Audio (.md)",
       "url": "https://developers.openai.com/api/docs/guides/images-vision.md",
       "status": "ok",
-      "latencyMs": 95,
-      "fetchedAt": "2026-12-24T08:33:51.097Z",
+      "latencyMs": 138,
+      "fetchedAt": "2026-12-25T08:48:55.728Z",
       "extractedSummary": "patch=32px, budget=2500, mult=1.2x, tile=85+170, audio=20 tok/s"
     },
     {
@@ -17,8 +17,8 @@
       "label": "Anthropic Vision & PDF (.md)",
       "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
       "status": "ok",
-      "latencyMs": 182,
-      "fetchedAt": "2026-12-24T08:33:51.208Z",
+      "latencyMs": 282,
+      "fetchedAt": "2026-12-25T08:48:55.891Z",
       "extractedSummary": "patch=28px, hires=2576px/4784, std=1568px/1568, pdf<=1568"
     },
     {
@@ -27,8 +27,8 @@
       "label": "Google Gemini MediaResolution & Tokens (.md.txt)",
       "url": "https://ai.google.dev/gemini-api/docs/media-resolution.md.txt",
       "status": "ok",
-      "latencyMs": 840,
-      "fetchedAt": "2026-12-24T08:33:51.868Z",
+      "latencyMs": 899,
+      "fetchedAt": "2026-12-25T08:48:56.513Z",
       "extractedSummary": "img=280/560/1120/2240, vid=70/280, audio=25/s, legacy=258/32s"
     },
     {
@@ -36,10 +36,11 @@
       "vendorId": "deepseek",
       "label": "DeepSeek Token & Usage",
       "url": "https://api-docs.deepseek.com/quick_start/token_usage",
-      "status": "ok",
-      "latencyMs": 1016,
-      "fetchedAt": "2026-12-24T08:33:52.046Z",
-      "extractedSummary": "1 中文≈0.6 tok, 1 英文字符≈0.3 tok"
+      "status": "error",
+      "latencyMs": 12001,
+      "fetchedAt": "2026-12-25T08:49:07.616Z",
+      "extractedSummary": "未提取到中英文比例，已保留人工校准兜底值",
+      "error": "The operation was aborted due to timeout"
     },
     {
       "id": "alibaba-qwen-vision",
@@ -47,8 +48,8 @@
       "label": "阿里云百炼 图像与视频理解",
       "url": "https://help.aliyun.com/zh/model-studio/vision",
       "status": "ok",
-      "latencyMs": 1808,
-      "fetchedAt": "2026-12-24T08:33:52.838Z",
+      "latencyMs": 2207,
+      "fetchedAt": "2026-12-25T08:48:57.823Z",
       "extractedSummary": "Qwen4/3.5+ patch=32x32 px"
     }
   ],
@@ -150,7 +151,7 @@
         "audio.billingMultiplier"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -231,7 +232,7 @@
         "image.tileTokens"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -313,7 +314,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -387,7 +388,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -479,7 +480,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -557,7 +558,7 @@
         "pdf.visualTokensPerPage.high"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -627,13 +628,10 @@
         }
       ],
       "verifiedDate": "2026-12-17",
-      "syncedFields": [
-        "text.cjkTokensPerChar",
-        "text.enTokensPerChar"
-      ],
+      "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
-      "extractorStatus": "ok"
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
+      "extractorStatus": "degraded"
     },
     {
       "id": "alibaba-qwen-32",
@@ -706,7 +704,7 @@
         "image.patchSize"
       ],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "ok"
     },
     {
@@ -777,7 +775,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -847,7 +845,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -918,7 +916,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -989,7 +987,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "not_applicable"
     },
     {
@@ -1059,7 +1057,7 @@
       "verifiedDate": "2026-12-17",
       "syncedFields": [],
       "driftFromCurated": [],
-      "lastSyncedAt": "2026-12-24T08:33:52.838Z",
+      "lastSyncedAt": "2026-12-25T08:49:07.616Z",
       "extractorStatus": "not_applicable"
     }
   ]
