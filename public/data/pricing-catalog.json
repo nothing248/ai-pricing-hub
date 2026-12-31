@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T09:09:20.480Z",
+  "generatedAt": "2026-12-31T09:07:56.995Z",
   "fx": {
     "base": "USD",
-    "usdToCny": 6.6822,
+    "usdToCny": 6.6754,
     "source": "open.er-api.com",
-    "updatedAt": "Wed, 30 Dec 2026 00:02:32 +0000"
+    "updatedAt": "Thu, 31 Dec 2026 00:02:31 +0000"
   },
   "stats": {
     "totalModels": 411,
@@ -38,36 +38,104 @@
       "name": "models.dev",
       "url": "https://models.dev/api.json",
       "status": "ok",
-      "latencyMs": 372,
-      "fetchedAt": "2026-12-30T09:09:20.293Z",
+      "latencyMs": 241,
+      "fetchedAt": "2026-12-31T09:07:56.864Z",
       "recordCount": 330
     },
     {
       "name": "LiteLLM",
       "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
       "status": "ok",
-      "latencyMs": 197,
-      "fetchedAt": "2026-12-30T09:09:20.160Z",
-      "recordCount": 7947
+      "latencyMs": 114,
+      "fetchedAt": "2026-12-31T09:07:56.758Z",
+      "recordCount": 7959
     },
     {
       "name": "OpenRouter",
       "url": "https://openrouter.ai/api/v1/models",
       "status": "ok",
-      "latencyMs": 118,
-      "fetchedAt": "2026-12-30T09:09:20.082Z",
+      "latencyMs": 76,
+      "fetchedAt": "2026-12-31T09:07:56.721Z",
       "recordCount": 491
     },
     {
       "name": "ExchangeRate",
       "url": "https://open.er-api.com/v6/latest/USD",
       "status": "ok",
-      "latencyMs": 475,
-      "fetchedAt": "2026-12-30T09:09:20.440Z",
+      "latencyMs": 325,
+      "fetchedAt": "2026-12-31T09:07:56.971Z",
       "recordCount": 166
     }
   ],
   "models": [
+    {
+      "id": "openai:gpt-6.3-astra-healthcare",
+      "vendorId": "openai",
+      "vendorName": "OpenAI 官方",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gpt-6.3-astra-healthcare",
+      "name": "GPT-6.3 Astra Healthcare",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-12-11",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "batchInput": 4,
+        "batchOutput": 20,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": 10
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 16,
+          "output": 60,
+          "cacheRead": 0.8,
+          "cacheWrite": 20
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
+    },
     {
       "id": "openai:gpt-6-luna-healthcare",
       "vendorId": "openai",
@@ -277,13 +345,13 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-6.3-astra-healthcare",
+      "id": "openai:gpt-6-astra-healthcare",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gpt-6.3-astra-healthcare",
-      "name": "GPT-6.3 Astra Healthcare",
+      "modelId": "gpt-6-astra-healthcare",
+      "name": "GPT-6 Astra Healthcare",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -293,24 +361,23 @@
         "input": [
           "text",
           "image",
-          "pdf",
-          "audio"
+          "pdf"
         ],
         "output": [
           "text"
         ]
       },
       "reasoning": true,
-      "releaseDate": "2026-12-11",
+      "releaseDate": "2026-11-24",
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 8,
-        "output": 40,
-        "cacheRead": 0.4,
-        "cacheWrite": 10,
-        "batchInput": 4,
-        "batchOutput": 20,
+        "input": 10,
+        "output": 50,
+        "cacheRead": 1,
+        "cacheWrite": null,
+        "batchInput": 5,
+        "batchOutput": 25,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -329,10 +396,10 @@
           "type": "context",
           "thresholdTokens": 272000,
           "label": "> 272K tokens",
-          "input": 16,
-          "output": 60,
-          "cacheRead": 0.8,
-          "cacheWrite": 20
+          "input": 20,
+          "output": 75,
+          "cacheRead": 2,
+          "cacheWrite": null
         }
       ],
       "supportsBatch": true,
@@ -412,73 +479,6 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-6.2-astra-healthcare",
-      "vendorId": "openai",
-      "vendorName": "OpenAI 官方",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-6.2-astra-healthcare",
-      "name": "GPT-6.2 Astra Healthcare",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-11-24",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 8,
-        "output": 40,
-        "cacheRead": 0.4,
-        "cacheWrite": 10,
-        "batchInput": 4,
-        "batchOutput": 20,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": 10
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 16,
-          "output": 60,
-          "cacheRead": 0.8,
-          "cacheWrite": 20
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
-    },
-    {
       "id": "openai:gpt-6.1-sol-healthcare",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
@@ -546,13 +546,13 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-6-astra-healthcare",
+      "id": "openai:gpt-6.2-astra-healthcare",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gpt-6-astra-healthcare",
-      "name": "GPT-6 Astra Healthcare",
+      "modelId": "gpt-6.2-astra-healthcare",
+      "name": "GPT-6.2 Astra Healthcare",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -573,12 +573,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 10,
-        "output": 50,
-        "cacheRead": 1,
-        "cacheWrite": null,
-        "batchInput": 5,
-        "batchOutput": 25,
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "batchInput": 4,
+        "batchOutput": 20,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -597,88 +597,15 @@
           "type": "context",
           "thresholdTokens": 272000,
           "label": "> 272K tokens",
-          "input": 20,
-          "output": 75,
-          "cacheRead": 2,
-          "cacheWrite": null
+          "input": 16,
+          "output": 60,
+          "cacheRead": 0.8,
+          "cacheWrite": 20
         }
       ],
       "supportsBatch": true,
       "supportsCache": true,
       "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
-    },
-    {
-      "id": "openai:gpt-6.2-sol",
-      "vendorId": "openai",
-      "vendorName": "OpenAI 官方",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-6.2-sol",
-      "name": "GPT-6.2 Sol",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-11-17",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 4,
-          "output": 15,
-          "cacheRead": 0.2,
-          "cacheWrite": 5
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": {
-        "openRouterId": "openai/gpt-6.2-sol",
-        "input": 2,
-        "output": 10,
-        "diffInputPct": 0,
-        "diffOutputPct": 0
-      },
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -749,6 +676,79 @@
         "openRouterId": "openai/gpt-6.2-astra",
         "input": 8,
         "output": 40,
+        "diffInputPct": 0,
+        "diffOutputPct": 0
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
+    },
+    {
+      "id": "openai:gpt-6.2-sol",
+      "vendorId": "openai",
+      "vendorName": "OpenAI 官方",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-11-17",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 4,
+          "output": 15,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": {
+        "openRouterId": "openai/gpt-6.2-sol",
+        "input": 2,
+        "output": 10,
         "diffInputPct": 0,
         "diffOutputPct": 0
       },
@@ -905,79 +905,6 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-6-luna",
-      "vendorId": "openai",
-      "vendorName": "OpenAI 官方",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-09-22",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.1,
-        "output": 0.5,
-        "cacheRead": 0.01,
-        "cacheWrite": 0.125,
-        "batchInput": 0.05,
-        "batchOutput": 0.25,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 0.2,
-          "output": 0.75,
-          "cacheRead": 0.02,
-          "cacheWrite": 0.25
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": {
-        "openRouterId": "openai/gpt-6-luna",
-        "input": 0.1,
-        "output": 0.5,
-        "diffInputPct": 0,
-        "diffOutputPct": 0
-      },
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
-    },
-    {
       "id": "openai:gpt-6-sol",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
@@ -1041,6 +968,79 @@
         "openRouterId": "openai/gpt-6-sol",
         "input": 2,
         "output": 10,
+        "diffInputPct": 0,
+        "diffOutputPct": 0
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
+    },
+    {
+      "id": "openai:gpt-6-luna",
+      "vendorId": "openai",
+      "vendorName": "OpenAI 官方",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-09-22",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "batchInput": 0.05,
+        "batchOutput": 0.25,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 0.2,
+          "output": 0.75,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": {
+        "openRouterId": "openai/gpt-6-luna",
+        "input": 0.1,
+        "output": 0.5,
         "diffInputPct": 0,
         "diffOutputPct": 0
       },
@@ -1247,13 +1247,13 @@
       "billingNotes": ""
     },
     {
-      "id": "openai:gpt-5.6",
+      "id": "openai:gpt-5.6-sol",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gpt-5.6",
-      "name": "GPT-5.6",
+      "modelId": "gpt-5.6-sol",
+      "name": "GPT-5.6 Sol",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -1291,7 +1291,7 @@
         "per1MChars": null,
         "perMinute": null,
         "per1KQueries": null,
-        "searchPer1K": 10
+        "searchPer1K": null
       },
       "tiers": [
         {
@@ -1306,7 +1306,13 @@
       ],
       "supportsBatch": true,
       "supportsCache": true,
-      "openRouterDelta": null,
+      "openRouterDelta": {
+        "openRouterId": "openai/gpt-5.6-sol",
+        "input": 5.5,
+        "output": 33,
+        "diffInputPct": 10,
+        "diffOutputPct": 10
+      },
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -1460,13 +1466,13 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-5.6-sol",
+      "id": "openai:gpt-5.6",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gpt-5.6-sol",
-      "name": "GPT-5.6 Sol",
+      "modelId": "gpt-5.6",
+      "name": "GPT-5.6",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -1504,7 +1510,7 @@
         "per1MChars": null,
         "perMinute": null,
         "per1KQueries": null,
-        "searchPer1K": null
+        "searchPer1K": 10
       },
       "tiers": [
         {
@@ -1519,13 +1525,7 @@
       ],
       "supportsBatch": true,
       "supportsCache": true,
-      "openRouterDelta": {
-        "openRouterId": "openai/gpt-5.6-sol",
-        "input": 5.5,
-        "output": 33,
-        "diffInputPct": 10,
-        "diffOutputPct": 10
-      },
+      "openRouterDelta": null,
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -1803,6 +1803,78 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
+      "id": "openai:gpt-5.4-pro",
+      "vendorId": "openai",
+      "vendorName": "OpenAI 官方",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gpt-5.4-pro",
+      "name": "GPT-5.4 Pro",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-03-05",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 30,
+        "output": 180,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 15,
+        "batchOutput": 90,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 60,
+          "output": 270,
+          "cacheRead": null,
+          "cacheWrite": null
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": {
+        "openRouterId": "openai/gpt-5.4-pro",
+        "input": 30,
+        "output": 180,
+        "diffInputPct": 0,
+        "diffOutputPct": 0
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
+    },
+    {
       "id": "openai:gpt-5.4",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
@@ -1876,78 +1948,6 @@
       "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
     },
     {
-      "id": "openai:gpt-5.4-pro",
-      "vendorId": "openai",
-      "vendorName": "OpenAI 官方",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-5.4-pro",
-      "name": "GPT-5.4 Pro",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-03-05",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 30,
-        "output": 180,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 15,
-        "batchOutput": 90,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 60,
-          "output": 270,
-          "cacheRead": null,
-          "cacheWrite": null
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": {
-        "openRouterId": "openai/gpt-5.4-pro",
-        "input": 30,
-        "output": 180,
-        "diffInputPct": 0,
-        "diffOutputPct": 0
-      },
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
-    },
-    {
       "id": "openai:gpt-5.3-codex",
       "vendorId": "openai",
       "vendorName": "OpenAI 官方",
@@ -1999,6 +1999,68 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "openai/gpt-5.3-codex",
+        "input": 1.75,
+        "output": 14,
+        "diffInputPct": 0,
+        "diffOutputPct": 0
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
+    },
+    {
+      "id": "openai:gpt-5.2",
+      "vendorId": "openai",
+      "vendorName": "OpenAI 官方",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gpt-5.2",
+      "name": "GPT-5.2",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 400000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2025-12-11",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 1.75,
+        "output": 14,
+        "cacheRead": 0.175,
+        "cacheWrite": null,
+        "batchInput": 0.875,
+        "batchOutput": 7,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": {
+        "openRouterId": "openai/gpt-5.2",
         "input": 1.75,
         "output": 14,
         "diffInputPct": 0,
@@ -2063,68 +2125,6 @@
         "openRouterId": "openai/gpt-5.2-pro",
         "input": 21,
         "output": 168,
-        "diffInputPct": 0,
-        "diffOutputPct": 0
-      },
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "Reasoning tokens 均计入输出结算；Fast 极速模式约 2x；Private Inference +40%"
-    },
-    {
-      "id": "openai:gpt-5.2",
-      "vendorId": "openai",
-      "vendorName": "OpenAI 官方",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-5.2",
-      "name": "GPT-5.2",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 400000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2025-12-11",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 1.75,
-        "output": 14,
-        "cacheRead": 0.175,
-        "cacheWrite": null,
-        "batchInput": 0.875,
-        "batchOutput": 7,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": {
-        "openRouterId": "openai/gpt-5.2",
-        "input": 1.75,
-        "output": 14,
         "diffInputPct": 0,
         "diffOutputPct": 0
       },
@@ -4953,13 +4953,13 @@
       "billingNotes": ""
     },
     {
-      "id": "google:gemma-4-31b-it",
+      "id": "google:gemma-4-26b-a4b-it",
       "vendorId": "google",
       "vendorName": "Google Gemini",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gemma-4-31b-it",
-      "name": "Gemma 4 31B IT",
+      "modelId": "gemma-4-26b-a4b-it",
+      "name": "Gemma 4 26B A4B IT",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -5009,13 +5009,13 @@
       "billingNotes": ""
     },
     {
-      "id": "google:gemma-4-26b-a4b-it",
+      "id": "google:gemma-4-31b-it",
       "vendorId": "google",
       "vendorName": "Google Gemini",
       "region": "global",
       "nativeCurrency": "USD",
-      "modelId": "gemma-4-26b-a4b-it",
-      "name": "Gemma 4 26B A4B IT",
+      "modelId": "gemma-4-31b-it",
+      "name": "Gemma 4 31B IT",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -5116,75 +5116,6 @@
       "tiers": [],
       "supportsBatch": true,
       "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "google:gemini-pro-latest",
-      "vendorId": "google",
-      "vendorName": "Google Gemini",
-      "region": "global",
-      "nativeCurrency": "USD",
-      "modelId": "gemini-pro-latest",
-      "name": "Gemini Pro Latest",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 65536,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "audio",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-02-19",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2,
-        "output": 12,
-        "cacheRead": 0.2,
-        "cacheWrite": null,
-        "batchInput": 1,
-        "batchOutput": 6,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": 14
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 200000,
-          "label": "> 200K tokens",
-          "input": 4,
-          "output": 18,
-          "cacheRead": 0.4,
-          "cacheWrite": null
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
       "openRouterDelta": null,
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -5336,6 +5267,75 @@
         "diffInputPct": 0,
         "diffOutputPct": 0
       },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "google:gemini-pro-latest",
+      "vendorId": "google",
+      "vendorName": "Google Gemini",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "gemini-pro-latest",
+      "name": "Gemini Pro Latest",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1048576,
+      "maxOutput": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-02-19",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2,
+        "output": 12,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "batchInput": 1,
+        "batchOutput": 6,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": 14
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 200000,
+          "label": "> 200K tokens",
+          "input": 4,
+          "output": 18,
+          "cacheRead": 0.4,
+          "cacheWrite": null
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -6001,6 +6001,73 @@
       "billingNotes": ""
     },
     {
+      "id": "xai:grok-4.20-0309-reasoning",
+      "vendorId": "xai",
+      "vendorName": "xAI Grok",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "modelId": "grok-4.20-0309-reasoning",
+      "name": "Grok 4.20 (Reasoning)",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 30000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-03-09",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 1.25,
+        "output": 2.5,
+        "cacheRead": 0.2,
+        "cacheWrite": null,
+        "batchInput": 1,
+        "batchOutput": 2,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 200000,
+          "label": "> 200K tokens",
+          "input": 2.5,
+          "output": 5,
+          "cacheRead": 0.4,
+          "cacheWrite": null
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "xai:grok-4.20-multi-agent-0309",
       "vendorId": "xai",
       "vendorName": "xAI Grok",
@@ -6135,39 +6202,38 @@
       "billingNotes": ""
     },
     {
-      "id": "xai:grok-4.20-0309-reasoning",
-      "vendorId": "xai",
-      "vendorName": "xAI Grok",
-      "region": "global",
+      "id": "deepseek:deepseek-flash",
+      "vendorId": "deepseek",
+      "vendorName": "DeepSeek 官方",
+      "region": "china",
       "nativeCurrency": "USD",
-      "modelId": "grok-4.20-0309-reasoning",
-      "name": "Grok 4.20 (Reasoning)",
+      "modelId": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash 1214",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 30000,
+      "contextWindow": 1048576,
+      "maxOutput": 393216,
       "modalities": {
         "input": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
         "output": [
           "text"
         ]
       },
       "reasoning": true,
-      "releaseDate": "2026-03-09",
-      "isFeatured": false,
+      "releaseDate": "2026-12-14",
+      "isFeatured": true,
       "source": "models.dev",
       "pricing": {
-        "input": 1.25,
-        "output": 2.5,
-        "cacheRead": 0.2,
+        "input": 0.15,
+        "output": 0.6,
+        "cacheRead": 0.003,
         "cacheWrite": null,
-        "batchInput": 1,
-        "batchOutput": 2,
+        "batchInput": null,
+        "batchOutput": null,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -6181,25 +6247,17 @@
         "per1KQueries": null,
         "searchPer1K": null
       },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 200000,
-          "label": "> 200K tokens",
-          "input": 2.5,
-          "output": 5,
-          "cacheRead": 0.4,
-          "cacheWrite": null
-        }
-      ],
-      "supportsBatch": true,
+      "tiers": [],
+      "supportsBatch": false,
       "supportsCache": true,
       "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
+      "mechanicsTags": [
+        "峰值时段 2x（工作日 UTC 01:00–04:00 & 06:00–10:00，即北京时间 09:00–12:00 & 14:00–18:00）"
+      ],
+      "peakMultiplier": 2,
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
-      "billingNotes": ""
+      "billingNotes": "谷时为基准价，工作日峰时输入/缓存/输出均按 2.0x 计费"
     },
     {
       "id": "deepseek:deepseek-v4-flash-vision-exp",
@@ -6257,64 +6315,6 @@
         "diffInputPct": 43.7,
         "diffOutputPct": 7.8
       },
-      "mechanicsTags": [
-        "峰值时段 2x（工作日 UTC 01:00–04:00 & 06:00–10:00，即北京时间 09:00–12:00 & 14:00–18:00）"
-      ],
-      "peakMultiplier": 2,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "谷时为基准价，工作日峰时输入/缓存/输出均按 2.0x 计费"
-    },
-    {
-      "id": "deepseek:deepseek-flash",
-      "vendorId": "deepseek",
-      "vendorName": "DeepSeek 官方",
-      "region": "china",
-      "nativeCurrency": "USD",
-      "modelId": "deepseek-flash",
-      "name": "DeepSeek V4.1 Flash 1214",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 393216,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-12-14",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.15,
-        "output": 0.6,
-        "cacheRead": 0.003,
-        "cacheWrite": null,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": true,
-      "openRouterDelta": null,
       "mechanicsTags": [
         "峰值时段 2x（工作日 UTC 01:00–04:00 & 06:00–10:00，即北京时间 09:00–12:00 & 14:00–18:00）"
       ],
@@ -6437,10 +6437,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.9,
-        "output": 1.7,
-        "diffInputPct": 36.4,
-        "diffOutputPct": -14.1
+        "input": 1.3,
+        "output": 2.6,
+        "diffInputPct": 97,
+        "diffOutputPct": 31.3
       },
       "mechanicsTags": [
         "峰值时段 2x（工作日 UTC 01:00–04:00 & 06:00–10:00，即北京时间 09:00–12:00 & 14:00–18:00）"
@@ -6449,68 +6449,6 @@
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
       "billingNotes": "谷时为基准价，工作日峰时输入/缓存/输出均按 2.0x 计费"
-    },
-    {
-      "id": "alibaba-cn:deepseek-v4.1-flash",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 393216,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-12-14",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.29754,
-        "output": 1.19015,
-        "cacheRead": 0.005951,
-        "cacheWrite": null,
-        "batchInput": 0.14877,
-        "batchOutput": 0.595075,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": {
-        "openRouterId": "deepseek/deepseek-v4.1-flash",
-        "input": 0.05,
-        "output": 0.24,
-        "diffInputPct": -83.2,
-        "diffOutputPct": -79.8
-      },
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
       "id": "alibaba-cn:deepseek-v4.1-flash-1214",
@@ -6567,6 +6505,68 @@
         "output": 1.2,
         "diffInputPct": 0.5,
         "diffOutputPct": 0.5
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:deepseek-v4.1-flash",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 393216,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-12-14",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.29754,
+        "output": 1.19015,
+        "cacheRead": 0.005951,
+        "cacheWrite": null,
+        "batchInput": 0.14877,
+        "batchOutput": 0.595075,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": {
+        "openRouterId": "deepseek/deepseek-v4.1-flash",
+        "input": 0.05,
+        "output": 0.24,
+        "diffInputPct": -83.2,
+        "diffOutputPct": -79.8
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -6688,10 +6688,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "qwen/qwen4-35b-a3b",
-        "input": 0.06,
-        "output": 0.36,
-        "diffInputPct": 0.1,
-        "diffOutputPct": 0.1
+        "input": 0.02,
+        "output": 0.15,
+        "diffInputPct": -66.6,
+        "diffOutputPct": -58.3
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -7094,7 +7094,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -7156,7 +7157,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -7173,62 +7175,6 @@
         "cacheWrite": null,
         "batchInput": 1.946312,
         "batchOutput": 10.180709,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
-      "id": "alibaba-cn:kimi/kimi-k3.1-pro-highspeed",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "kimi/kimi-k3.1-pro-highspeed",
-      "name": "Kimi K3.1 Pro Highspeed",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 1048576,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-10-23",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 3.895136,
-        "output": 20.374556,
-        "cacheRead": 0.194757,
-        "cacheWrite": null,
-        "batchInput": 1.947568,
-        "batchOutput": 10.187278,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -7309,6 +7255,62 @@
         "diffInputPct": -84.6,
         "diffOutputPct": -21.4
       },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:kimi/kimi-k3.1-pro-highspeed",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "kimi/kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-10-23",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 3.895136,
+        "output": 20.374556,
+        "cacheRead": 0.194757,
+        "cacheWrite": null,
+        "batchInput": 1.947568,
+        "batchOutput": 10.187278,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -8888,10 +8890,10 @@
       "supportsCache": false,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.9,
-        "output": 1.7,
-        "diffInputPct": -45.5,
-        "diffOutputPct": -48.5
+        "input": 1.3,
+        "output": 2.6,
+        "diffInputPct": -21.2,
+        "diffOutputPct": -21.2
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -8949,10 +8951,10 @@
       "supportsCache": true,
       "openRouterDelta": {
         "openRouterId": "deepseek/deepseek-v4-pro",
-        "input": 0.9,
-        "output": 1.7,
-        "diffInputPct": -49.9,
-        "diffOutputPct": -52.7
+        "input": 1.3,
+        "output": 2.6,
+        "diffInputPct": -27.6,
+        "diffOutputPct": -27.6
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -9294,65 +9296,6 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:qwen3.5-omni-plus",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "qwen3.5-omni-plus",
-      "name": "Qwen3.5 Omni Plus",
-      "category": "llm",
-      "subCategory": "chat",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 262144,
-      "maxOutput": 65536,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
-      },
-      "reasoning": false,
-      "releaseDate": "2026-03-30",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 1.047805,
-        "output": 5.987459,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 0.523903,
-        "batchOutput": 2.99373,
-        "inputAudio": 7.933384,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
       "id": "alibaba-cn:qwen3.5-omni-flash",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
@@ -9389,6 +9332,65 @@
         "batchInput": 0.164655,
         "batchOutput": 0.995415,
         "inputAudio": 2.694357,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:qwen3.5-omni-plus",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "qwen3.5-omni-plus",
+      "name": "Qwen3.5 Omni Plus",
+      "category": "llm",
+      "subCategory": "chat",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 262144,
+      "maxOutput": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "reasoning": false,
+      "releaseDate": "2026-03-30",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 1.047805,
+        "output": 5.987459,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 0.523903,
+        "batchOutput": 2.99373,
+        "inputAudio": 7.933384,
         "outputAudio": null,
         "inputImage": null,
         "outputImage": null,
@@ -9473,89 +9475,13 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:qwen3.5-flash",
+      "id": "alibaba-cn:qwen3.5-35b-a3b",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
       "region": "china",
       "nativeCurrency": "CNY",
-      "modelId": "qwen3.5-flash",
-      "name": "Qwen3.5 Flash",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 65536,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-02-23",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.029,
-        "output": 0.287,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 0.0145,
-        "batchOutput": 0.1435,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 128000,
-          "label": "> 128K tokens",
-          "input": 0.115,
-          "output": 1.147,
-          "cacheRead": null,
-          "cacheWrite": null
-        },
-        {
-          "type": "context",
-          "thresholdTokens": 256000,
-          "label": "> 256K tokens",
-          "input": 0.172,
-          "output": 1.72,
-          "cacheRead": null,
-          "cacheWrite": null
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
-      "id": "alibaba-cn:qwen3.5-27b",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "qwen3.5-27b",
-      "name": "Qwen3.5 27B",
+      "modelId": "qwen3.5-35b-a3b",
+      "name": "Qwen3.5 35B-A3B",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -9576,12 +9502,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 0.08983,
-        "output": 0.718638,
+        "input": 0.059887,
+        "output": 0.479092,
         "cacheRead": null,
         "cacheWrite": null,
-        "batchInput": 0.044915,
-        "batchOutput": 0.359319,
+        "batchInput": 0.029944,
+        "batchOutput": 0.239546,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -9600,8 +9526,8 @@
           "type": "context",
           "thresholdTokens": 128000,
           "label": "> 128K tokens",
-          "input": 0.269489,
-          "output": 2.155915,
+          "input": 0.239546,
+          "output": 1.916369,
           "cacheRead": null,
           "cacheWrite": null
         }
@@ -9609,11 +9535,11 @@
       "supportsBatch": true,
       "supportsCache": false,
       "openRouterDelta": {
-        "openRouterId": "qwen/qwen3.5-27b",
-        "input": 0.26,
-        "output": 2.6,
-        "diffInputPct": 189.4,
-        "diffOutputPct": 261.8
+        "openRouterId": "qwen/qwen3.5-35b-a3b",
+        "input": 0.14,
+        "output": 1,
+        "diffInputPct": 133.8,
+        "diffOutputPct": 108.7
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -9695,13 +9621,13 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:qwen3.5-35b-a3b",
+      "id": "alibaba-cn:qwen3.5-27b",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
       "region": "china",
       "nativeCurrency": "CNY",
-      "modelId": "qwen3.5-35b-a3b",
-      "name": "Qwen3.5 35B-A3B",
+      "modelId": "qwen3.5-27b",
+      "name": "Qwen3.5 27B",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -9722,12 +9648,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 0.059887,
-        "output": 0.479092,
+        "input": 0.08983,
+        "output": 0.718638,
         "cacheRead": null,
         "cacheWrite": null,
-        "batchInput": 0.029944,
-        "batchOutput": 0.239546,
+        "batchInput": 0.044915,
+        "batchOutput": 0.359319,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -9746,8 +9672,8 @@
           "type": "context",
           "thresholdTokens": 128000,
           "label": "> 128K tokens",
-          "input": 0.239546,
-          "output": 1.916369,
+          "input": 0.269489,
+          "output": 2.155915,
           "cacheRead": null,
           "cacheWrite": null
         }
@@ -9755,12 +9681,88 @@
       "supportsBatch": true,
       "supportsCache": false,
       "openRouterDelta": {
-        "openRouterId": "qwen/qwen3.5-35b-a3b",
-        "input": 0.14,
-        "output": 1,
-        "diffInputPct": 133.8,
-        "diffOutputPct": 108.7
+        "openRouterId": "qwen/qwen3.5-27b",
+        "input": 0.26,
+        "output": 2.6,
+        "diffInputPct": 189.4,
+        "diffOutputPct": 261.8
       },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:qwen3.5-flash",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "qwen3.5-flash",
+      "name": "Qwen3.5 Flash",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 65536,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-02-23",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.029,
+        "output": 0.287,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 0.0145,
+        "batchOutput": 0.1435,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 128000,
+          "label": "> 128K tokens",
+          "input": 0.115,
+          "output": 1.147,
+          "cacheRead": null,
+          "cacheWrite": null
+        },
+        {
+          "type": "context",
+          "thresholdTokens": 256000,
+          "label": "> 256K tokens",
+          "input": 0.172,
+          "output": 1.72,
+          "cacheRead": null,
+          "cacheWrite": null
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": null,
       "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
@@ -9917,67 +9919,6 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:MiniMax-M2.5",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "MiniMax-M2.5",
-      "name": "MiniMax-M2.5",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 204800,
-      "maxOutput": 32768,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-02-12",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 0.15,
-        "batchOutput": 0.6,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": {
-        "openRouterId": "minimax/minimax-m2.5",
-        "input": 0.3,
-        "output": 1.2,
-        "diffInputPct": 0,
-        "diffOutputPct": 0
-      },
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
       "id": "alibaba-cn:glm-5",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
@@ -10041,6 +9982,67 @@
         "output": 1.92,
         "diffInputPct": 4.7,
         "diffOutputPct": -25.6
+      },
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:MiniMax-M2.5",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "MiniMax-M2.5",
+      "name": "MiniMax-M2.5",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 204800,
+      "maxOutput": 32768,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-02-12",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 0.15,
+        "batchOutput": 0.6,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": {
+        "openRouterId": "minimax/minimax-m2.5",
+        "input": 0.3,
+        "output": 1.2,
+        "diffInputPct": 0,
+        "diffOutputPct": 0
       },
       "mechanicsTags": [],
       "peakMultiplier": null,
@@ -11004,61 +11006,6 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:qwen-deep-research",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "qwen-deep-research",
-      "name": "Qwen Deep Research",
-      "category": "llm",
-      "subCategory": "chat",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 32768,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": false,
-      "releaseDate": "2024-01",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 7.742,
-        "output": 23.367,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 3.871,
-        "batchOutput": 11.6835,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
       "id": "alibaba-cn:qwen-plus-character",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
@@ -11114,61 +11061,6 @@
       "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
     },
     {
-      "id": "alibaba-cn:tongyi-intent-detect-v3",
-      "vendorId": "alibaba-cn",
-      "vendorName": "阿里云百炼",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "tongyi-intent-detect-v3",
-      "name": "Tongyi Intent Detect V3",
-      "category": "llm",
-      "subCategory": "chat",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 8192,
-      "maxOutput": 1024,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": false,
-      "releaseDate": "2024-01",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.058,
-        "output": 0.144,
-        "cacheRead": null,
-        "cacheWrite": null,
-        "batchInput": 0.029,
-        "batchOutput": 0.072,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
-    },
-    {
       "id": "alibaba-cn:qwen-doc-turbo",
       "vendorId": "alibaba-cn",
       "vendorName": "阿里云百炼",
@@ -11199,6 +11091,116 @@
         "cacheRead": null,
         "cacheWrite": null,
         "batchInput": 0.0435,
+        "batchOutput": 0.072,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:qwen-deep-research",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "qwen-deep-research",
+      "name": "Qwen Deep Research",
+      "category": "llm",
+      "subCategory": "chat",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 32768,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": false,
+      "releaseDate": "2024-01",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 7.742,
+        "output": 23.367,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 3.871,
+        "batchOutput": 11.6835,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": false,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "存在长度阶梯的模型按「单次输入总 Token 所在区间」全单统一结算"
+    },
+    {
+      "id": "alibaba-cn:tongyi-intent-detect-v3",
+      "vendorId": "alibaba-cn",
+      "vendorName": "阿里云百炼",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "tongyi-intent-detect-v3",
+      "name": "Tongyi Intent Detect V3",
+      "category": "llm",
+      "subCategory": "chat",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 8192,
+      "maxOutput": 1024,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": false,
+      "releaseDate": "2024-01",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.058,
+        "output": 0.144,
+        "cacheRead": null,
+        "cacheWrite": null,
+        "batchInput": 0.029,
         "batchOutput": 0.072,
         "inputAudio": null,
         "outputAudio": null,
@@ -12075,22 +12077,23 @@
       "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
     },
     {
-      "id": "volcengine:doubao-seed-2-1-pro-260628",
+      "id": "volcengine:doubao-seed-evolving",
       "vendorId": "volcengine",
       "vendorName": "火山引擎方舟",
       "region": "china",
       "nativeCurrency": "CNY",
-      "modelId": "doubao-seed-2-1-pro-260628",
-      "name": "Seed 2.1 Pro",
+      "modelId": "doubao-seed-evolving",
+      "name": "Seed Evolving",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
-      "contextWindow": 262144,
+      "contextWindow": 1048576,
       "maxOutput": 262144,
       "modalities": {
         "input": [
           "text",
           "image",
+          "audio",
           "video",
           "pdf"
         ],
@@ -12103,71 +12106,13 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 0.8906,
-        "output": 4.45301,
-        "cacheRead": 0.17812,
+        "input": 0.44765,
+        "output": 2.23823,
+        "cacheRead": 0.02238,
         "cacheWrite": null,
-        "batchInput": 0.4453,
-        "batchOutput": 2.226505,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
-    },
-    {
-      "id": "volcengine:doubao-seed-2-1-pro-260915",
-      "vendorId": "volcengine",
-      "vendorName": "火山引擎方舟",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "doubao-seed-2-1-pro-260915",
-      "name": "Seed 2.1 Pro",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 262144,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-06-23",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.8983,
-        "output": 4.49149,
-        "cacheRead": 0.17966,
-        "cacheWrite": null,
-        "batchInput": 0.44915,
-        "batchOutput": 2.245745,
-        "inputAudio": null,
+        "batchInput": 0.223825,
+        "batchOutput": 1.119115,
+        "inputAudio": 6.71468,
         "outputAudio": null,
         "inputImage": null,
         "outputImage": null,
@@ -12317,13 +12262,13 @@
       "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
     },
     {
-      "id": "volcengine:doubao-seed-evolving",
+      "id": "volcengine:doubao-seed-2-1-pro-260915",
       "vendorId": "volcengine",
       "vendorName": "火山引擎方舟",
       "region": "china",
       "nativeCurrency": "CNY",
-      "modelId": "doubao-seed-evolving",
-      "name": "Seed Evolving",
+      "modelId": "doubao-seed-2-1-pro-260915",
+      "name": "Seed 2.1 Pro",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -12333,7 +12278,64 @@
         "input": [
           "text",
           "image",
-          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-06-23",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.8983,
+        "output": 4.49149,
+        "cacheRead": 0.17966,
+        "cacheWrite": null,
+        "batchInput": 0.44915,
+        "batchOutput": 2.245745,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
+    },
+    {
+      "id": "volcengine:doubao-seed-2-1-pro-260628",
+      "vendorId": "volcengine",
+      "vendorName": "火山引擎方舟",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "doubao-seed-2-1-pro-260628",
+      "name": "Seed 2.1 Pro",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 262144,
+      "maxOutput": 262144,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
           "video",
           "pdf"
         ],
@@ -12346,13 +12348,13 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 0.44765,
-        "output": 2.23823,
-        "cacheRead": 0.02238,
+        "input": 0.8906,
+        "output": 4.45301,
+        "cacheRead": 0.17812,
         "cacheWrite": null,
-        "batchInput": 0.223825,
-        "batchOutput": 1.119115,
-        "inputAudio": 6.71468,
+        "batchInput": 0.4453,
+        "batchOutput": 2.226505,
+        "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
         "outputImage": null,
@@ -12502,6 +12504,83 @@
       "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
     },
     {
+      "id": "volcengine:doubao-seed-2-0-pro-260215",
+      "vendorId": "volcengine",
+      "vendorName": "火山引擎方舟",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "doubao-seed-2-0-pro-260215",
+      "name": "Seed 2.0 Pro",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 262144,
+      "maxOutput": 131072,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-02-14",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.47499,
+        "output": 2.37494,
+        "cacheRead": 0.095,
+        "cacheWrite": null,
+        "batchInput": 0.237495,
+        "batchOutput": 1.18747,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 32768,
+          "label": "> 33K tokens",
+          "input": 0.71248,
+          "output": 3.56241,
+          "cacheRead": 0.1425,
+          "cacheWrite": null
+        },
+        {
+          "type": "context",
+          "thresholdTokens": 131072,
+          "label": "> 131K tokens",
+          "input": 1.42496,
+          "output": 7.12482,
+          "cacheRead": 0.28499,
+          "cacheWrite": null
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
+    },
+    {
       "id": "volcengine:doubao-seed-2-0-lite-260428",
       "vendorId": "volcengine",
       "vendorName": "火山引擎方舟",
@@ -12567,83 +12646,6 @@
           "input": 0.26718,
           "output": 1.60308,
           "cacheRead": 0.05344,
-          "cacheWrite": null
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "显式上下文缓存另收存储费约 ¥0.017/百万tokens/小时"
-    },
-    {
-      "id": "volcengine:doubao-seed-2-0-pro-260215",
-      "vendorId": "volcengine",
-      "vendorName": "火山引擎方舟",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "doubao-seed-2-0-pro-260215",
-      "name": "Seed 2.0 Pro",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 262144,
-      "maxOutput": 131072,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-02-14",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.47499,
-        "output": 2.37494,
-        "cacheRead": 0.095,
-        "cacheWrite": null,
-        "batchInput": 0.237495,
-        "batchOutput": 1.18747,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 32768,
-          "label": "> 33K tokens",
-          "input": 0.71248,
-          "output": 3.56241,
-          "cacheRead": 0.1425,
-          "cacheWrite": null
-        },
-        {
-          "type": "context",
-          "thresholdTokens": 131072,
-          "label": "> 131K tokens",
-          "input": 1.42496,
-          "output": 7.12482,
-          "cacheRead": 0.28499,
           "cacheWrite": null
         }
       ],
@@ -13384,61 +13386,6 @@
       "billingNotes": ""
     },
     {
-      "id": "zhipuai:glm-4.7-flashx",
-      "vendorId": "zhipuai",
-      "vendorName": "智谱开放平台",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "glm-4.7-flashx",
-      "name": "GLM-4.7-FlashX",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 202752,
-      "maxOutput": 131072,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-01-19",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.0747,
-        "output": 0.44819,
-        "cacheRead": 0.01494,
-        "cacheWrite": 0,
-        "batchInput": 0.03735,
-        "batchOutput": 0.224095,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "zhipuai:glm-4.7-flash",
       "vendorId": "zhipuai",
       "vendorName": "智谱开放平台",
@@ -13494,6 +13441,61 @@
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
       "billingNotes": "开放免费调用，受账号并发上限限制"
+    },
+    {
+      "id": "zhipuai:glm-4.7-flashx",
+      "vendorId": "zhipuai",
+      "vendorName": "智谱开放平台",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "glm-4.7-flashx",
+      "name": "GLM-4.7-FlashX",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 202752,
+      "maxOutput": 131072,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-01-19",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.0747,
+        "output": 0.44819,
+        "cacheRead": 0.01494,
+        "cacheWrite": 0,
+        "batchInput": 0.03735,
+        "batchOutput": 0.224095,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
     },
     {
       "id": "zhipuai:glm-4.7",
@@ -13827,6 +13829,63 @@
       "billingNotes": ""
     },
     {
+      "id": "zhipuai:glm-4.5-flash",
+      "vendorId": "zhipuai",
+      "vendorName": "智谱开放平台",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "glm-4.5-flash",
+      "name": "GLM-4.5-Flash",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 131072,
+      "maxOutput": 98304,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2025-07-28",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "batchInput": null,
+        "batchOutput": null,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": false,
+      "supportsCache": false,
+      "openRouterDelta": null,
+      "mechanicsTags": [
+        "免费模型（限并发）"
+      ],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": "开放免费调用，受账号并发上限限制"
+    },
+    {
       "id": "zhipuai:glm-4.5",
       "vendorId": "zhipuai",
       "vendorName": "智谱开放平台",
@@ -13953,63 +14012,6 @@
       "billingNotes": ""
     },
     {
-      "id": "zhipuai:glm-4.5-flash",
-      "vendorId": "zhipuai",
-      "vendorName": "智谱开放平台",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "glm-4.5-flash",
-      "name": "GLM-4.5-Flash",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 131072,
-      "maxOutput": 98304,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2025-07-28",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0,
-        "output": 0,
-        "cacheRead": 0,
-        "cacheWrite": 0,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": false,
-      "openRouterDelta": null,
-      "mechanicsTags": [
-        "免费模型（限并发）"
-      ],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": "开放免费调用，受账号并发上限限制"
-    },
-    {
       "id": "moonshotai-cn:kimi-k3.2-flash",
       "vendorId": "moonshotai-cn",
       "vendorName": "月之暗面 Kimi",
@@ -14067,65 +14069,6 @@
         "diffOutputPct": 0.3
       },
       "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "moonshotai-cn:kimi-k3.1-pro-highspeed",
-      "vendorId": "moonshotai-cn",
-      "vendorName": "月之暗面 Kimi",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "kimi-k3.1-pro-highspeed",
-      "name": "Kimi K3.1 Pro Highspeed",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 1048576,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-10-23",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 3.8874,
-        "output": 20.3342,
-        "cacheRead": 0.1944,
-        "cacheWrite": 3.8874,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [
-        "Highspeed 极速版（2x 标准价）"
-      ],
       "peakMultiplier": null,
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
@@ -14195,6 +14138,65 @@
       "billingNotes": ""
     },
     {
+      "id": "moonshotai-cn:kimi-k3.1-pro-highspeed",
+      "vendorId": "moonshotai-cn",
+      "vendorName": "月之暗面 Kimi",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1048576,
+      "maxOutput": 1048576,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-10-23",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 3.8874,
+        "output": 20.3342,
+        "cacheRead": 0.1944,
+        "cacheWrite": 3.8874,
+        "batchInput": null,
+        "batchOutput": null,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": false,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [
+        "Highspeed 极速版（2x 标准价）"
+      ],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "moonshotai-cn:kimi-k3",
       "vendorId": "moonshotai-cn",
       "vendorName": "月之暗面 Kimi",
@@ -14252,65 +14254,6 @@
         "diffOutputPct": 6.4
       },
       "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "moonshotai-cn:kimi-k2.7-code-highspeed",
-      "vendorId": "moonshotai-cn",
-      "vendorName": "月之暗面 Kimi",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "kimi-k2.7-code-highspeed",
-      "name": "Kimi K2.7 Code HighSpeed",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 262144,
-      "maxOutput": 262144,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-06-12",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 1.9421,
-        "output": 8.0673,
-        "cacheRead": 0.3884,
-        "cacheWrite": null,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [
-        "Highspeed 极速版（2x 标准价）"
-      ],
       "peakMultiplier": null,
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
@@ -14380,6 +14323,65 @@
       "billingNotes": ""
     },
     {
+      "id": "moonshotai-cn:kimi-k2.7-code-highspeed",
+      "vendorId": "moonshotai-cn",
+      "vendorName": "月之暗面 Kimi",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "kimi-k2.7-code-highspeed",
+      "name": "Kimi K2.7 Code HighSpeed",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 262144,
+      "maxOutput": 262144,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-06-12",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 1.9421,
+        "output": 8.0673,
+        "cacheRead": 0.3884,
+        "cacheWrite": null,
+        "batchInput": null,
+        "batchOutput": null,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": false,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [
+        "Highspeed 极速版（2x 标准价）"
+      ],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "moonshotai-cn:kimi-k2.6",
       "vendorId": "moonshotai-cn",
       "vendorName": "月之暗面 Kimi",
@@ -14443,62 +14445,6 @@
       "billingNotes": ""
     },
     {
-      "id": "minimax-cn:DeepSeek-Flash",
-      "vendorId": "minimax-cn",
-      "vendorName": "MiniMax 开放平台",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "DeepSeek-Flash",
-      "name": "DeepSeek V4.1 Flash 1214",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 393216,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-12-14",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.1498,
-        "output": 0.5993,
-        "cacheRead": 0.003,
-        "cacheWrite": null,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "minimax-cn:MiniMax-M4-Highspeed",
       "vendorId": "minimax-cn",
       "vendorName": "MiniMax 开放平台",
@@ -14552,6 +14498,62 @@
       "mechanicsTags": [
         "Highspeed 极速版（2x 标准价）"
       ],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "minimax-cn:DeepSeek-Flash",
+      "vendorId": "minimax-cn",
+      "vendorName": "MiniMax 开放平台",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "DeepSeek-Flash",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 393216,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-12-14",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.1498,
+        "output": 0.5993,
+        "cacheRead": 0.003,
+        "cacheWrite": null,
+        "batchInput": null,
+        "batchOutput": null,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": false,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
       "peakMultiplier": null,
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
@@ -14757,6 +14759,63 @@
       "billingNotes": ""
     },
     {
+      "id": "minimax-cn:MiniMax-M2.7-highspeed",
+      "vendorId": "minimax-cn",
+      "vendorName": "MiniMax 开放平台",
+      "region": "china",
+      "nativeCurrency": "CNY",
+      "modelId": "MiniMax-M2.7-highspeed",
+      "name": "MiniMax-M2.7-highspeed",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 204800,
+      "maxOutput": 131072,
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-03-18",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.6275,
+        "output": 2.5098,
+        "cacheRead": 0.0627,
+        "cacheWrite": 0.3922,
+        "batchInput": null,
+        "batchOutput": null,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": false,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [
+        "Highspeed 极速版（2x 标准价）"
+      ],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "minimax-cn:MiniMax-M2.7",
       "vendorId": "minimax-cn",
       "vendorName": "MiniMax 开放平台",
@@ -14812,63 +14871,6 @@
         "diffOutputPct": 43.4
       },
       "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "minimax-cn:MiniMax-M2.7-highspeed",
-      "vendorId": "minimax-cn",
-      "vendorName": "MiniMax 开放平台",
-      "region": "china",
-      "nativeCurrency": "CNY",
-      "modelId": "MiniMax-M2.7-highspeed",
-      "name": "MiniMax-M2.7-highspeed",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 204800,
-      "maxOutput": 131072,
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-03-18",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.6275,
-        "output": 2.5098,
-        "cacheRead": 0.0627,
-        "cacheWrite": 0.3922,
-        "batchInput": null,
-        "batchOutput": null,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": false,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [
-        "Highspeed 极速版（2x 标准价）"
-      ],
       "peakMultiplier": null,
       "scheduledAlert": null,
       "cacheStoragePerHour": null,
@@ -15103,13 +15105,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.anthropic.claude-sonnet-5-6",
+      "id": "amazon-bedrock:us.anthropic.claude-sonnet-5-6",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.anthropic.claude-sonnet-5-6",
-      "name": "Claude Sonnet 5.6 (Global)",
+      "modelId": "us.anthropic.claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6 (US)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15130,69 +15132,12 @@
       "isFeatured": true,
       "source": "models.dev",
       "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "amazon-bedrock:global.anthropic.claude-opus-5-6",
-      "vendorId": "amazon-bedrock",
-      "vendorName": "AWS Bedrock",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "global.anthropic.claude-opus-5-6",
-      "name": "Claude Opus 5.6 (Global)",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-12-21",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 4,
-        "output": 20,
-        "cacheRead": 0.2,
-        "cacheWrite": 5,
-        "batchInput": 2,
-        "batchOutput": 10,
+        "input": 2.2,
+        "output": 11,
+        "cacheRead": 0.11,
+        "cacheWrite": 2.75,
+        "batchInput": 1.1,
+        "batchOutput": 5.5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15250,6 +15195,63 @@
         "cacheWrite": 2.75,
         "batchInput": 1.1,
         "batchOutput": 5.5,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "amazon-bedrock:global.anthropic.claude-opus-5-6",
+      "vendorId": "amazon-bedrock",
+      "vendorName": "AWS Bedrock",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "global.anthropic.claude-opus-5-6",
+      "name": "Claude Opus 5.6 (Global)",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-12-21",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "batchInput": 2,
+        "batchOutput": 10,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15340,13 +15342,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:us.amazon.ergo-1.0",
+      "id": "amazon-bedrock:global.amazon.ergo-1.0",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "us.amazon.ergo-1.0",
-      "name": "Ergo 1.0 (US)",
+      "modelId": "global.amazon.ergo-1.0",
+      "name": "Ergo 1.0 (Global)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15365,12 +15367,12 @@
       "isFeatured": true,
       "source": "models.dev",
       "pricing": {
-        "input": 1.1,
-        "output": 3.3,
-        "cacheRead": 0.033,
-        "cacheWrite": 1.375,
-        "batchInput": 0.55,
-        "batchOutput": 1.65,
+        "input": 1,
+        "output": 3,
+        "cacheRead": 0.03,
+        "cacheWrite": 1.25,
+        "batchInput": 0.5,
+        "batchOutput": 1.5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15395,13 +15397,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:us.zai.glm-5.4",
+      "id": "amazon-bedrock:global.zai.glm-5.4",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "us.zai.glm-5.4",
-      "name": "GLM-5.4 (US)",
+      "modelId": "global.zai.glm-5.4",
+      "name": "GLM-5.4 (Global)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15422,12 +15424,12 @@
       "isFeatured": true,
       "source": "models.dev",
       "pricing": {
-        "input": 1.54,
-        "output": 4.84,
-        "cacheRead": 0.286,
-        "cacheWrite": 1.925,
-        "batchInput": 0.77,
-        "batchOutput": 2.42,
+        "input": 1.4,
+        "output": 4.4,
+        "cacheRead": 0.26,
+        "cacheWrite": 1.75,
+        "batchInput": 0.7,
+        "batchOutput": 2.2,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15442,72 +15444,6 @@
         "searchPer1K": null
       },
       "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "amazon-bedrock:global.openai.gpt-6.2-sol",
-      "vendorId": "amazon-bedrock",
-      "vendorName": "AWS Bedrock",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "global.openai.gpt-6.2-sol",
-      "name": "GPT-6.2 Sol (Global)",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-11-17",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 4,
-          "output": 15,
-          "cacheRead": 0.2,
-          "cacheWrite": 5
-        }
-      ],
       "supportsBatch": true,
       "supportsCache": true,
       "openRouterDelta": null,
@@ -15584,13 +15520,79 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.anthropic.claude-fable-5-2",
+      "id": "amazon-bedrock:global.openai.gpt-6.2-sol",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.anthropic.claude-fable-5-2",
-      "name": "Claude Fable 5.2 (Global)",
+      "modelId": "global.openai.gpt-6.2-sol",
+      "name": "GPT-6.2 Sol (Global)",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-11-17",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 4,
+          "output": 15,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "amazon-bedrock:anthropic.claude-fable-5-2",
+      "vendorId": "amazon-bedrock",
+      "vendorName": "AWS Bedrock",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "anthropic.claude-fable-5-2",
+      "name": "Claude Fable 5.2",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15611,12 +15613,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 8,
-        "output": 40,
-        "cacheRead": 0.2,
-        "cacheWrite": 10,
-        "batchInput": 4,
-        "batchOutput": 20,
+        "input": 8.8,
+        "output": 44,
+        "cacheRead": 0.22,
+        "cacheWrite": 11,
+        "batchInput": 4.4,
+        "batchOutput": 22,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15708,13 +15710,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.moonshotai.kimi-k3.1",
+      "id": "amazon-bedrock:us.moonshotai.kimi-k3.1",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.moonshotai.kimi-k3.1",
-      "name": "Kimi K3.1 Pro Highspeed (Global)",
+      "modelId": "us.moonshotai.kimi-k3.1",
+      "name": "Kimi K3.1 Pro Highspeed (US)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15734,12 +15736,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 4,
-        "output": 20,
-        "cacheRead": 0.2,
-        "cacheWrite": 5,
-        "batchInput": 2,
-        "batchOutput": 10,
+        "input": 4.4,
+        "output": 22,
+        "cacheRead": 0.22,
+        "cacheWrite": 5.5,
+        "batchInput": 2.2,
+        "batchOutput": 11,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -15820,13 +15822,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:anthropic.claude-haiku-5-5",
+      "id": "amazon-bedrock:ca.anthropic.claude-haiku-5-5",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "anthropic.claude-haiku-5-5",
-      "name": "Claude Haiku 5.5",
+      "modelId": "ca.anthropic.claude-haiku-5-5",
+      "name": "Claude Haiku 5.5 (Canada)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -15887,13 +15889,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:ca.anthropic.claude-haiku-5-5",
+      "id": "amazon-bedrock:us.anthropic.claude-haiku-5-5",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "ca.anthropic.claude-haiku-5-5",
-      "name": "Claude Haiku 5.5 (Canada)",
+      "modelId": "us.anthropic.claude-haiku-5-5",
+      "name": "Claude Haiku 5.5 (US)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -16087,6 +16089,63 @@
       "billingNotes": ""
     },
     {
+      "id": "amazon-bedrock:anthropic.claude-sonnet-5-5",
+      "vendorId": "amazon-bedrock",
+      "vendorName": "AWS Bedrock",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "anthropic.claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-09-28",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2.2,
+        "output": 11,
+        "cacheRead": 0.11,
+        "cacheWrite": 2.75,
+        "batchInput": 1.1,
+        "batchOutput": 5.5,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "amazon-bedrock:ca.anthropic.claude-sonnet-5-5",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
@@ -16144,13 +16203,79 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.anthropic.claude-sonnet-5-5",
+      "id": "amazon-bedrock:global.openai.gpt-6-luna",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.anthropic.claude-sonnet-5-5",
-      "name": "Claude Sonnet 5.5 (Global)",
+      "modelId": "global.openai.gpt-6-luna",
+      "name": "GPT-6 Luna (Global)",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1050000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-09-22",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "batchInput": 0.05,
+        "batchOutput": 0.25,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 0.2,
+          "output": 0.75,
+          "cacheRead": 0.02,
+          "cacheWrite": 0.25
+        }
+      ],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "amazon-bedrock:us.anthropic.claude-opus-5-5",
+      "vendorId": "amazon-bedrock",
+      "vendorName": "AWS Bedrock",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "us.anthropic.claude-opus-5-5",
+      "name": "Claude Opus 5.5 (US)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -16167,16 +16292,16 @@
         ]
       },
       "reasoning": true,
-      "releaseDate": "2026-09-28",
+      "releaseDate": "2026-09-22",
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
+        "input": 4.4,
+        "output": 22,
+        "cacheRead": 0.22,
+        "cacheWrite": 5.5,
+        "batchInput": 2.2,
+        "batchOutput": 11,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -16268,129 +16393,6 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:anthropic.claude-opus-5-5",
-      "vendorId": "amazon-bedrock",
-      "vendorName": "AWS Bedrock",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "anthropic.claude-opus-5-5",
-      "name": "Claude Opus 5.5",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-09-22",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 4.4,
-        "output": 22,
-        "cacheRead": 0.22,
-        "cacheWrite": 5.5,
-        "batchInput": 2.2,
-        "batchOutput": 11,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "amazon-bedrock:us.openai.gpt-6-luna",
-      "vendorId": "amazon-bedrock",
-      "vendorName": "AWS Bedrock",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "us.openai.gpt-6-luna",
-      "name": "GPT-6 Luna (US)",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-09-22",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.11,
-        "output": 0.55,
-        "cacheRead": 0.011,
-        "cacheWrite": 0.1375,
-        "batchInput": 0.055,
-        "batchOutput": 0.275,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 0.22,
-          "output": 0.825,
-          "cacheRead": 0.022,
-          "cacheWrite": 0.275
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "amazon-bedrock:global.xai.grok-4.7",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
@@ -16447,13 +16449,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.openai.gpt-6-astra",
+      "id": "amazon-bedrock:us.openai.gpt-6-astra",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.openai.gpt-6-astra",
-      "name": "GPT-6 Astra (Global)",
+      "modelId": "us.openai.gpt-6-astra",
+      "name": "GPT-6 Astra (US)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -16473,12 +16475,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 10,
-        "output": 50,
-        "cacheRead": 1,
-        "cacheWrite": 12.5,
-        "batchInput": 5,
-        "batchOutput": 25,
+        "input": 11,
+        "output": 55,
+        "cacheRead": 1.1,
+        "cacheWrite": 13.75,
+        "batchInput": 5.5,
+        "batchOutput": 27.5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -16497,10 +16499,10 @@
           "type": "context",
           "thresholdTokens": 272000,
           "label": "> 272K tokens",
-          "input": 20,
-          "output": 75,
-          "cacheRead": 2,
-          "cacheWrite": 25
+          "input": 22,
+          "output": 82.5,
+          "cacheRead": 2.2,
+          "cacheWrite": 27.5
         }
       ],
       "supportsBatch": true,
@@ -16513,13 +16515,13 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:global.anthropic.claude-fable-5-1",
+      "id": "amazon-bedrock:anthropic.claude-fable-5-1",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "global.anthropic.claude-fable-5-1",
-      "name": "Claude Fable 5.1 (Global)",
+      "modelId": "anthropic.claude-fable-5-1",
+      "name": "Claude Fable 5.1",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -16540,12 +16542,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 10,
-        "output": 50,
-        "cacheRead": 0.25,
-        "cacheWrite": 12.5,
-        "batchInput": 5,
-        "batchOutput": 25,
+        "input": 11,
+        "output": 55,
+        "cacheRead": 0.275,
+        "cacheWrite": 13.75,
+        "batchInput": 5.5,
+        "batchOutput": 27.5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -16681,63 +16683,6 @@
       "billingNotes": ""
     },
     {
-      "id": "amazon-bedrock:in.anthropic.claude-opus-5",
-      "vendorId": "amazon-bedrock",
-      "vendorName": "AWS Bedrock",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "in.anthropic.claude-opus-5",
-      "name": "Claude Opus 5 (India)",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-07-24",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 5.5,
-        "output": 27.5,
-        "cacheRead": 0.55,
-        "cacheWrite": 6.875,
-        "batchInput": 2.75,
-        "batchOutput": 13.75,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "amazon-bedrock:us.anthropic.claude-opus-5",
       "vendorId": "amazon-bedrock",
       "vendorName": "AWS Bedrock",
@@ -16795,13 +16740,13 @@
       "billingNotes": ""
     },
     {
-      "id": "google-vertex:claude-sonnet-5-6@default",
-      "vendorId": "google-vertex",
-      "vendorName": "GCP Vertex AI",
+      "id": "amazon-bedrock:in.anthropic.claude-opus-5",
+      "vendorId": "amazon-bedrock",
+      "vendorName": "AWS Bedrock",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "claude-sonnet-5-6@default",
-      "name": "Claude Sonnet 5.6",
+      "modelId": "in.anthropic.claude-opus-5",
+      "name": "Claude Opus 5 (India)",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
@@ -16818,16 +16763,16 @@
         ]
       },
       "reasoning": true,
-      "releaseDate": "2026-12-21",
-      "isFeatured": true,
+      "releaseDate": "2026-07-24",
+      "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
+        "input": 5.5,
+        "output": 27.5,
+        "cacheRead": 0.55,
+        "cacheWrite": 6.875,
+        "batchInput": 2.75,
+        "batchOutput": 13.75,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -16885,6 +16830,63 @@
         "cacheWrite": 5,
         "batchInput": 2,
         "batchOutput": 10,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "google-vertex:claude-sonnet-5-6@default",
+      "vendorId": "google-vertex",
+      "vendorName": "GCP Vertex AI",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "claude-sonnet-5-6@default",
+      "name": "Claude Sonnet 5.6",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-12-21",
+      "isFeatured": true,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -18381,26 +18383,28 @@
       "billingNotes": ""
     },
     {
-      "id": "google-vertex:claude-opus-4-8@default",
+      "id": "google-vertex:gemini-3.1-flash-image",
       "vendorId": "google-vertex",
       "vendorName": "GCP Vertex AI",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "claude-opus-4-8@default",
-      "name": "Claude Opus 4.8",
+      "modelId": "gemini-3.1-flash-image",
+      "name": "Nano Banana 2",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 128000,
+      "contextWindow": 131072,
+      "maxOutput": 32768,
       "modalities": {
         "input": [
           "text",
           "image",
+          "video",
           "pdf"
         ],
         "output": [
-          "text"
+          "text",
+          "image"
         ]
       },
       "reasoning": true,
@@ -18408,12 +18412,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 5,
-        "output": 25,
-        "cacheRead": 0.5,
-        "cacheWrite": 6.25,
-        "batchInput": 2.5,
-        "batchOutput": 12.5,
+        "input": 0.5,
+        "output": 3,
+        "cacheRead": 0.05,
+        "cacheWrite": null,
+        "batchInput": 0.25,
+        "batchOutput": 1.5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -18675,73 +18679,6 @@
       "billingNotes": ""
     },
     {
-      "id": "azure:gpt-6.2-sol",
-      "vendorId": "azure",
-      "vendorName": "Azure AI",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-6.2-sol",
-      "name": "GPT-6.2 Sol",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-11-17",
-      "isFeatured": true,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 4,
-          "output": 15,
-          "cacheRead": 0.2,
-          "cacheWrite": 5
-        }
-      ],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "azure:gpt-6.2-astra",
       "vendorId": "azure",
       "vendorName": "Azure AI",
@@ -18809,17 +18746,17 @@
       "billingNotes": ""
     },
     {
-      "id": "azure:claude-fable-5-2-fast",
+      "id": "azure:gpt-6.2-sol",
       "vendorId": "azure",
       "vendorName": "Azure AI",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "claude-fable-5-2-fast",
-      "name": "Claude Fable 5.2 Fast",
+      "modelId": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
+      "contextWindow": 1050000,
       "maxOutput": 128000,
       "modalities": {
         "input": [
@@ -18832,16 +18769,16 @@
         ]
       },
       "reasoning": true,
-      "releaseDate": "2026-11-09",
-      "isFeatured": false,
+      "releaseDate": "2026-11-17",
+      "isFeatured": true,
       "source": "models.dev",
       "pricing": {
-        "input": 16,
-        "output": 80,
-        "cacheRead": 0.4,
-        "cacheWrite": 20,
-        "batchInput": 8,
-        "batchOutput": 40,
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -18855,7 +18792,17 @@
         "per1KQueries": null,
         "searchPer1K": null
       },
-      "tiers": [],
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 4,
+          "output": 15,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        }
+      ],
       "supportsBatch": true,
       "supportsCache": true,
       "openRouterDelta": null,
@@ -18899,6 +18846,63 @@
         "cacheWrite": 10,
         "batchInput": 4,
         "batchOutput": 20,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "azure:claude-fable-5-2-fast",
+      "vendorId": "azure",
+      "vendorName": "Azure AI",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "claude-fable-5-2-fast",
+      "name": "Claude Fable 5.2 Fast",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-11-09",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 16,
+        "output": 80,
+        "cacheRead": 0.4,
+        "cacheWrite": 20,
+        "batchInput": 8,
+        "batchOutput": 40,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -18990,62 +18994,6 @@
       "billingNotes": ""
     },
     {
-      "id": "azure:kimi-k3.1-pro",
-      "vendorId": "azure",
-      "vendorName": "Azure AI",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1048576,
-      "maxOutput": 262144,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-10-23",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2.3,
-        "output": 11.5,
-        "cacheRead": 0.23,
-        "cacheWrite": null,
-        "batchInput": 1.15,
-        "batchOutput": 5.75,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "azure:fw-kimi-k3.1-pro",
       "vendorId": "azure",
       "vendorName": "Azure AI",
@@ -19078,6 +19026,62 @@
         "cacheWrite": null,
         "batchInput": 1.25,
         "batchOutput": 6.25,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "azure:kimi-k3.1-pro",
+      "vendorId": "azure",
+      "vendorName": "Azure AI",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1048576,
+      "maxOutput": 262144,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-10-23",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 2.3,
+        "output": 11.5,
+        "cacheRead": 0.23,
+        "cacheWrite": null,
+        "batchInput": 1.15,
+        "batchOutput": 5.75,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -19461,17 +19465,17 @@
       "billingNotes": ""
     },
     {
-      "id": "azure:claude-opus-5-5",
+      "id": "azure:gpt-6-sol",
       "vendorId": "azure",
       "vendorName": "Azure AI",
       "region": "cloud",
       "nativeCurrency": "USD",
-      "modelId": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
+      "modelId": "gpt-6-sol",
+      "name": "GPT-6 Sol",
       "category": "llm",
       "subCategory": "reasoning",
       "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
+      "contextWindow": 1050000,
       "maxOutput": 128000,
       "modalities": {
         "input": [
@@ -19488,12 +19492,12 @@
       "isFeatured": false,
       "source": "models.dev",
       "pricing": {
-        "input": 4,
-        "output": 20,
+        "input": 2,
+        "output": 10,
         "cacheRead": 0.2,
-        "cacheWrite": 5,
-        "batchInput": 2,
-        "batchOutput": 10,
+        "cacheWrite": 2.5,
+        "batchInput": 1,
+        "batchOutput": 5,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -19507,7 +19511,17 @@
         "per1KQueries": null,
         "searchPer1K": null
       },
-      "tiers": [],
+      "tiers": [
+        {
+          "type": "context",
+          "thresholdTokens": 272000,
+          "label": "> 272K tokens",
+          "input": 4,
+          "output": 15,
+          "cacheRead": 0.4,
+          "cacheWrite": 5
+        }
+      ],
       "supportsBatch": true,
       "supportsCache": true,
       "openRouterDelta": null,
@@ -19585,6 +19599,63 @@
       "billingNotes": ""
     },
     {
+      "id": "azure:claude-opus-5-5",
+      "vendorId": "azure",
+      "vendorName": "Azure AI",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-09-22",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "cacheWrite": 5,
+        "batchInput": 2,
+        "batchOutput": 10,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
       "id": "azure:claude-opus-5-5-fast",
       "vendorId": "azure",
       "vendorName": "Azure AI",
@@ -19632,73 +19703,6 @@
         "searchPer1K": null
       },
       "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
-      "id": "azure:gpt-6-sol",
-      "vendorId": "azure",
-      "vendorName": "Azure AI",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "gpt-6-sol",
-      "name": "GPT-6 Sol",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1050000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-09-22",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.2,
-        "cacheWrite": 2.5,
-        "batchInput": 1,
-        "batchOutput": 5,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [
-        {
-          "type": "context",
-          "thresholdTokens": 272000,
-          "label": "> 272K tokens",
-          "input": 4,
-          "output": 15,
-          "cacheRead": 0.4,
-          "cacheWrite": 5
-        }
-      ],
       "supportsBatch": true,
       "supportsCache": true,
       "openRouterDelta": null,
@@ -19775,62 +19779,6 @@
       "billingNotes": ""
     },
     {
-      "id": "azure:deepseek-v4.1-flash",
-      "vendorId": "azure",
-      "vendorName": "Azure AI",
-      "region": "cloud",
-      "nativeCurrency": "USD",
-      "modelId": "deepseek-v4.1-flash",
-      "name": "DeepSeek-V4.1-Flash",
-      "category": "llm",
-      "subCategory": "reasoning",
-      "billingUnit": "per_1m_tokens",
-      "contextWindow": 1000000,
-      "maxOutput": 128000,
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "reasoning": true,
-      "releaseDate": "2026-09-10",
-      "isFeatured": false,
-      "source": "models.dev",
-      "pricing": {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": 0.006,
-        "cacheWrite": null,
-        "batchInput": 0.15,
-        "batchOutput": 0.6,
-        "inputAudio": null,
-        "outputAudio": null,
-        "inputImage": null,
-        "outputImage": null,
-        "perImage": null,
-        "perImageTiers": null,
-        "perSecond": null,
-        "perSecondTiers": null,
-        "per1MChars": null,
-        "perMinute": null,
-        "per1KQueries": null,
-        "searchPer1K": null
-      },
-      "tiers": [],
-      "supportsBatch": true,
-      "supportsCache": true,
-      "openRouterDelta": null,
-      "mechanicsTags": [],
-      "peakMultiplier": null,
-      "scheduledAlert": null,
-      "cacheStoragePerHour": null,
-      "billingNotes": ""
-    },
-    {
       "id": "azure:fw-deepseek-v4.1-flash",
       "vendorId": "azure",
       "vendorName": "Azure AI",
@@ -19863,6 +19811,62 @@
         "cacheWrite": null,
         "batchInput": 0.1875,
         "batchOutput": 0.75,
+        "inputAudio": null,
+        "outputAudio": null,
+        "inputImage": null,
+        "outputImage": null,
+        "perImage": null,
+        "perImageTiers": null,
+        "perSecond": null,
+        "perSecondTiers": null,
+        "per1MChars": null,
+        "perMinute": null,
+        "per1KQueries": null,
+        "searchPer1K": null
+      },
+      "tiers": [],
+      "supportsBatch": true,
+      "supportsCache": true,
+      "openRouterDelta": null,
+      "mechanicsTags": [],
+      "peakMultiplier": null,
+      "scheduledAlert": null,
+      "cacheStoragePerHour": null,
+      "billingNotes": ""
+    },
+    {
+      "id": "azure:deepseek-v4.1-flash",
+      "vendorId": "azure",
+      "vendorName": "Azure AI",
+      "region": "cloud",
+      "nativeCurrency": "USD",
+      "modelId": "deepseek-v4.1-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "category": "llm",
+      "subCategory": "reasoning",
+      "billingUnit": "per_1m_tokens",
+      "contextWindow": 1000000,
+      "maxOutput": 128000,
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "reasoning": true,
+      "releaseDate": "2026-09-10",
+      "isFeatured": false,
+      "source": "models.dev",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": null,
+        "batchInput": 0.15,
+        "batchOutput": 0.6,
         "inputAudio": null,
         "outputAudio": null,
         "inputImage": null,
@@ -21169,9 +21173,9 @@
       "isFeatured": true,
       "source": "openrouter",
       "pricing": {
-        "input": 0.06,
-        "output": 0.36,
-        "cacheRead": 0.003,
+        "input": 0.02,
+        "output": 0.15,
+        "cacheRead": null,
         "cacheWrite": null,
         "batchInput": null,
         "batchOutput": null,
@@ -21190,7 +21194,7 @@
       },
       "tiers": [],
       "supportsBatch": false,
-      "supportsCache": true,
+      "supportsCache": false,
       "openRouterDelta": null,
       "mechanicsTags": [
         "透传原厂费率",
